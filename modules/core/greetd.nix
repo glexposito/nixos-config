@@ -9,7 +9,7 @@
             user = "greeter";
             command = lib.concatStringsSep " " [
               (lib.getExe' pkgs.tuigreet "tuigreet")
-              "--cmd umbriel"
+              "--cmd mango"
               "--time"
               "--remember" "--remember-session"
               "--asterisks"
