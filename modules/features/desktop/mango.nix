@@ -114,8 +114,9 @@ in
             "NONE,XF86MonBrightnessDown,spawn,noctalia msg brightness-down"
           ];
 
-          # Recommended by Noctalia: prefer its own drop shadows over mango's
-          # layer-surface blur/shadows, which don't filter by surface opacity.
+          # Per Noctalia's Mango docs: mango draws the shadows (including on
+          # bars/panels via layer_shadows) instead of Noctalia, and blur stays
+          # off behind layer surfaces (blur_layer=0) but on for app windows.
           blur = 1;
           blur_layer = 0;
           blur_optimized = 1;
@@ -131,7 +132,7 @@ in
           unfocused_opacity = 0.9;
           dim_enable = 1;
           shadows = 1;
-          layer_shadows = 0;
+          layer_shadows = 1;
           shadow_only_floating = 0;
           shadows_size = 4;
           shadows_blur = 12;
@@ -216,9 +217,8 @@ in
           shell.panel.shadow = false;
 
           # "Mango Layouts" community plugin: shows/switches mango's current
-          # tiling layout from a bar widget. This only enables the plugin --
-          # the widget still has to be added to the bar through noctalia's own
-          # Settings UI, since the bar's widget list isn't declared in Nix.
+          # tiling layout from a bar widget; the widget itself is placed on the
+          # bar by bar.default.start above.
           plugins = {
             enabled = [ "ezequiel/mango_layouts" ];
             source = [
