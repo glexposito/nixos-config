@@ -34,12 +34,12 @@ in
       # app. Overriding them from the user config instead trips mango's
       # keybind-conflict nag bar on every login.
       #
-      # Also drops the default Ctrl+1-9 view / Alt+1-9 tag binds, which games
-      # need (e.g. control groups); they're rebound to SUPER in the user config.
+      # Also drops the default Ctrl+1-9 view binds, which games need (e.g.
+      # control groups); they're rebound to SUPER in the user config.
       environment.etc."mango/config.conf".source =
         pkgs.runCommand "mango-default-config.conf" { } ''
           sed -E -e '/^bind=CTRL(\+SHIFT)?,(Left|Right),/d' \
-                 -e '/^bind=(Ctrl|Alt),[1-9],(view|tag),/d' \
+                 -e '/^bind=Ctrl,[1-9],view,/d' \
             ${config.programs.mango.package}/etc/mango/config.conf > $out
         '';
 
@@ -102,10 +102,7 @@ in
           ];
 
           bind =
-            lib.concatMap (n: [
-              "SUPER,${toString n},view,${toString n},0"
-              "SUPER+SHIFT,${toString n},tag,${toString n},0"
-            ]) (lib.range 1 9)
+            map (n: "SUPER,${toString n},view,${toString n},0") (lib.range 1 9)
             ++ [
             "SUPER,Return,spawn,kitty"
             "SUPER,w,spawn,firefox"
