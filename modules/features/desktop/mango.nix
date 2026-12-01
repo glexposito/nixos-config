@@ -33,9 +33,13 @@ in
       # movewin binds, which otherwise eat word navigation/selection in every
       # app. Overriding them from the user config instead trips mango's
       # keybind-conflict nag bar on every login.
+      #
+      # Also drops the default Ctrl+1-9 view / Alt+1-9 tag binds, which games
+      # need (e.g. control groups); they're rebound to SUPER in the user config.
       environment.etc."mango/config.conf".source =
         pkgs.runCommand "mango-default-config.conf" { } ''
-          sed -E '/^bind=CTRL(\+SHIFT)?,(Left|Right),/d' \
+          sed -E -e '/^bind=CTRL(\+SHIFT)?,(Left|Right),/d' \
+                 -e '/^bind=(Ctrl|Alt),[1-9],(view|tag),/d' \
             ${config.programs.mango.package}/etc/mango/config.conf > $out
         '';
 
@@ -97,7 +101,12 @@ in
             "QT_QPA_PLATFORMTHEME,gtk3"
           ];
 
-          bind = [
+          bind =
+            lib.concatMap (n: [
+              "SUPER,${toString n},view,${toString n},0"
+              "SUPER+SHIFT,${toString n},tag,${toString n},0"
+            ]) (lib.range 1 9)
+            ++ [
             "SUPER,Return,spawn,kitty"
             "SUPER,w,spawn,firefox"
             "SUPER,c,spawn,zeditor"
