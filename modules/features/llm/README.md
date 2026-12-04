@@ -82,6 +82,8 @@ Every key maps to the `llama-server` CLI flag of the same name (`llama-server --
 
 Registers the llama-server endpoint and its models as an OpenAI-compatible provider for Pi. Linked to `~/.pi/agent/models.json` (see [Linking](#linking)).
 
+For the `llama-server` provider:
+
 | Field | Meaning |
 |---|---|
 | `baseUrl` | llama-server's OpenAI-compatible API endpoint. |
@@ -89,6 +91,10 @@ Registers the llama-server endpoint and its models as an OpenAI-compatible provi
 | `apiKey` | Placeholder — llama-server doesn't require auth locally. |
 | `models[].id` | Must match a `[section]` name in `models.ini` so Pi's model picker maps to the right preset. |
 | `models[].contextWindow` | Must match that model's `ctx-size` in `models.ini`, so Pi knows how much context it can use. |
+
+### Strata provider
+
+A second provider, `strata`, points Pi at a model served by [Strata](https://github.com/Niko1221/Strata) (default port `8080`). Its model `id` is the one Strata's `/v1/models` returns, and `contextWindow` must match the context Strata was launched with (`strata launch --context`). `compat.supportsReasoningEffort` is on, so Pi's `/thinking` level is sent as `reasoning_effort`; `supportsDeveloperRole` is off so system prompts use the plain `system` role.
 
 ## Linking
 
