@@ -20,11 +20,13 @@ NixOS configuration for my machines.
 
 The hosts and users in this repo are mine. To use it on your machine, add your own. It assumes an x86_64 machine booting in UEFI mode, as `modules/core/boot.nix` installs the Limine bootloader with EFI support.
 
-1. Clone the repo into `~/nixos-config`. The shell aliases and the LLM config symlinks expect it there. A fresh NixOS install has no Git, so get a shell with it first:
+This is a personal config, so fork it rather than cloning it directly. Your fork is where you commit your own hosts and users, and you can still pull in updates from this repo. If you add a feature others could use, pull requests are welcome.
+
+1. Fork the repo on GitHub, then clone your fork into `~/nixos-config`. The shell aliases and the LLM config symlinks expect it there. A fresh NixOS install has no Git, so get a shell with it first:
 
    ```bash
    nix-shell -p git
-   git clone https://github.com/glexposito/nixos-config.git ~/nixos-config
+   git clone https://github.com/<your-user>/nixos-config.git ~/nixos-config
    cd ~/nixos-config
    ```
 
