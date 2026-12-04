@@ -17,8 +17,19 @@ in
     {
       home-manager.sharedModules = [ hm.llm ];
 
-      environment.systemPackages = with pkgs; [
-        llama-cpp-vulkan
+      environment.systemPackages = [
+        # TEMP: master pin for Qwen4 (ggml-org/llama.cpp#33626, after v1.1.0).
+        # Drop once nixpkgs ships a newer release.
+        (pkgs.llama-cpp-vulkan.overrideAttrs {
+          version = "1.1.0-unstable-2026-12-03";
+          src = pkgs.fetchFromGitHub {
+            owner = "ggml-org";
+            repo = "llama.cpp";
+            rev = "59b716523f1ba73be12a9f0f51eb4c072b7fa523";
+            hash = "sha256-sgTY3x8G5wCiMdUd33k+OYpYAS4Z6Z3jnHBx0GTHZrc=";
+          };
+          npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+        })
       ];
     };
 
