@@ -51,7 +51,6 @@ Every key maps to the `llama-server` CLI flag of the same name (`llama-server --
 | `fit` | When `on`, llama-server adjusts any params left unset (e.g. layers, context) to fit available VRAM. |
 | `flash-attn` | Enables the FlashAttention kernel (`on`/`off`/`auto`). Faster and more memory-efficient attention computation; `on` forces it when the backend supports it. |
 | `ctx-size` | Context window in tokens — the max combined length of prompt + generated output. Bigger contexts cost more VRAM for the KV cache. |
-| `batch-size` / `ubatch-size` | Logical and physical max batch sizes for prompt processing. Lowering them reduces peak VRAM usage at the cost of slower prompt ingestion. |
 | `reasoning` | Enables the model's reasoning/thinking-mode output formatting, if its chat template supports it. |
 | `reasoning-effort` | Reasoning effort level passed to the chat template (e.g. `minimal`, `low`, `medium`, `high`, `xhigh`; `default` keeps the template's own). Only has an effect if the template reads it; supported levels vary per model, so check the model card. |
 | `cache-type-k` / `cache-type-v` | Quantization applied to the K/V attention cache (e.g. `q8_0` instead of full-precision `f16`). Shrinks KV-cache VRAM usage — what makes long `ctx-size` values affordable — at a small quality cost. |
