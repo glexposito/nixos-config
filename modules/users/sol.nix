@@ -17,7 +17,7 @@
 
       home-manager.users.sol.programs.git.settings.user = {
         name = "Sol";
-        email = "sol@apollo.local";
+        email = "sol@local";
       };
     };
 }
