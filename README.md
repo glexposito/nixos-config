@@ -16,6 +16,13 @@ NixOS configuration for my machines.
 
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
+## Hosts
+
+Hostnames come from the Adeptus Mechanicus of Warhammer 40k:
+
+- `omnissiah` (`workstation`, desktop with AMD GPU): the Machine God, the source of all knowledge and the spirit inside every machine.
+- `servitor` (`zenbook`, ASUS Zenbook laptop): a mind-wiped cyborg that obediently serves the Omnissiah.
+
 ## Usage
 
 The hosts and users in this repo are mine. To use it on your machine, add your own. It assumes an x86_64 machine booting in UEFI mode, as `modules/core/boot.nix` installs the Limine bootloader with EFI support.
@@ -107,7 +114,7 @@ The config follows the [dendritic pattern](https://github.com/mightyiam/dendriti
 - `modules/users/` contains each account's NixOS settings and Git identity.
 - `modules/features/` contains opt-in features, one concern per file. Features with user-level config keep both halves in one file. A feature that ships its own config files gets a folder for them (e.g. `llm/`).
 - `modules/profiles/` contains bundles that compose modules across areas, like `nixos.pc`.
-- `modules/hosts/` contains per-machine configuration, including generated hardware files. Mine are `workstation` (`mother`, desktop with AMD GPU) and `zenbook` (`apollo`, ASUS Zenbook laptop).
+- `modules/hosts/` contains per-machine configuration, including generated hardware files (see [Hosts](#hosts)).
 
 Host files should stay small: a list of features plus machine-specific settings. Shared behavior belongs in `modules/core/`, `modules/home/`, or a feature under `modules/features/`.
 

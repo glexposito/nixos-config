@@ -15,7 +15,7 @@ in
       nixos.podman
 
       {
-        networking.hostName = "mother";
+        networking.hostName = "omnissiah";
 
         monitors = [
           {

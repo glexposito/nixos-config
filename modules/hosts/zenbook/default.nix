@@ -12,7 +12,7 @@ in
       nixos.sol
 
       {
-        networking.hostName = "apollo";
+        networking.hostName = "servitor";
 
         monitors = [
           {
