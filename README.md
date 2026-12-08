@@ -133,4 +133,6 @@ A host gets a feature by listing it; there are no `enable` options. Desktop envi
 
 Each desktop's system and Home Manager config live together in `modules/features/desktop/<name>.nix`. With several listed, pick one per session from the greetd login screen.
 
+[Luciole](https://github.com/noctalia-dev/luciole) is the default graphical file manager for every account. Folder links open it, as do the graphical file-manager shortcuts in Mango and Umbriel. GNOME and Hyprland's explicit Nautilus shortcuts remain available. Yazi and Superfile are also available in the terminal. Luciole, Yazi and Superfile are configured through Home Manager in `modules/home/file-managers.nix`.
+
 Other features (`nixos.llm`, `nixos.dotnet`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nixos.k3s`, `nixos.virtualisation`) work the same way. See `modules/features/` for what each one installs.

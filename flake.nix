@@ -41,6 +41,8 @@
     # No nixpkgs follows: it would miss umbriel.cachix.org. The cachix branch
     # only tracks commits whose binaries are already in that cache.
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    # Keep Luciole's own nixpkgs pin to use the Noctalia binary cache.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
