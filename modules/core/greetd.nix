@@ -1,22 +1,17 @@
 {
   nixos.core =
-    { pkgs, lib, config, ... }:
+    { pkgs, ... }:
     {
-      services.greetd = {
+      services.displayManager.noctalia-greeter = {
         enable = true;
         settings = {
-          default_session = {
-            user = "greeter";
-            command = lib.concatStringsSep " " [
-              (lib.getExe' pkgs.tuigreet "tuigreet")
-              "--cmd mango"
-              "--time"
-              "--remember" "--remember-session"
-              "--asterisks"
-              "--background doom"
-              "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions:${config.services.displayManager.sessionData.desktops}/share/xsessions"
-            ];
-          };
+          session.default = "Umbriel";
+          cursor.size = 24;
+          keyboard.layout = "us";
+        };
+        cursorTheme = {
+          package = pkgs.bibata-cursors;
+          name = "Bibata-Original-Ice";
         };
       };
     };
