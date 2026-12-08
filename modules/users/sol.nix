@@ -10,6 +10,8 @@
     {
       users.users.sol = {
         isNormalUser = true;
+        # Declared so modules (e.g. podman) can reference it; must match the existing UID.
+        uid = 1001;
         description = "Sol";
         extraGroups = [ "networkmanager" ];
         shell = pkgs.fish;

@@ -10,6 +10,8 @@
     {
       users.users.guille = {
         isNormalUser = true;
+        # Declared so modules (e.g. podman) can reference it; matches the existing UID.
+        uid = 1000;
         description = "Guillermo";
         extraGroups = [ "networkmanager" "wheel" ]
           ++ lib.optional config.virtualisation.docker.enable "docker"
