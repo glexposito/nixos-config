@@ -11,8 +11,14 @@
       services.k3s = {
         enable = true;
         role = "server";
-        extraFlags = [ "--write-kubeconfig-mode=644" ];
+        # Admin kubeconfig readable only by root and the k3s group, not every local user.
+        extraFlags = [
+          "--write-kubeconfig-mode=640"
+          "--write-kubeconfig-group=k3s"
+        ];
       };
+
+      users.groups.k3s = { };
 
       # Installed but not auto-started at boot; start on demand with
       # `systemctl start k3s` (and `systemctl stop k3s` when done).
