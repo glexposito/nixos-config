@@ -6,7 +6,7 @@
   };
 
   config.homeManager.base =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
       firefoxDesktop = [ "firefox.desktop" ];
       zedDesktop = [ "dev.zed.Zed.desktop" ];
@@ -53,8 +53,8 @@
       # session goes through) reads ~/.config/environment.d/*.conf regardless of
       # shell, so write it there too to actually guarantee the compositor sees it.
       xdg.configFile."environment.d/90-cursor.conf".text = ''
-        XCURSOR_THEME=Bibata-Original-Ice
-        XCURSOR_SIZE=24
+        XCURSOR_THEME=${config.home.pointerCursor.name}
+        XCURSOR_SIZE=${toString config.home.pointerCursor.size}
       '';
 
       xdg.mimeApps = {

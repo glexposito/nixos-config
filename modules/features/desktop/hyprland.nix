@@ -33,7 +33,7 @@ in
     };
 
   config.homeManager.hyprland =
-    { lib, osConfig, ... }:
+    { lib, config, osConfig, ... }:
     {
       imports = [
         inputs.caelestia-shell.homeManagerModules.default
@@ -63,7 +63,7 @@ in
             "SUPER + T" # caelestia's default
             "SUPER + Return"
           ];
-          cursorTheme = "Bibata-Original-Ice";
+          cursorTheme = config.home.pointerCursor.name;
           editor = "zeditor";
           fileExplorer = "kitty --override font_size=16 -- superfile";
         }}\n";
