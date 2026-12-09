@@ -45,6 +45,8 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
     # No nixpkgs follows: its uv2nix Python build is only tested against its own pin.
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    # Latest release; moves only on `nix flake update`.
+    pi.url = "github:earendil-works/pi/stable";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

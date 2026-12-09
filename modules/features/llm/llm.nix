@@ -9,7 +9,7 @@ in
   };
   options.homeManager.llm = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Home side of LLM: llama.cpp and Pi model configs, Hermes Agent CLI.";
+    description = "Home side of LLM: llama.cpp and Pi model configs, Pi and Hermes Agent CLIs.";
   };
 
   config.nixos.llm =
@@ -28,7 +28,7 @@ in
 
   # Out-of-store symlinks into the repo, so edits apply without a rebuild.
   config.homeManager.llm =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       link = file:
         config.lib.file.mkOutOfStoreSymlink
@@ -40,6 +40,14 @@ in
       # The hermes CLI on PATH, with HERMES_HOME exported (~/.hermes).
       # Configured imperatively with `hermes setup`, like Pi's ~/.pi.
       programs.hermes-agent.enable = true;
+
+      # Pi from its upstream flake (latest release; nixpkgs lags behind). Only
+      # the package is managed: models.json is linked below, and settings.json
+      # stays Pi's own.
+      programs.pi-coding-agent = {
+        enable = true;
+        package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
 
       xdg.configFile."llama.cpp/models.ini".source = link "models.ini";
       home.file.".pi/agent/models.json".source = link "pi-models.json";
