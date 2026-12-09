@@ -20,15 +20,6 @@
       },
       "models": [
         {
-          "id": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
-          "name": "Qwen4-35B-A3B (Strata, local)",
-          "reasoning": true,
-          "input": ["text"],
-          "contextWindow": 262144,
-          "maxTokens": 32768,
-          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
-        },
-        {
           "id": "qwen4-35b-a3b-ud-q4_k_xl",
           "name": "Qwen4-35B-A3B (Strata, local)",
           "reasoning": true,
