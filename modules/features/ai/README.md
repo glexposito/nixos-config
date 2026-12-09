@@ -1,4 +1,4 @@
-# llms
+# ai
 
 Configs for running local GGUF models with [llama.cpp](https://github.com/ggerganov/llama.cpp)'s `llama-server`, and for exposing them to [Pi](https://pi.dev/) as agent models.
 
@@ -97,7 +97,7 @@ A second provider, `strata`, points Pi at a model served by [Strata](https://git
 
 ## Linking
 
-The `nixos.llm` feature (`llm.nix`) installs llama.cpp and has Home Manager symlink both files into place with `mkOutOfStoreSymlink`:
+The `nixos.ai` feature (`ai.nix`) installs llama.cpp and has Home Manager symlink both files into place with `mkOutOfStoreSymlink`:
 
 - `~/.config/llama.cpp/models.ini` → `models.ini`
 - `~/.pi/agent/models.json` → `pi-models.json`

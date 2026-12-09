@@ -29,7 +29,7 @@ The hosts and users in this repo are mine. To use it on your machine, add your o
 
 This is a personal config, so fork it rather than cloning it directly. Your fork is where you commit your own hosts and users, and you can still pull in updates from this repo. If you add a feature others could use, pull requests are welcome.
 
-1. Fork the repo on GitHub, then clone your fork into `~/nixos-config`. The shell aliases and the LLM config symlinks expect it there. A fresh NixOS install has no Git, so get a shell with it first:
+1. Fork the repo on GitHub, then clone your fork into `~/nixos-config`. The shell aliases and the AI config symlinks expect it there. A fresh NixOS install has no Git, so get a shell with it first:
 
    ```bash
    nix-shell -p git
@@ -112,7 +112,7 @@ The config follows the [dendritic pattern](https://github.com/mightyiam/dendriti
 - `modules/core/` is `nixos.core`, the base every host gets: Nix settings, boot, networking, packages, services, graphics, greetd, the `monitors` option and the Home Manager setup.
 - `modules/home/` is `homeManager.base`, the user-level config every account gets (e.g. Git tooling in `git.nix`, Fish aliases in `shell.nix`).
 - `modules/users/` contains each account's NixOS settings and Git identity.
-- `modules/features/` contains opt-in features, one concern per file. Features with user-level config keep both halves in one file. A feature that ships its own config files gets a folder for them (e.g. `llm/`).
+- `modules/features/` contains opt-in features, one concern per file. Features with user-level config keep both halves in one file. A feature that ships its own config files gets a folder for them (e.g. `ai/`).
 - `modules/profiles/` contains bundles that compose modules across areas, like `nixos.pc`.
 - `modules/hosts/` contains per-machine configuration, including generated hardware files (see [Hosts](#hosts)).
 
@@ -133,4 +133,4 @@ A host gets a feature by listing it; there are no `enable` options. Desktop envi
 
 Each desktop's system and Home Manager config live together in `modules/features/desktop/<name>.nix`. With several listed, pick one per session from the greetd login screen.
 
-Other features (`nixos.llm`, `nixos.dotnet`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nixos.k3s`, `nixos.virtualisation`) work the same way. See `modules/features/` for what each one installs.
+Other features (`nixos.ai`, `nixos.dotnet`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nixos.k3s`, `nixos.virtualisation`) work the same way. See `modules/features/` for what each one installs.

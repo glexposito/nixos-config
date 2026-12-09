@@ -1,21 +1,26 @@
-{ lib, config, inputs, ... }:
+{
+  lib,
+  config,
+  inputs,
+  ...
+}:
 let
   hm = config.homeManager;
 in
 {
-  options.nixos.llm = lib.mkOption {
+  options.nixos.ai = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Local LLM inference: llama.cpp (Vulkan).";
+    description = "Local AI: model servers (llama.cpp) and agents (Pi, Hermes).";
   };
-  options.homeManager.llm = lib.mkOption {
+  options.homeManager.ai = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Home side of LLM: llama.cpp and Pi model configs, Pi and Hermes Agent CLIs.";
+    description = "Home side of AI: llama.cpp and Pi model configs, Pi and Hermes Agent CLIs.";
   };
 
-  config.nixos.llm =
+  config.nixos.ai =
     { pkgs, ... }:
     {
-      home-manager.sharedModules = [ hm.llm ];
+      home-manager.sharedModules = [ hm.ai ];
 
       environment.systemPackages = with pkgs; [
         llama-cpp-vulkan
@@ -27,12 +32,12 @@ in
     };
 
   # Out-of-store symlinks into the repo, so edits apply without a rebuild.
-  config.homeManager.llm =
+  config.homeManager.ai =
     { config, pkgs, ... }:
     let
-      link = file:
-        config.lib.file.mkOutOfStoreSymlink
-          "${config.home.homeDirectory}/nixos-config/modules/features/llm/${file}";
+      link =
+        file:
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/features/ai/${file}";
     in
     {
       imports = [ inputs.hermes-agent.homeManagerModules.default ];

@@ -10,7 +10,7 @@ in
       nixos.pc
       nixos.desktop-all
 
-      nixos.llm
+      nixos.ai
       nixos.gaming
       nixos.podman
 
