@@ -1,0 +1,23 @@
+# Installed as /etc/hermes/config.yaml: Hermes' managed overlay, deep-merged on
+# top of each user's ~/.hermes/config.yaml. Keys here are pinned (Hermes can't
+# change them); everything else stays user-controlled.
+#
+# discover_models: false lists the models below instead of asking the server,
+# which only reports the model it currently has loaded.
+providers:
+  llama-server:
+    api: http://localhost:9931/v1
+    discover_models: false
+    default_model: gemma4-12b
+    models:
+      gemma4-12b: { context_length: 262144 }
+      ornith-1.5-9b: { context_length: 262144 }
+      bonsai2.5-27b: { context_length: 131072 }
+  strata:
+    api: http://127.0.0.1:8080/v1
+    discover_models: false
+    api_key: strata-local
+    default_model: qwen4-35b-a3b-ud-q4_k_xl
+    models:
+      qwen4-35b-a3b-ud-q4_k_xl: { context_length: 262144 }
+      inkling-2-mini-sq-15: { context_length: 262144 }
