@@ -13,6 +13,7 @@ providers:
       gemma4-12b: { context_length: 262144 }
       ornith-1.5-9b: { context_length: 262144 }
       bonsai2.5-27b: { context_length: 131072 }
+      minicpm5-15b: { context_length: 196608 }
   strata:
     api: http://127.0.0.1:8080/v1
     discover_models: false

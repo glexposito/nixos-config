@@ -7,7 +7,8 @@
       "models": [
         { "id": "gemma4-12b", "contextWindow": 262144 },
         { "id": "ornith-1.5-9b", "contextWindow": 262144 },
-        { "id": "bonsai2.5-27b", "contextWindow": 131072 }
+        { "id": "bonsai2.5-27b", "contextWindow": 131072 },
+        { "id": "minicpm5-15b", "contextWindow": 196608 }
       ]
     },
     "strata": {
