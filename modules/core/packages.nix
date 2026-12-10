@@ -1,29 +1,6 @@
 {
   nixos.core =
-    { lib, pkgs, ... }:
-    let
-      inherit (pkgs.discord) unwrappedDiscord;
-
-      # Remove this backport once the nixpkgs pin includes NixOS/nixpkgs#596428.
-      discord =
-        if
-          unwrappedDiscord.version != "1.0.171"
-          || lib.hasInfix "localModulesRoot" unwrappedDiscord.postInstall
-        then
-          pkgs.discord
-        else
-          pkgs.discord.override {
-            unwrappedDiscord = unwrappedDiscord.overrideAttrs (oldAttrs: {
-              nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.jq ];
-              postInstall = oldAttrs.postInstall + ''
-                app="$out/opt/Discord"
-                jq --arg root "$app/modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
-                  "$app/resources/build_info.json" > build_info.json
-                install -m444 build_info.json "$app/resources/build_info.json"
-              '';
-            });
-          };
-    in
+    { pkgs, ... }:
     {
       programs.appimage = {
         enable = true;
