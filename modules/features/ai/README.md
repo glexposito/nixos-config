@@ -97,9 +97,10 @@ A second provider, `strata`, points Pi at a model served by [Strata](https://git
 
 ## Linking
 
-The `nixos.ai` feature (`ai.nix`) installs llama.cpp and has Home Manager symlink both files into place with `mkOutOfStoreSymlink`:
+The `nixos.ai` feature (`ai.nix`) installs llama.cpp and has Home Manager symlink these files into place with `mkOutOfStoreSymlink`:
 
 - `~/.config/llama.cpp/models.ini` → `models.ini`
 - `~/.pi/agent/models.json` → `pi-models.json`
+- `~/.prime/agent/models.json` → `pi-models.json` (Prime Agent reads the same format as Pi)
 
 The links point at the files in this repo (assumed at `~/nixos-config`) rather than at a copy in the Nix store, so edits apply as soon as `llama-serve` is restarted, without a rebuild.
