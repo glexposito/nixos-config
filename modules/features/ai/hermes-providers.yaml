@@ -11,7 +11,6 @@ providers:
     default_model: gemma4-12b
     models:
       gemma4-12b: { context_length: 262144 }
-      ornith-1.5-9b: { context_length: 262144 }
       bonsai2.5-27b: { context_length: 131072 }
       minicpm5-15b: { context_length: 196608 }
   strata:
