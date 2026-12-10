@@ -8,7 +8,7 @@ providers:
   llama-server:
     api: http://localhost:9931/v1
     discover_models: false
-    default_model: gemma4-12b
+    default_model: minicpm5-15b
     models:
       gemma4-12b: { context_length: 262144 }
       bonsai2.5-27b: { context_length: 131072 }
