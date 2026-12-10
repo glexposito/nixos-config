@@ -6,7 +6,7 @@
   };
 
   config.nixos.k3s =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     {
       services.k3s = {
         enable = true;
@@ -19,10 +19,6 @@
       };
 
       users.groups.k3s = { };
-
-      # Installed but not auto-started at boot; start on demand with
-      # `systemctl start k3s` (and `systemctl stop k3s` when done).
-      systemd.services.k3s.wantedBy = lib.mkForce [ ];
 
       environment.systemPackages = with pkgs; [
         kubectl
