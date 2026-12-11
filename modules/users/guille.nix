@@ -10,7 +10,9 @@
     {
       users.users.guille = {
         isNormalUser = true;
-        # Declared so modules (e.g. podman) can reference it; matches the existing UID.
+        # Pinned so podman.nix can build /run/user/<uid>/… at eval time.
+        # Must equal this account's current UID on every host (`id -u guille`);
+        # changing it would leave /home/guille owned by the old UID.
         uid = 1000;
         description = "Guillermo";
         extraGroups = [ "networkmanager" "wheel" ]
