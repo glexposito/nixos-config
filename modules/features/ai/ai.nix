@@ -10,11 +10,11 @@ in
 {
   options.nixos.ai = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Local AI: model servers (llama.cpp) and agents (Pi, Hermes).";
+    description = "Local AI: model servers (llama.cpp) and agents (Pi).";
   };
   options.homeManager.ai = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Home side of AI: llama.cpp and Pi model configs, Pi and Hermes Agent CLIs.";
+    description = "Home side of AI: llama.cpp and Pi model configs, Pi CLI.";
   };
 
   config.nixos.ai =
@@ -25,10 +25,6 @@ in
       environment.systemPackages = with pkgs; [
         llama-cpp-vulkan
       ];
-
-      # Hermes' managed overlay: providers pinned on top of ~/.hermes/config.yaml,
-      # which Hermes keeps writing itself. Changes need a rebuild.
-      environment.etc."hermes/config.yaml".source = ./hermes-providers.yaml;
     };
 
   # Out-of-store symlinks into the repo, so edits apply without a rebuild.
@@ -40,12 +36,6 @@ in
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/features/ai/${file}";
     in
     {
-      imports = [ inputs.hermes-agent.homeManagerModules.default ];
-
-      # The hermes CLI on PATH, with HERMES_HOME exported (~/.hermes).
-      # Configured imperatively with `hermes setup`, like Pi's ~/.pi.
-      programs.hermes-agent.enable = true;
-
       # Pi from its upstream flake (latest release; nixpkgs lags behind). Only
       # the package is managed: models.json is linked below, and settings.json
       # stays Pi's own.
