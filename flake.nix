@@ -35,7 +35,7 @@
       flake = false;
     };
     mango = {
-      url = "github:mangowm/mango/0.19.11";
+      url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # No nixpkgs follows: it would miss umbriel.cachix.org. The cachix branch
