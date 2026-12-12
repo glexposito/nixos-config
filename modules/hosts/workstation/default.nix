@@ -8,7 +8,7 @@ in
     modules = [
       ./_hardware-configuration.nix
       nixos.pc
-      nixos.desktop-all
+      nixos.desktop-noctalia
 
       nixos.ai
       nixos.gaming
