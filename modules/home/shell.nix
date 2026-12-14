@@ -18,6 +18,11 @@
         };
       };
 
+      programs.devenv = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
       programs.bat = {
         enable = true;
         config.theme = "Dracula";
