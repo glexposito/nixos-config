@@ -133,4 +133,16 @@ A host gets a feature by listing it; there are no `enable` options. Desktop envi
 
 Each desktop's system and Home Manager config live together in `modules/features/desktop/<name>.nix`. With several listed, pick one per session from the greetd login screen.
 
-Other features (`nixos.ai`, `nixos.dotnet`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nixos.k3s`, `nixos.virtualisation`) work the same way. See `modules/features/` for what each one installs.
+Other features (`nixos.ai`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nixos.k3s`, `nixos.virtualisation`) work the same way. See `modules/features/` for what each one installs.
+
+## Development environments
+
+Home Manager installs [devenv](https://devenv.sh/) with Fish integration. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
+
+```fish
+devenv --from "path:$HOME/nixos-config/devenvs/<name>" shell
+```
+
+Run `exit` to leave the shell.
+
+To update the project's `devenv.lock` to the latest inputs, run `update` instead of `shell`. This only affects the current project.
