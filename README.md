@@ -137,7 +137,10 @@ Other features (`nixos.ai`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nix
 
 ## Development environments
 
-Home Manager installs [devenv](https://devenv.sh/) with Fish integration. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
+> [!TIP]
+> I strongly suggest using a devenv per project for local development, instead of installing languages and SDKs system-wide. Check the [devenv docs](https://devenv.sh/getting-started/) to learn how it works.
+
+Home Manager installs [devenv](https://devenv.sh/) with Fish integration. `~/nixos-config/devenvs/` holds a few [out-of-tree devenvs](https://devenv.sh/guides/out-of-tree-devenvs/) as examples. You can use one from any project without adding devenv files to it. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
 
 ```fish
 devenv --from "path:$HOME/nixos-config/devenvs/<name>" shell
