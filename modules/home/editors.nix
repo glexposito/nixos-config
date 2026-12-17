@@ -5,11 +5,7 @@
       programs.zed-editor = {
         enable = true;
         extensions = [ "dracula" ];
-        userSettings.theme = {
-          mode = "dark";
-          light = "Ayu Light";
-          dark = "Dracula";
-        };
+        userSettings.theme = "Dracula";
       };
 
       programs.micro = {
