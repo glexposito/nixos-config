@@ -45,6 +45,11 @@ in
       };
 
       xdg.configFile."llama.cpp/models.ini".source = link "models.ini";
+      programs.fish = {
+        shellAliases = {
+          llama-serve = "llama-server --models-preset ~/.config/llama.cpp/models.ini --models-max 1";
+        };
+      };
       home.file.".pi/agent/models.json".source = link "pi-models.json";
       # Prime Agent (installed outside Nix) reads the same models.json format as Pi.
       home.file.".prime/agent/models.json".source = link "pi-models.json";
