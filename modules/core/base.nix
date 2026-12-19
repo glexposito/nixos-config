@@ -8,9 +8,6 @@
   config.nixos.core =
     { ... }:
     {
-      time.timeZone = "Pacific/Auckland";
-      i18n.defaultLocale = "en_NZ.UTF-8";
-
       nixpkgs.config.allowUnfree = true;
 
       nix.settings = {
@@ -33,7 +30,5 @@
       nix.optimise.automatic = true;
 
       zramSwap.enable = true;
-
-      system.stateVersion = "26.05";
     };
 }

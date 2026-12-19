@@ -16,6 +16,9 @@ in
 
       {
         networking.hostName = "omnissiah";
+        time.timeZone = "Pacific/Auckland";
+        i18n.defaultLocale = "en_NZ.UTF-8";
+        system.stateVersion = "26.05";
 
         monitors = [
           {
