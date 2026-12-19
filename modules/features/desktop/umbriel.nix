@@ -1,6 +1,7 @@
 { lib, inputs, config, ... }:
 let
   hm = config.homeManager;
+  noctaliaSettings = config.noctaliaSettings;
 in
 {
   options.nixos.umbriel = lib.mkOption {
@@ -43,54 +44,15 @@ in
       noctaliaConfigHome = "${config.xdg.configHome}/noctalia-umbriel";
       noctaliaStateHome = "${config.xdg.stateHome}/noctalia-umbriel";
 
-      noctaliaSettings = {
-        theme = {
-          mode = "dark";
-          source = "builtin";
-          builtin = "Dracula";
-          # "umbriel" writes ~/.config/umbriel/noctalia.toml (included below).
-          templates.builtin_ids = [
-            "umbriel"
-            "gtk3"
-            "gtk4"
-          ];
-        };
-        wallpaper = {
-          enabled = true;
-          # Absolute path: noctalia never expands "~".
-          default.path = "${config.home.homeDirectory}/.local/share/wallpapers/nix-dracula.png";
-        };
-        location = {
-          auto_locate = false;
-          address = "Auckland, New Zealand";
-        };
-        weather = {
-          enabled = true;
-          unit = "celsius";
-        };
-        idle.behavior = {
-          lock = {
-            timeout = 600;
-            action = "lock";
-            enabled = true;
-          };
-          lock-and-suspend = {
-            timeout = 900;
-            action = "lock_and_suspend";
-            enabled = true;
-          };
-        };
-        bar.default = {
-          shadow = false;
-          contact_shadow = false;
-          scale = 1.10;
-          margin_ends = 0;
-        };
+      settings = lib.recursiveUpdate (noctaliaSettings config.home.homeDirectory) {
+        # "umbriel" writes ~/.config/umbriel/noctalia.toml (included below).
+        theme.templates.builtin_ids = [
+          "umbriel"
+          "gtk3"
+          "gtk4"
+        ];
         # Noctalia's icon font ships an "umbriel" glyph (U+F066).
         widget.launcher.glyph = "umbriel";
-        widget.media.hide_when_no_media = true;
-        dock.shadow = false;
-        shell.panel.shadow = false;
       };
     in
     {
@@ -100,7 +62,7 @@ in
 
       xdg.configFile."noctalia-umbriel/noctalia/config.toml".source =
         (pkgs.formats.toml { }).generate "noctalia-umbriel-config.toml"
-          noctaliaSettings;
+          settings;
 
       programs.umbriel = {
         enable = true;

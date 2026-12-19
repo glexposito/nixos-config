@@ -1,0 +1,55 @@
+{ lib, ... }:
+{
+  # Noctalia settings shared by the mango and umbriel profiles. Each one
+  # layers its own templates, bar and launcher on top with lib.recursiveUpdate
+  # (modules/features/desktop/{mango,umbriel}.nix).
+  options.noctaliaSettings = lib.mkOption {
+    type = lib.types.functionTo lib.types.attrs;
+    description = "Noctalia settings common to every compositor, given the user's home directory.";
+  };
+
+  config.noctaliaSettings = homeDirectory: {
+    theme = {
+      mode = "dark";
+      source = "builtin";
+      builtin = "Dracula";
+    };
+    wallpaper = {
+      enabled = true;
+      # Noctalia's docs say this should be an absolute path -- it's a
+      # QML app, not a shell, so it never expands "~".
+      default.path = "${homeDirectory}/.local/share/wallpapers/nix-dracula.png";
+    };
+    location = {
+      auto_locate = false;
+      address = "Auckland, New Zealand";
+    };
+    weather = {
+      enabled = true;
+      unit = "celsius";
+    };
+    idle.behavior = {
+      lock = {
+        timeout = 600;
+        action = "lock";
+        enabled = true;
+      };
+      lock-and-suspend = {
+        timeout = 900;
+        action = "lock_and_suspend";
+        enabled = true;
+      };
+    };
+    bar.default = {
+      shadow = false;
+      contact_shadow = false;
+      scale = 1.10;
+      # Defaults to 100 (inset from each screen edge); 0 makes the bar
+      # span the full screen width edge-to-edge.
+      margin_ends = 0;
+    };
+    widget.media.hide_when_no_media = true;
+    dock.shadow = false;
+    shell.panel.shadow = false;
+  };
+}

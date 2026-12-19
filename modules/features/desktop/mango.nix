@@ -1,6 +1,7 @@
 { lib, inputs, config, ... }:
 let
   hm = config.homeManager;
+  noctaliaSettings = config.noctaliaSettings;
 in
 {
   options.nixos.mango = lib.mkOption {
@@ -155,72 +156,30 @@ in
         enable = true;
         package = pkgs.noctalia;
         systemd.enable = true;
-        settings = {
-          theme = {
-            mode = "dark";
-            source = "builtin";
-            builtin = "Dracula";
-            templates.builtin_ids = [
-              "mango"
-              "gtk3"
-              "gtk4"
-            ];
-          };
-          wallpaper = {
-            enabled = true;
-            # Noctalia's docs say this should be an absolute path -- it's a
-            # QML app, not a shell, so it never expands "~".
-            default.path = "${config.home.homeDirectory}/.local/share/wallpapers/nix-dracula.png";
-          };
-          location = {
-            auto_locate = false;
-            address = "Auckland, New Zealand";
-          };
-          weather = {
-            enabled = true;
-            unit = "celsius";
-          };
-          idle.behavior = {
-            lock = {
-              timeout = 600;
-              action = "lock";
-              enabled = true;
-            };
-            lock-and-suspend = {
-              timeout = 900;
-              action = "lock_and_suspend";
-              enabled = true;
-            };
-          };
-          bar.default = {
-            shadow = false;
-            contact_shadow = false;
-            scale = 1.10;
-            # Defaults to 100 (inset from each screen edge); 0 makes the bar
-            # span the full screen width edge-to-edge.
-            margin_ends = 0;
-            # noctalia has no "add one widget" option -- setting `start` replaces
-            # the whole lane, so this reproduces its built-in default
-            # (src/config/config_types.h: launcher, wallpaper, workspaces) with
-            # the Mango Layouts plugin widget (see plugins.enabled below) added
-            # next to workspaces. center/end are left undeclared and keep
-            # noctalia's own defaults untouched.
-            start = [
-              "launcher"
-              "wallpaper"
-              "workspaces"
-              "ezequiel/mango_layouts:btn"
-            ];
-          };
+        settings = lib.recursiveUpdate (noctaliaSettings config.home.homeDirectory) {
+          theme.templates.builtin_ids = [
+            "mango"
+            "gtk3"
+            "gtk4"
+          ];
+          # noctalia has no "add one widget" option -- setting `start` replaces
+          # the whole lane, so this reproduces its built-in default
+          # (src/config/config_types.h: launcher, wallpaper, workspaces) with
+          # the Mango Layouts plugin widget (see plugins.enabled below) added
+          # next to workspaces. center/end are left undeclared and keep
+          # noctalia's own defaults untouched.
+          bar.default.start = [
+            "launcher"
+            "wallpaper"
+            "workspaces"
+            "ezequiel/mango_layouts:btn"
+          ];
           widget.launcher = {
             # Swap the default "search" glyph for the NixOS snowflake, tinted
             # like every other bar glyph instead of shown in its original colours.
             custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
             custom_image_colorize = true;
           };
-          widget.media.hide_when_no_media = true;
-          dock.shadow = false;
-          shell.panel.shadow = false;
 
           # "Mango Layouts" community plugin: shows/switches mango's current
           # tiling layout from a bar widget; the widget itself is placed on the
