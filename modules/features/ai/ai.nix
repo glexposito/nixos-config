@@ -43,6 +43,8 @@ in
         enable = true;
         package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
       };
+      # Nix manages Pi's version, so skip its startup check for a newer release.
+      home.sessionVariables.PI_SKIP_VERSION_CHECK = "1";
 
       xdg.configFile."llama.cpp/models.ini".source = link "models.ini";
       programs.fish = {
