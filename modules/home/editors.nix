@@ -27,9 +27,15 @@
           fzf-lua
           gitsigns-nvim
           which-key-nvim
+          nvim-tree-lua
+          nvim-web-devicons
         ];
         extraPackages = [ pkgs.nixd ];
         initLua = ''
+          -- nvim-tree replaces the built-in file explorer.
+          vim.g.loaded_netrw = 1
+          vim.g.loaded_netrwPlugin = 1
+
           vim.g.mapleader = " "
           vim.cmd.colorscheme("dracula")
 
@@ -38,12 +44,23 @@
             callback = function() pcall(vim.treesitter.start) end,
           })
 
-          require("blink.cmp").setup({})
-          vim.lsp.enable("nixd")
+          require("blink.cmp").setup({
+            cmdline = {
+              keymap = { ["<Tab>"] = { "show", "accept" } },
+              completion = { menu = { auto_show = true } },
+            },
+          })
+          -- Full path: rustup's own rust-analyzer proxy comes first in PATH.
+          vim.lsp.config("rust_analyzer", { cmd = { "${pkgs.rust-analyzer}/bin/rust-analyzer" } })
+          vim.lsp.enable({ "nixd", "rust_analyzer" })
+          require("nvim-tree").setup()
 
           vim.keymap.set("n", "<leader>f", "<cmd>FzfLua files<cr>", { desc = "Find files" })
           vim.keymap.set("n", "<leader>/", "<cmd>FzfLua live_grep<cr>", { desc = "Search text" })
           vim.keymap.set("n", "<leader>b", "<cmd>FzfLua buffers<cr>", { desc = "Open buffers" })
+          vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "File sidebar" })
+          vim.keymap.set("n", "<leader>t", "<cmd>botright 15split | term<cr>i", { desc = "Terminal" })
+          vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Leave terminal" })
         '';
       };
 
