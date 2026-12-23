@@ -22,7 +22,7 @@
           opener = {
             edit = [
               {
-                run = ''micro "%s"'';
+                run = ''nvim "%s"'';
                 block = true;
               }
             ];
@@ -33,7 +33,7 @@
       programs.superfile = {
         enable = true;
         settings = {
-          editor = "hx";
+          editor = "nvim";
           theme = "dracula";
           ignore_missing_fields = true;
         };

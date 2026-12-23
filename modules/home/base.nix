@@ -9,7 +9,6 @@
     { config, pkgs, ... }:
     let
       firefoxDesktop = [ "firefox.desktop" ];
-      zedDesktop = [ "dev.zed.Zed.desktop" ];
     in
     {
       # NixOS supplies home.username and home.homeDirectory for each account.
@@ -61,7 +60,6 @@
         enable = true;
         defaultApplications = {
           "application/pdf" = firefoxDesktop;
-          "application/toml" = zedDesktop;
           "application/xhtml+xml" = firefoxDesktop;
           "image/avif" = firefoxDesktop;
           "image/bmp" = firefoxDesktop;
