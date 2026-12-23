@@ -78,7 +78,7 @@ This is a personal config, so fork it rather than cloning it directly. Your fork
 
    Available features are defined in `modules/features/` (see [Features](#features)). For a real host, see `modules/hosts/workstation/default.nix`, my desktop with an AMD GPU (it uses `nixos.desktop-noctalia`). There's nothing to register in `flake.nix`; every file under `modules/` is picked up automatically. Noctalia Greeter is configured in `modules/core/greetd.nix`; choose an installed desktop from its session list at login.
 
-5. For the state version, use the `system.stateVersion` value from your machine's `/etc/nixos/configuration.nix`. Set it in your host file, and set `home.stateVersion` in `modules/home/base.nix` to the same value. It's the release you installed with, so leave both alone when you upgrade later.
+5. For the state version, use the `system.stateVersion` value from your machine's `/etc/nixos/configuration.nix`. Set it in your host file; Home Manager uses the same value. It's the release you installed with, so leave it alone when you upgrade later.
 
 6. `git add` the new files (flakes ignore untracked files), then rebuild:
 

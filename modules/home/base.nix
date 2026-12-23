@@ -6,7 +6,7 @@
   };
 
   config.homeManager.base =
-    { config, pkgs, ... }:
+    { config, osConfig, pkgs, ... }:
     let
       firefoxDesktop = [ "firefox.desktop" ];
     in
@@ -80,6 +80,6 @@
 
       home.sessionPath = [ "$HOME/.local/bin" ];
 
-      home.stateVersion = "26.05";
+      home.stateVersion = osConfig.system.stateVersion;
     };
 }
