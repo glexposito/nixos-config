@@ -45,6 +45,9 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
     # Latest release; moves only on `nix flake update`.
     pi.url = "github:earendil-works/pi/stable";
+    # CachyOS kernel. Release branch only moves to kernels already in its binary
+    # cache. No nixpkgs follows: upstream warns it can mismatch patches and kernel.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
