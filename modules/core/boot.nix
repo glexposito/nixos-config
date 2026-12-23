@@ -13,11 +13,12 @@
         maxGenerations = 10;
       };
 
-      # CachyOS kernel (github:xddxdd/nix-cachyos-kernel), generic x86_64 build so
-      # it runs on every host. The pinned overlay uses the flake's own nixpkgs, so
-      # the kernel comes from its binary cache.
+      # CachyOS kernel (github:xddxdd/nix-cachyos-kernel). x86_64-v3 build: every
+      # host's CPU supports v3 (AVX2); a new host without it would not boot this.
+      # The pinned overlay uses the flake's own nixpkgs, so the kernel comes from
+      # its binary cache.
       nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
-      boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+      boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
 
       nix.settings = {
         extra-substituters = [ "https://cache.lantian.pub/lantian" ];
