@@ -30,8 +30,6 @@ in
           }
         ];
 
-        boot.kernel.sysctl."vm.swappiness" = 60;
-
         # The RTL8922AE (rtw89) loses beacons with power save on.
         networking.networkmanager.wifi.powersave = false;
 
