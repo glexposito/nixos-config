@@ -1,6 +1,6 @@
 {
   homeManager.base =
-    { pkgs, ... }:
+    { ... }:
     {
       programs.ghostty = {
         enable = true;
@@ -17,30 +17,28 @@
         };
       };
 
-      programs.foot = {
+      programs.alacritty = {
         enable = true;
+        theme = "dracula";
         settings = {
-          main = {
-            include = "${pkgs.foot.src}/themes/dracula";
-            font = "JetBrainsMono Nerd Font:pixelsize=15";
-            pad = "10x0";
-            dpi-aware = "yes";
-            initial-window-mode = "maximized";
+          font = {
+            normal.family = "Maple Mono NF";
+            size = 12;
           };
-
-          scrollback = {
-            indicator-position = "none";
+          window = {
+            opacity = 0.9;
+            padding = {
+              x = 10;
+              y = 10;
+            };
           };
-
-          colors-dark = {
-            alpha = 0.95;
-          };
-
-          csd = {
-            preferred = "none";
-            size = 0;
-            border-width = 0;
-            hide-when-maximized = "yes";
+          cursor = {
+            style = {
+              shape = "Beam";
+              blinking = "On";
+            };
+            blink_interval = 500;
+            blink_timeout = 0;
           };
         };
       };
