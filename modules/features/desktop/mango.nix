@@ -105,7 +105,7 @@ in
           bind =
             map (n: "SUPER,${toString n},view,${toString n},0") (lib.range 1 9)
             ++ [
-            "SUPER,Return,spawn,alacritty"
+            "SUPER,Return,spawn,xdg-terminal-exec"
             "SUPER,w,spawn,firefox"
             "SUPER,c,spawn,zeditor"
             "SUPER,e,spawn,alacritty -o font.size=16 -e superfile"

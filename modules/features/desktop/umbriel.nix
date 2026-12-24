@@ -127,6 +127,11 @@ in
           # Only our binds; the packaged ones (Mod+Q, Mod+O, ...) come from the
           # include. Mod+W and Mod+Comma are taken there, so these use free keys.
           keybinds = {
+            # Replaces the packaged kitty bind with the default terminal.
+            "Mod+Return" = {
+              action = "spawn xdg-terminal-exec";
+              repeat = false;
+            };
             "Mod+B" = "spawn firefox";
             "Mod+C" = "spawn zeditor";
             "Mod+E" = "spawn alacritty -o font.size=16 -e superfile";
