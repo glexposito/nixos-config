@@ -105,10 +105,10 @@ in
           bind =
             map (n: "SUPER,${toString n},view,${toString n},0") (lib.range 1 9)
             ++ [
-            "SUPER,Return,spawn,kitty"
+            "SUPER,Return,spawn,alacritty"
             "SUPER,w,spawn,firefox"
             "SUPER,c,spawn,zeditor"
-            "SUPER,e,spawn,kitty --override font_size=16 -- superfile"
+            "SUPER,e,spawn,alacritty -o font.size=16 -e superfile"
             "SUPER+SHIFT,E,spawn,luciole"
             "NONE,Print,spawn,noctalia msg screenshot-region"
             "SUPER,space,spawn,noctalia msg panel-toggle launcher"

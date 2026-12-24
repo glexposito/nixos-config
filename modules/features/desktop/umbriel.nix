@@ -129,7 +129,7 @@ in
           keybinds = {
             "Mod+B" = "spawn firefox";
             "Mod+C" = "spawn zeditor";
-            "Mod+E" = "spawn kitty --override font_size=16 -- superfile";
+            "Mod+E" = "spawn alacritty -o font.size=16 -e superfile";
             "Mod+Shift+E" = "spawn luciole";
             "Print" = "spawn noctalia msg screenshot-region";
             # Replaces the packaged scratchpad-toggle on this key.

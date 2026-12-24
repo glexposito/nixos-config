@@ -58,14 +58,14 @@ in
         # Overrides for caelestia-dots' variables.lua (used by its keybinds,
         # env and rules), merged in by its hyprland.lua before loading them.
         "caelestia/hypr-vars.lua".text = "return ${lib.generators.toLua { } {
-          terminal = "kitty";
+          terminal = "alacritty";
           kbTerminal = [
             "SUPER + T" # caelestia's default
             "SUPER + Return"
           ];
           cursorTheme = config.home.pointerCursor.name;
           editor = "zeditor";
-          fileExplorer = "kitty --override font_size=16 -- superfile";
+          fileExplorer = "alacritty -o font.size=16 -e superfile";
         }}\n";
       };
 

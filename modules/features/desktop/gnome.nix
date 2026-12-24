@@ -40,7 +40,7 @@ in
         menu-button-icon-image = 23;
       };
 
-      xdg.configFile."xdg-terminals.list".text = "kitty.desktop\n";
+      xdg.configFile."gnome-xdg-terminals.list".text = "kitty.desktop\n";
 
       dconf.settings."org/gnome/desktop/wm/keybindings" = {
         close = [ "<Super>q" ];
