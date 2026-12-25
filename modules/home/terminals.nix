@@ -22,7 +22,7 @@
         theme = "dracula";
         settings = {
           font = {
-            normal.family = "CommitMono Nerd Font";
+            normal.family = "JetBrainsMono Nerd Font";
             size = 12;
           };
           window = {
