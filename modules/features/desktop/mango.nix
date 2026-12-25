@@ -161,6 +161,7 @@ in
             "mango"
             "gtk3"
             "gtk4"
+            "luciole"
           ];
           # noctalia has no "add one widget" option -- setting `start` replaces
           # the whole lane, so this reproduces its built-in default

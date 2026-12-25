@@ -50,6 +50,7 @@ in
           "umbriel"
           "gtk3"
           "gtk4"
+          "luciole"
         ];
         # NixOS snowflake as the launcher icon, tinted like the other bar glyphs.
         widget.launcher = {
