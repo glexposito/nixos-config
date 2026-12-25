@@ -2,13 +2,13 @@
 
 NixOS configuration for my machines.
 
-### Mango + Noctalia
-
-![Mango with Noctalia Shell](assets/mango.png)
-
 ### Umbriel + Noctalia
 
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
+
+### Mango + Noctalia
+
+![Mango with Noctalia Shell](assets/mango.png)
 
 ## Hosts
 
@@ -57,8 +57,8 @@ This is a personal config, so fork it rather than cloning it directly. Your fork
          nixos.core
          nixos.<user>         # your account from step 3
 
-         nixos.mango          # desktops; pick one at login
-         nixos.umbriel
+         nixos.umbriel        # desktops; pick one at login
+         nixos.mango
 
          {
            networking.hostName = "<hostname>";
@@ -121,9 +121,9 @@ Host files should stay small: a list of features plus machine-specific settings.
 
 A host gets a feature by listing it; there are no `enable` options. Desktop environments:
 
+- **Umbriel**: `nixos.umbriel` (uses [Umbriel](https://github.com/noctalia-dev/umbriel) with its own Noctalia profile)
 - **GNOME**: `nixos.gnome`
 - **Mango**: `nixos.mango` (uses [mango](https://github.com/mangowm/mango), a dwl-based Wayland compositor, with [Noctalia Shell](https://github.com/noctalia-dev/noctalia))
-- **Umbriel**: `nixos.umbriel` (uses [Umbriel](https://github.com/noctalia-dev/umbriel) with its own Noctalia profile)
 
 `nixos.pc` bundles what every one of my machines gets: `nixos.core` and `nixos.guille`. Each host adds its own desktops on top.
 
