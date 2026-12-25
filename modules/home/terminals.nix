@@ -40,6 +40,7 @@
             blink_interval = 500;
             blink_timeout = 0;
           };
+          selection.save_to_clipboard = true;
         };
       };
 
