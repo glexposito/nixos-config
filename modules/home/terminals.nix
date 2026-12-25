@@ -55,7 +55,7 @@
           background_opacity = "0.95";
           window_padding_width = 10;
           hide_window_decorations = true;
-          # kitty saves Hyprland's tiled state as "maximized" and restores it on
+          # kitty saves a compositor's tiled state as "maximized" and restores it on
           # every launch, so new windows cover the workspace instead of tiling.
           remember_window_size = false;
           cursor_trail = 3;

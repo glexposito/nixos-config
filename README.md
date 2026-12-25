@@ -2,12 +2,6 @@
 
 NixOS configuration for my machines.
 
-### Hyprland + Caelestia
-
-![Caelestia lock screen](assets/celestia-lock-screen.png)
-
-![Hyprland with Caelestia Shell](assets/hyprland.png)
-
 ### Mango + Noctalia
 
 ![Mango with Noctalia Shell](assets/mango.png)
@@ -63,7 +57,8 @@ This is a personal config, so fork it rather than cloning it directly. Your fork
          nixos.core
          nixos.<user>         # your account from step 3
 
-         nixos.desktop-all    # installs GNOME, Hyprland, Mango and Umbriel; pick one at login
+         nixos.mango          # desktops; pick one at login
+         nixos.umbriel
 
          {
            networking.hostName = "<hostname>";
@@ -76,7 +71,7 @@ This is a personal config, so fork it rather than cloning it directly. Your fork
    }
    ```
 
-   Available features are defined in `modules/features/` (see [Features](#features)). For a real host, see `modules/hosts/workstation/default.nix`, my desktop with an AMD GPU (it uses `nixos.desktop-noctalia`). There's nothing to register in `flake.nix`; every file under `modules/` is picked up automatically. Noctalia Greeter is configured in `modules/core/greetd.nix`; choose an installed desktop from its session list at login.
+   Available features are defined in `modules/features/` (see [Features](#features)). For a real host, see `modules/hosts/workstation/default.nix`, my desktop with an AMD GPU. There's nothing to register in `flake.nix`; every file under `modules/` is picked up automatically. Noctalia Greeter is configured in `modules/core/greetd.nix`; choose an installed desktop from its session list at login.
 
 5. For the state version, use the `system.stateVersion` value from your machine's `/etc/nixos/configuration.nix`. Set it in your host file; Home Manager uses the same value. It's the release you installed with, so leave it alone when you upgrade later.
 
@@ -127,11 +122,8 @@ Host files should stay small: a list of features plus machine-specific settings.
 A host gets a feature by listing it; there are no `enable` options. Desktop environments:
 
 - **GNOME**: `nixos.gnome`
-- **Hyprland**: `nixos.hyprland` (uses [Caelestia Shell](https://github.com/caelestia-dots/shell) with Lua config from [caelestia-dots](https://github.com/caelestia-dots/caelestia))
 - **Mango**: `nixos.mango` (uses [mango](https://github.com/mangowm/mango), a dwl-based Wayland compositor, with [Noctalia Shell](https://github.com/noctalia-dev/noctalia))
 - **Umbriel**: `nixos.umbriel` (uses [Umbriel](https://github.com/noctalia-dev/umbriel) with its own Noctalia profile)
-- **Noctalia ones (Mango, Umbriel)**: `nixos.desktop-noctalia`
-- **All of them**: `nixos.desktop-all`
 
 `nixos.pc` bundles what every one of my machines gets: `nixos.core` and `nixos.guille`. Each host adds its own desktops on top.
 

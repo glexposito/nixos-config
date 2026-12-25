@@ -8,8 +8,8 @@ in
     description = "What every one of my machines gets: the base and my account.";
   };
 
-  # No desktop here: each host picks its own (nixos.desktop-all,
-  # nixos.desktop-noctalia, ...).
+  # No desktop here: each host picks its own (nixos.gnome,
+  # nixos.mango, nixos.umbriel).
   config.nixos.pc = {
     imports = [
       nixos.core

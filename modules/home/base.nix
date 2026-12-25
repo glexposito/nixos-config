@@ -32,9 +32,7 @@
       # export XCURSOR_THEME/XCURSOR_SIZE, which is what Wayland compositors use
       # for the actual system cursor. home.pointerCursor sets both (env vars +
       # GTK), so it applies compositor-agnostically instead of needing each
-      # compositor's own mechanism (Hyprland gets this from caelestia-dots'
-      # `env = XCURSOR_THEME,...` in hypr/hyprland/env.lua; mango has no
-      # equivalent of its own).
+      # compositor's own mechanism (mango has none).
       home.pointerCursor = {
         enable = true;
         package = pkgs.bibata-cursors;
