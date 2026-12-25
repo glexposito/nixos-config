@@ -15,11 +15,9 @@
 
       home.file.".local/share/wallpapers/nix-binary-black.png".source =
         "${pkgs.nixos-artwork.wallpapers.binary-black}/share/backgrounds/nixos/nix-wallpaper-binary-black.png";
-      # Pinned to a commit so upstream changes can't break the hash.
-      home.file.".local/share/wallpapers/this-wallpaper-is-not-available.png".source = pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/AngelJumbo/gruvbox-wallpapers/96e43c06be7686156bd82f1be192f33b1b694b1b/wallpapers/minimalistic/this-wallpaper-is-not-available.png";
-        hash = "sha256-H9I19lQ7CEWojJtpZCrF6MRWsXPcOGtOrtzjNYQdma8=";
-      };
+      # From github.com/AngelJumbo/gruvbox-wallpapers
+      home.file.".local/share/wallpapers/this-wallpaper-is-not-available.png".source =
+        ../../assets/wallpapers/this-wallpaper-is-not-available.png;
 
       gtk = {
         enable = true;
