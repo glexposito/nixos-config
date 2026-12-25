@@ -4,14 +4,13 @@
     {
       programs.zed-editor = {
         enable = true;
-        extensions = [ "kanagawa-themes" ];
-        userSettings.theme = "Kanagawa Wave";
+        userSettings.theme = "Gruvbox Dark";
       };
 
       programs.micro = {
         enable = true;
         settings = {
-          colorscheme = "dracula-tc";
+          colorscheme = "gruvbox-tc";
           diffgutter = true;
         };
       };
@@ -20,7 +19,7 @@
         enable = true;
         defaultEditor = true;
         plugins = with pkgs.vimPlugins; [
-          kanagawa-nvim
+          gruvbox-nvim
           nvim-treesitter.withAllGrammars
           nvim-lspconfig
           blink-cmp
@@ -37,7 +36,7 @@
           vim.g.loaded_netrwPlugin = 1
 
           vim.g.mapleader = " "
-          vim.cmd.colorscheme("kanagawa-wave")
+          vim.cmd.colorscheme("gruvbox")
 
           -- pcall: filetypes without a grammar keep the regular highlighting.
           vim.api.nvim_create_autocmd("FileType", {

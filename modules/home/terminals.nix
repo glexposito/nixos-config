@@ -5,7 +5,7 @@
       programs.ghostty = {
         enable = true;
         settings = {
-          theme = "Kanagawa Wave";
+          theme = "Gruvbox Dark";
           background-opacity = 0.95;
           background-opacity-cells = true;
           window-padding-x = 10;
@@ -19,7 +19,7 @@
 
       programs.alacritty = {
         enable = true;
-        theme = "kanagawa_wave";
+        theme = "gruvbox_dark";
         settings = {
           font = {
             normal.family = "JetBrainsMono Nerd Font";
@@ -46,7 +46,7 @@
 
       programs.kitty = {
         enable = true;
-        themeFile = "kanagawa";
+        themeFile = "gruvbox-dark";
         font = {
           name = "JetBrainsMono Nerd Font";
           size = 12;

@@ -24,11 +24,7 @@
 
       programs.bat = {
         enable = true;
-        config.theme = "kanagawa";
-        themes.kanagawa = {
-          src = pkgs.vimPlugins.kanagawa-nvim;
-          file = "extras/tmTheme/kanagawa.tmTheme";
-        };
+        config.theme = "gruvbox-dark";
       };
 
       programs.eza = {
@@ -44,11 +40,6 @@
       programs.starship = {
         enable = true;
         presets = [ "pure-preset" ];
-        # NixOS snowflake (Nerd Font U+F313) before the preset's prompt symbol.
-        settings.character = {
-          success_symbol = "[ ❯](purple)";
-          error_symbol = "[ ❯](red)";
-        };
       };
     };
 }
