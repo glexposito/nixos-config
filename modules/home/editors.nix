@@ -4,8 +4,8 @@
     {
       programs.zed-editor = {
         enable = true;
-        extensions = [ "dracula" ];
-        userSettings.theme = "Dracula";
+        extensions = [ "kanagawa-themes" ];
+        userSettings.theme = "Kanagawa Wave";
       };
 
       programs.micro = {
@@ -20,7 +20,7 @@
         enable = true;
         defaultEditor = true;
         plugins = with pkgs.vimPlugins; [
-          dracula-nvim
+          kanagawa-nvim
           nvim-treesitter.withAllGrammars
           nvim-lspconfig
           blink-cmp
@@ -37,7 +37,7 @@
           vim.g.loaded_netrwPlugin = 1
 
           vim.g.mapleader = " "
-          vim.cmd.colorscheme("dracula")
+          vim.cmd.colorscheme("kanagawa-wave")
 
           -- pcall: filetypes without a grammar keep the regular highlighting.
           vim.api.nvim_create_autocmd("FileType", {

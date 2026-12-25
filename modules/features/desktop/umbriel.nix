@@ -51,8 +51,11 @@ in
           "gtk3"
           "gtk4"
         ];
-        # Noctalia's icon font ships an "umbriel" glyph (U+F066).
-        widget.launcher.glyph = "umbriel";
+        # NixOS snowflake as the launcher icon, tinted like the other bar glyphs.
+        widget.launcher = {
+          custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+          custom_image_colorize = true;
+        };
       };
     in
     {
@@ -72,7 +75,7 @@ in
             # column width, etc. Like mango's source_optional=/etc/mango/config.conf,
             # only our changes go below; this file is applied last and wins.
             files = [ "${config.programs.umbriel.package}/share/umbriel/config.toml" ];
-            # Dracula colours from noctalia's umbriel template. Optional so umbriel
+            # Kanagawa colours from noctalia's umbriel template. Optional so umbriel
             # still starts before noctalia first writes it.
             optional.files = [ "noctalia.toml" ];
           };

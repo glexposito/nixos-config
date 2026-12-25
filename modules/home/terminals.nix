@@ -5,7 +5,7 @@
       programs.ghostty = {
         enable = true;
         settings = {
-          theme = "Dracula";
+          theme = "Kanagawa Wave";
           background-opacity = 0.95;
           background-opacity-cells = true;
           window-padding-x = 10;
@@ -19,7 +19,7 @@
 
       programs.alacritty = {
         enable = true;
-        theme = "dracula";
+        theme = "kanagawa_wave";
         settings = {
           font = {
             normal.family = "JetBrainsMono Nerd Font";
@@ -46,7 +46,7 @@
 
       programs.kitty = {
         enable = true;
-        themeFile = "Dracula";
+        themeFile = "kanagawa";
         font = {
           name = "JetBrainsMono Nerd Font";
           size = 12;

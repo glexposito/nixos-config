@@ -12,13 +12,13 @@
     theme = {
       mode = "dark";
       source = "builtin";
-      builtin = "Dracula";
+      builtin = "Kanagawa";
     };
     wallpaper = {
       enabled = true;
       # Noctalia's docs say this should be an absolute path -- it's a
       # QML app, not a shell, so it never expands "~".
-      default.path = "${homeDirectory}/.local/share/wallpapers/nix-dracula.png";
+      default.path = "${homeDirectory}/.local/share/wallpapers/nix-kanagawa.png";
     };
     location = {
       auto_locate = false;

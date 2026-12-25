@@ -34,7 +34,7 @@
         enable = true;
         settings = {
           editor = "nvim";
-          theme = "dracula";
+          theme = "tokyonight";
           ignore_missing_fields = true;
         };
       };

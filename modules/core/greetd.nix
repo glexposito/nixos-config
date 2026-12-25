@@ -5,7 +5,7 @@
       services.displayManager.noctalia-greeter = {
         enable = true;
         settings = {
-          appearance.scheme = "Dracula";
+          appearance.scheme = "Kanagawa";
           session.default = "Umbriel";
           cursor.size = 24;
           keyboard.layout = "us";

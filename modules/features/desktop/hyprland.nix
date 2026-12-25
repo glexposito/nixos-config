@@ -105,7 +105,7 @@ in
             "hyprland.start"
             (lib.generators.mkLuaInline ''
               function()
-                hl.exec_cmd("caelestia scheme set -n dracula && caelestia wallpaper -f ~/.local/share/wallpapers/caelestia.webp")
+                hl.exec_cmd("caelestia scheme set -n tokyonight && caelestia wallpaper -f ~/.local/share/wallpapers/caelestia.webp")
               end'')
           ];
         };
@@ -123,7 +123,7 @@ in
         cli.enable = true;
         # caelestia-cli otherwise writes Papirus-{Dark,Light} (not installed) as
         # the GTK/Qt icon theme whenever it applies a scheme; match gtk.iconTheme.
-        cli.settings.theme.iconTheme = "Tela-dracula-dark";
+        cli.settings.theme.iconTheme = "Tela-nord-dark";
         # Unset falls back to the os-release logo, Tela's badged nix-snowflake,
         # which caelestia tints into a solid disc (caelestia-dots/shell#416).
         settings.general.logo = "caelestia";
