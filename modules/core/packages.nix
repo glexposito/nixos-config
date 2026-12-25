@@ -26,7 +26,7 @@
       };
 
       fonts.packages = with pkgs; [
-        maple-mono.NF
+        nerd-fonts.commit-mono
         nerd-fonts.jetbrains-mono
       ];
 

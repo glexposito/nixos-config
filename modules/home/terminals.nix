@@ -22,7 +22,7 @@
         theme = "dracula";
         settings = {
           font = {
-            normal.family = "Maple Mono NF";
+            normal.family = "CommitMono Nerd Font";
             size = 12;
           };
           window = {
@@ -34,7 +34,7 @@
           };
           cursor = {
             style = {
-              shape = "Beam";
+              shape = "Block";
               blinking = "On";
             };
             blink_interval = 500;
