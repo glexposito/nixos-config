@@ -15,12 +15,11 @@
 
       home.file.".local/share/wallpapers/nix-binary-black.png".source =
         "${pkgs.nixos-artwork.wallpapers.binary-black}/share/backgrounds/nixos/nix-wallpaper-binary-black.png";
-      # nixos-artwork's dracula wallpaper redrawn at 4K in Gruvbox's colours.
-      home.file.".local/share/wallpapers/nix-gruvbox.png".source =
-        pkgs.runCommand "nix-gruvbox-4k.png" { nativeBuildInputs = [ pkgs.imagemagick pkgs.librsvg ]; } ''
-          rsvg-convert -w 380 ${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg -o logo.png
-          magick -size 3840x2160 xc:'#282828' \( logo.png -fill '#b8bb26' -colorize 100 \) -gravity center -composite $out
-        '';
+      # Pinned to a commit so upstream changes can't break the hash.
+      home.file.".local/share/wallpapers/this-wallpaper-is-not-available.png".source = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/AngelJumbo/gruvbox-wallpapers/96e43c06be7686156bd82f1be192f33b1b694b1b/wallpapers/minimalistic/this-wallpaper-is-not-available.png";
+        hash = "sha256-H9I19lQ7CEWojJtpZCrF6MRWsXPcOGtOrtzjNYQdma8=";
+      };
 
       gtk = {
         enable = true;
