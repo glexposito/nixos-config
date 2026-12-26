@@ -10,7 +10,7 @@ in
       nixos.core
       nixos.guille
       nixos.sol
-      nixos.umbriel
+      nixos.desktop.umbriel
 
       {
         networking.hostName = "servitor";

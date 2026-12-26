@@ -95,6 +95,27 @@
         "type": "github"
       }
     },
+    "kiri": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797928625,
+        "narHash": "sha256-r1EHsQOJaAc1Dk74EA97WdsZB0dZ8bgaAz6eUkJt39Y=",
+        "owner": "libracoder",
+        "repo": "kiri",
+        "rev": "f0b14c35c073338eaefcde98697ff5bb312d182f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "libracoder",
+        "ref": "v0.3.4",
+        "repo": "kiri",
+        "type": "github"
+      }
+    },
     "luciole": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -266,6 +287,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "kiri": "kiri",
         "luciole": "luciole",
         "mango": "mango",
         "nixpkgs": "nixpkgs_2",

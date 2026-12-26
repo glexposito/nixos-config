@@ -4,21 +4,21 @@ let
   noctaliaSettings = config.noctaliaSettings;
 in
 {
-  options.nixos.umbriel = lib.mkOption {
+  options.nixos.desktop.umbriel = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Umbriel desktop.";
   };
-  options.homeManager.umbriel = lib.mkOption {
+  options.homeManager.desktop.umbriel = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Home side of Umbriel: compositor config and its own Noctalia profile.";
   };
 
-  config.nixos.umbriel =
+  config.nixos.desktop.umbriel =
     { lib, ... }:
     {
       imports = [ inputs.umbriel.nixosModules.default ];
 
-      home-manager.sharedModules = [ hm.umbriel ];
+      home-manager.sharedModules = [ hm.desktop.umbriel ];
 
       programs.umbriel.enable = true;
 
@@ -35,7 +35,7 @@ in
       };
     };
 
-  config.homeManager.umbriel =
+  config.homeManager.desktop.umbriel =
     { config, pkgs, lib, osConfig, ... }:
     let
       # Noctalia under umbriel runs as its own profile: separate config and state

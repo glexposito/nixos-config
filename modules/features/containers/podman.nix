@@ -3,19 +3,19 @@ let
   hm = config.homeManager;
 in
 {
-  options.nixos.podman = lib.mkOption {
+  options.nixos.containers.podman = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Podman container support.";
   };
-  options.homeManager.podman = lib.mkOption {
+  options.homeManager.containers.podman = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Home side of podman: per-user API socket connection.";
   };
 
-  config.nixos.podman =
+  config.nixos.containers.podman =
     { pkgs, ... }:
     {
-      home-manager.sharedModules = [ hm.podman ];
+      home-manager.sharedModules = [ hm.containers.podman ];
 
       virtualisation = {
         containers = {
@@ -40,7 +40,7 @@ in
       ];
     };
 
-  config.homeManager.podman =
+  config.homeManager.containers.podman =
     { config, osConfig, pkgs, ... }:
     let
       uid = osConfig.users.users.${config.home.username}.uid;

@@ -4,21 +4,21 @@ let
   noctaliaSettings = config.noctaliaSettings;
 in
 {
-  options.nixos.mango = lib.mkOption {
+  options.nixos.desktop.mango = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Mango (mangowc) desktop.";
   };
-  options.homeManager.mango = lib.mkOption {
+  options.homeManager.desktop.mango = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Home side of Mango: compositor config and Noctalia.";
   };
 
-  config.nixos.mango =
+  config.nixos.desktop.mango =
     { lib, config, pkgs, ... }:
     {
       imports = [ inputs.mango.nixosModules.mango ];
 
-      home-manager.sharedModules = [ hm.mango ];
+      home-manager.sharedModules = [ hm.desktop.mango ];
 
       programs.mango = {
         enable = true;
@@ -50,7 +50,7 @@ in
       services.power-profiles-daemon.enable = lib.mkDefault true;
     };
 
-  config.homeManager.mango =
+  config.homeManager.desktop.mango =
     { config, pkgs, osConfig, ... }:
     {
       imports = [

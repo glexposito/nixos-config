@@ -9,7 +9,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 - **A polished Umbriel desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too, and you can switch on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Easy to pick apart:** each feature is one file or folder, and a machine turns it on with one line. Nothing to register, no `enable` options.
-- **Ready for daily use:** gaming with Steam, containers with Podman or Docker, Kubernetes and virtual machines.
+- **Ready for daily use:** gaming with Steam, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
 See [`modules/features/`](modules/features/) for everything.
 
@@ -76,7 +76,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
          ./_hardware-configuration.nix
          nixos.core
          nixos.<user>
-         nixos.umbriel # add more features here
+         nixos.desktop.umbriel # add more features here
 
          {
            networking.hostName = "<host>";
@@ -122,7 +122,7 @@ These are set for me, so change them in your fork:
 
 Every `.nix` file under `modules/` is loaded automatically, so there's nothing to register in `flake.nix`. The exception is any path containing `/_`, like the generated hardware files.
 
-This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built with [flake-parts](https://flake.parts) and [import-tree](https://github.com/denful/import-tree). Each file adds to a named module, such as `nixos.gaming`, and a machine turns it on by listing that name. There are no `enable` options. A feature's system and Home Manager settings live in the same file.
+This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built with [flake-parts](https://flake.parts) and [import-tree](https://github.com/denful/import-tree). Each file adds to a named module, such as `nixos.gaming` or `nixos.desktop.umbriel`, and a machine turns it on by listing that name. There are no `enable` options. A feature's system and Home Manager settings live in the same file.
 
 ## Development environments
 

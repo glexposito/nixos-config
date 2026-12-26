@@ -9,11 +9,11 @@ in
       ./_hardware-configuration.nix
       nixos.core
       nixos.guille
-      nixos.umbriel
+      nixos.desktop.umbriel
 
       nixos.ai
       nixos.gaming
-      nixos.podman
+      nixos.containers.kiri
 
       {
         networking.hostName = "omnissiah";

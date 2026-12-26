@@ -3,19 +3,19 @@ let
   hm = config.homeManager;
 in
 {
-  options.nixos.gnome = lib.mkOption {
+  options.nixos.desktop.gnome = lib.mkOption {
     type = lib.types.deferredModule;
     description = "GNOME desktop.";
   };
-  options.homeManager.gnome = lib.mkOption {
+  options.homeManager.desktop.gnome = lib.mkOption {
     type = lib.types.deferredModule;
     description = "Home side of GNOME: extensions and keybinds.";
   };
 
-  config.nixos.gnome =
+  config.nixos.desktop.gnome =
     { pkgs, ... }:
     {
-      home-manager.sharedModules = [ hm.gnome ];
+      home-manager.sharedModules = [ hm.desktop.gnome ];
 
       services.desktopManager.gnome.enable = true;
 
@@ -25,7 +25,7 @@ in
       ];
     };
 
-  config.homeManager.gnome =
+  config.homeManager.desktop.gnome =
     { pkgs, ... }:
     {
       programs.gnome-shell = {

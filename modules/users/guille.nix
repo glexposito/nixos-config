@@ -17,6 +17,7 @@
         description = "Guillermo";
         extraGroups = [ "networkmanager" "wheel" ]
           ++ lib.optional config.virtualisation.docker.enable "docker"
+          ++ lib.optional (config.services.kiri.enable or false) "kiri"
           ++ lib.optional config.services.k3s.enable "k3s"
           ++ lib.optional config.programs.gamemode.enable "gamemode";
         shell = pkgs.fish;

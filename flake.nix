@@ -27,6 +27,10 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
     # Latest release; moves only on `nix flake update`.
     pi.url = "github:earendil-works/pi/stable";
+    kiri = {
+      url = "github:libracoder/kiri/v0.3.4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
