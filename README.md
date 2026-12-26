@@ -80,7 +80,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
          {
            networking.hostName = "<host>";
-           time.timeZone = "Europe/Madrid";
+           time.timeZone = "Pacific/Auckland";
            i18n.defaultLocale = "en_US.UTF-8";
            system.stateVersion = "26.05"; # copy yours from /etc/nixos/configuration.nix
          }
