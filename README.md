@@ -9,7 +9,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 - **A polished Umbriel desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too, and you can switch on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Easy to pick apart:** each feature is one file or folder, and a machine turns it on with one line. Nothing to register, no `enable` options.
-- **Ready for daily use:** gaming with Steam, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
+- **Ready for daily use:** gaming with Steam, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
 See [`modules/features/`](modules/features/) for everything.
 
@@ -128,6 +128,8 @@ This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built w
 
 > [!TIP]
 > I strongly suggest using a devenv per project for local development, instead of installing languages and SDKs system-wide. Check the [devenv docs](https://devenv.sh/getting-started/) to learn how it works.
+>
+> The base system still includes Node, Rust and Python for quick scripts and tools.
 
 Home Manager installs [devenv](https://devenv.sh/) with Fish integration. `~/nixos-config/devenvs/` holds [out-of-tree devenvs](https://devenv.sh/guides/out-of-tree-devenvs/), currently one for .NET (`dotnet`). You can use them from any project without adding devenv files to it. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
 
