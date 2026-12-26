@@ -142,3 +142,7 @@ devenv --from "path:$HOME/nixos-config/devenvs/<name>" shell
 Run `exit` to leave the shell.
 
 To update the project's `devenv.lock` to the latest inputs, run `update` instead of `shell`. This only affects the current project.
+
+## License
+
+[MIT](LICENSE), except the wallpaper in `assets/wallpapers/`, which comes from [gruvbox-wallpapers](https://github.com/AngelJumbo/gruvbox-wallpapers) and belongs to its original author.
