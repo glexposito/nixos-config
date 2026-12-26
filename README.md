@@ -4,8 +4,6 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
-Use it as a starting point for your own machines, or just borrow ideas from [`modules/features/`](modules/features/).
-
 ## What you get
 
 - **A polished Umbriel desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too, and you can switch on the login screen.
