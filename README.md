@@ -1,6 +1,6 @@
 # nixos-config
 
-NixOS configuration for my machines.
+Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
 ### Umbriel + Noctalia
 
