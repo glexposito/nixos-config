@@ -8,23 +8,12 @@ Use it as a starting point for your own machines, or just borrow ideas from [`mo
 
 ## What you get
 
-Every machine gets the base: Fish with Starship, Neovim, Zed, Alacritty, Kitty and Ghostty, Firefox, the Zen kernel and the Limine bootloader, mostly themed in Gruvbox.
+- **A polished Umbriel desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too, and you can switch on the login screen.
+- **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
+- **Easy to pick apart:** each feature is one file or folder, and a machine turns it on with one line. Nothing to register, no `enable` options.
+- **Ready for daily use:** gaming with Steam, containers with Podman or Docker, Kubernetes and virtual machines.
 
-On top of that, each machine lists the features it wants:
-
-| Feature | What it adds |
-| --- | --- |
-| `nixos.umbriel` | [Umbriel](https://github.com/noctalia-dev/umbriel) desktop with [Noctalia](https://github.com/noctalia-dev/noctalia) as its bar, launcher and lock screen (shown above) |
-| `nixos.mango` | [Mango](https://github.com/mangowm/mango) desktop, also with Noctalia |
-| `nixos.gnome` | GNOME desktop with a few extensions and shortcuts |
-| `nixos.ai` | llama.cpp (Vulkan) with [model presets](modules/features/ai/), and the [Pi](https://pi.dev/) agent |
-| `nixos.gaming` | Steam with Proton GE, GameMode, RetroArch, OpenRA and Beyond All Reason |
-| `nixos.podman` | Podman with Docker compatibility, Podman Desktop and lazydocker |
-| `nixos.docker` | Docker, Docker Compose and lazydocker |
-| `nixos.k3s` | Single-node Kubernetes with kubectl, Helm and k9s |
-| `nixos.virtualisation` | Virtual machines with GNOME Boxes |
-
-You can list several desktops and pick one on the login screen.
+See [`modules/features/`](modules/features/) for everything.
 
 ## Quick start
 
