@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   homeManager.base =
     { pkgs, ... }:
@@ -19,6 +20,7 @@
 
       programs.devenv = {
         enable = true;
+        package = inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.devenv;
         enableFishIntegration = true;
       };
 

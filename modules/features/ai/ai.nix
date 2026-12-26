@@ -23,7 +23,7 @@ in
       home-manager.sharedModules = [ hm.ai ];
 
       environment.systemPackages = with pkgs; [
-        llama-cpp-vulkan
+        inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.llama-cpp-vulkan
       ];
     };
 

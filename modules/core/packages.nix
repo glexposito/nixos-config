@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   nixos.core =
     { pkgs, ... }:
@@ -33,7 +34,7 @@
         # desktop
         discord
         google-chrome
-        mission-center
+        inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.mission-center
         resources
         vulkan-tools
 
@@ -50,7 +51,7 @@
         gcc
         gnumake
         nil
-        python3
+        inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.python3
         uv
 
         # cli tools
