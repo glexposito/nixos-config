@@ -27,3 +27,34 @@ The `strata` provider points at [Strata](https://github.com/Niko1221/Strata) on 
 - `~/.config/llama.cpp/models.ini` → `models.ini`
 - `~/.pi/agent/models.json` → `pi-models.json`
 - `~/.prime/agent/models.json` → `pi-models.json` (Prime Agent reads the same format)
+
+## Benchmarks
+
+Generation speed on an RX 9070 XT (16 GB) with a Core Ultra 7 265K and 64 GB of RAM. These come from real sessions, not a controlled benchmark.
+
+### llama.cpp
+
+Vulkan backend, with the models in `models.ini`. The settings used here are in bold.
+
+| Model | Draft | `spec-draft-n-max` | Accepted | tok/s |
+| --- | --- | --- | --- | --- |
+| Muse Glimmer 1.5 30B (IQ3_XXS) | none | - | - | 40+ |
+| | **DFlash** | **3** | 42-73% | 52-74 |
+| | DFlash | 4 | 32-85% | 49-91 |
+| | DFlash | 15 (model card) | 14-38% | ~27 |
+| MiniCPM5 15B-A2.5B (Q4_K_M) | **none** | - | - | ~150 |
+| | DSpark | 2 | 39-56% | 119-151 |
+| | DSpark | 7 | not recorded | slower than none |
+
+### Strata
+
+For mixture-of-experts models too big for 16 GB of VRAM, I use [Strata](https://github.com/Niko1221/Strata), which keeps the most-used experts on the GPU and the rest in system RAM.
+
+It isn't managed by this config. Strata has no Nix package yet (its flake is only a CUDA development shell), so I installed it by hand. Only the Pi provider in `pi-models.json` lives here.
+
+| Model | Size | Median tok/s | Typical range |
+| --- | --- | --- | --- |
+| Qwen4 35B-A3B (GSQ-RCO Q4_K_S) | 20.9 GB | 107 | 79-150 |
+| NemoChonk Nano 95B-A7B (Ultra) | 50.7 GB | 48 | 37-52 |
+
+From Strata 0.2.x server logs at 256K max context, counting only replies of 200+ tokens (43 for Qwen4, 53 for NemoChonk). The range covers the middle 80%.
