@@ -6,10 +6,6 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
-### Mango + Noctalia
-
-![Mango with Noctalia Shell](assets/mango.png)
-
 ## Hosts
 
 Hostnames come from the Adeptus Mechanicus of Warhammer 40k:
