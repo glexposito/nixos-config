@@ -2,43 +2,80 @@
 
 Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
-### Umbriel + Noctalia
-
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
-## Hosts
+Use it as a starting point for your own machines, or just borrow ideas from [`modules/features/`](modules/features/).
 
-Hostnames come from the Adeptus Mechanicus of Warhammer 40k:
+## What you get
 
-- `omnissiah` (`workstation`, desktop with AMD GPU): the Machine God, the source of all knowledge and the spirit inside every machine.
-- `servitor` (`zenbook`, ASUS Zenbook laptop): a mind-wiped cyborg that obediently serves the Omnissiah.
+Every machine gets the base: Fish with Starship, Neovim, Zed, Alacritty, Kitty and Ghostty, Firefox, the Zen kernel and the Limine bootloader, mostly themed in Gruvbox.
 
-## Usage
+On top of that, each machine lists the features it wants:
 
-The hosts and users in this repo are mine. To use it on your machine, add your own. It assumes an x86_64 machine booting in UEFI mode, as `modules/core/boot.nix` installs the Limine bootloader with EFI support.
+| Feature | What it adds |
+| --- | --- |
+| `nixos.umbriel` | [Umbriel](https://github.com/noctalia-dev/umbriel) desktop with [Noctalia](https://github.com/noctalia-dev/noctalia) as its bar, launcher and lock screen (shown above) |
+| `nixos.mango` | [Mango](https://github.com/mangowm/mango) desktop, also with Noctalia |
+| `nixos.gnome` | GNOME desktop with a few extensions and shortcuts |
+| `nixos.ai` | llama.cpp (Vulkan) with [model presets](modules/features/ai/), and the [Pi](https://pi.dev/) agent |
+| `nixos.gaming` | Steam with Proton GE, GameMode, RetroArch, OpenRA and Beyond All Reason |
+| `nixos.podman` | Podman with Docker compatibility, Podman Desktop and lazydocker |
+| `nixos.docker` | Docker, Docker Compose and lazydocker |
+| `nixos.k3s` | Single-node Kubernetes with kubectl, Helm and k9s |
+| `nixos.virtualisation` | Virtual machines with GNOME Boxes |
 
-This is a personal config, so fork it rather than cloning it directly. Your fork is where you commit your own hosts and users, and you can still pull in updates from this repo. If you add a feature others could use, pull requests are welcome.
+You can list several desktops and pick one on the login screen.
 
-1. Fork the repo on GitHub, then clone your fork into `~/nixos-config`. The shell aliases and the AI config symlinks expect it there. A fresh NixOS install has no Git, so get a shell with it first:
+## Quick start
+
+You need NixOS already installed on an x86_64 machine that boots in UEFI mode. In these steps, replace `<host>` with any name for your machine and `<user>` with the account name you already use.
+
+> [!NOTE]
+> This replaces your current bootloader with Limine. To keep yours, change `modules/core/boot.nix` before building.
+
+1. **Fork this repo**, then clone your fork into `~/nixos-config`. Some aliases and links expect it there.
 
    ```bash
    nix-shell -p git
-   git clone https://github.com/<your-user>/nixos-config.git ~/nixos-config
+   git clone https://github.com/<your-github-name>/nixos-config.git ~/nixos-config
    cd ~/nixos-config
    ```
 
-2. Create a folder for your host and generate its hardware config. Replace `<host>` with any name you like, here and in the next steps:
+2. **Generate your hardware config:**
 
    ```bash
    mkdir modules/hosts/<host>
    sudo nixos-generate-config --show-hardware-config > modules/hosts/<host>/_hardware-configuration.nix
    ```
 
-   The leading `_` keeps it out of the automatic import (see [Structure](#structure)).
+3. **Create your user** in `modules/users/<user>.nix`:
 
-3. Create your user as `modules/users/<user>.nix`, following [Users](#users). Replace `<user>` with your account name, here and in the next steps.
+   ```nix
+   { lib, ... }:
+   {
+     options.nixos.<user> = lib.mkOption {
+       type = lib.types.deferredModule;
+     };
 
-4. Create `modules/hosts/<host>/default.nix`. List the features you want, your user, and your machine's hostname, timezone, locale and state version:
+     config.nixos.<user> =
+       { pkgs, ... }:
+       {
+         users.users.<user> = {
+           isNormalUser = true;
+           uid = 1000; # must match the output of `id -u`
+           extraGroups = [ "networkmanager" "wheel" ]; # wheel allows sudo
+           shell = pkgs.fish;
+         };
+
+         home-manager.users.<user>.programs.git.settings.user = {
+           name = "Your Name";
+           email = "you@example.com";
+         };
+       };
+   }
+   ```
+
+4. **Create your machine** in `modules/hosts/<host>/default.nix`:
 
    ```nix
    { inputs, config, ... }:
@@ -51,85 +88,61 @@ This is a personal config, so fork it rather than cloning it directly. Your fork
        modules = [
          ./_hardware-configuration.nix
          nixos.core
-         nixos.<user>         # your account from step 3
-
-         nixos.umbriel        # desktops; pick one at login
-         nixos.mango
+         nixos.<user>
+         nixos.umbriel # add more features here
 
          {
-           networking.hostName = "<hostname>";
-           time.timeZone = "<Region/City>";     # e.g. "Europe/Madrid"
-           i18n.defaultLocale = "<locale>";     # e.g. "en_US.UTF-8"
-           system.stateVersion = "<version>";   # e.g. "26.05", see step 5
+           networking.hostName = "<host>";
+           time.timeZone = "Europe/Madrid";
+           i18n.defaultLocale = "en_US.UTF-8";
+           system.stateVersion = "26.05"; # copy yours from /etc/nixos/configuration.nix
          }
        ];
      };
    }
    ```
 
-   Available features are defined in `modules/features/` (see [Features](#features)). For a real host, see `modules/hosts/workstation/default.nix`, my desktop with an AMD GPU. There's nothing to register in `flake.nix`; every file under `modules/` is picked up automatically. Noctalia Greeter is configured in `modules/core/greetd.nix`; choose an installed desktop from its session list at login.
+   Keep the `stateVersion` you installed NixOS with, even when you upgrade later.
 
-5. For the state version, use the `system.stateVersion` value from your machine's `/etc/nixos/configuration.nix`. Set it in your host file; Home Manager uses the same value. It's the release you installed with, so leave it alone when you upgrade later.
-
-6. `git add` the new files (flakes ignore untracked files), then rebuild:
+5. **Build it.** Flakes ignore files Git doesn't know about, so add them first:
 
    ```bash
+   git add .
    sudo nixos-rebuild switch --flake .#<host>
    ```
 
-7. Before rebooting, set a password for your account (`sudo passwd <user>`), otherwise you can't log in.
+6. **Check your password before you reboot.** If `<user>` is a new account, it has none yet and you won't be able to log in. Set one with `sudo passwd <user>`.
 
-## Users
+### Make it yours
 
-Accounts are defined under `modules/users/`, each as `nixos.<name>`. This repo ships with my own accounts as examples; replace them with your own.
+These are set for me, so change them in your fork:
 
-- `nixos.guille` is listed by both hosts. It uses Fish, has admin access, and gets Docker and GameMode access on hosts that include `nixos.docker` or `nixos.gaming`.
-- `nixos.sol` is listed only by the Zenbook, so it exists only there. It uses Fish with the shared shell aliases and has network management access.
+- **Weather location:** `location.address` in `modules/features/desktop/noctalia.nix`.
+- **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/home/shell.nix` point to my machines.
+- **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
+- **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
+- **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`. Then put your host's name in `.github/workflows/update-flake-lock.yml`, which checks both of mine.
 
-Every account receives the shared home configuration (`homeManager.base`, from `modules/home/`) through `home-manager.sharedModules` in `modules/core/home-manager.nix`, plus the home half of each feature the host lists. Home Manager derives each username and home directory from the corresponding NixOS account.
+## How it's organised
 
-To define your own user, create `modules/users/<name>.nix`, declaring `options.nixos.<name>` and setting `users.users.<name>` and `home-manager.users.<name>` in `config.nixos.<name>`, like the existing users. Then add `nixos.<name>` to the hosts that should have it. Remove or replace the example accounts you don't need.
+| Folder | What's in it |
+| --- | --- |
+| `modules/core/` | `nixos.core`, the system base every machine gets |
+| `modules/home/` | `homeManager.base`, the shell, editors and terminals every user gets |
+| `modules/features/` | Optional features, one per file or folder |
+| `modules/users/` | One file per account |
+| `modules/hosts/` | One folder per machine: its features and its own settings |
 
-After adding a new user and rebuilding the target host, set their login password. Replace `username` with the new account's name:
+Every `.nix` file under `modules/` is loaded automatically, so there's nothing to register in `flake.nix`. The exception is any path containing `/_`, like the generated hardware files.
 
-```bash
-sudo passwd username
-```
-
-Existing passwords are retained with NixOS's default `users.mutableUsers = true`.
-
-## Structure
-
-The config follows the [dendritic pattern](https://github.com/mightyiam/dendritic) on top of [flake-parts](https://flake.parts): every `.nix` file under `modules/` is a flake-parts module, loaded automatically by [import-tree](https://github.com/denful/import-tree). Files store NixOS and Home Manager modules in my own options, `nixos.<name>` and `homeManager.<name>`, each declared once with type `deferredModule`. Several files can add to the same one (all of `modules/core/` adds to `nixos.core`), and each host picks the ones it wants. Paths containing `/_` are skipped, which is how the generated hardware files stay out.
-
-- `flake.nix` defines the flake inputs and hands `modules/` to flake-parts.
-- Both NixOS hosts explicitly target `x86_64-linux` in their host modules.
-- `modules/core/` is `nixos.core`, the base every host gets: Nix settings, boot, networking, packages, services, graphics, greetd, the `monitors` option and the Home Manager setup.
-- `modules/home/` is `homeManager.base`, the user-level config every account gets (e.g. Git tooling in `git.nix`, Fish aliases in `shell.nix`).
-- `modules/users/` contains each account's NixOS settings and Git identity.
-- `modules/features/` contains opt-in features, one concern per file. Features with user-level config keep both halves in one file. A feature that ships its own config files gets a folder for them (e.g. `ai/`).
-- `modules/hosts/` contains per-machine configuration, including generated hardware files (see [Hosts](#hosts)).
-
-Host files should stay small: a list of features plus machine-specific settings. Shared behavior belongs in `modules/core/`, `modules/home/`, or a feature under `modules/features/`.
-
-## Features
-
-A host gets a feature by listing it; there are no `enable` options. Desktop environments:
-
-- **Umbriel**: `nixos.umbriel` (uses [Umbriel](https://github.com/noctalia-dev/umbriel) with its own Noctalia profile)
-- **GNOME**: `nixos.gnome`
-- **Mango**: `nixos.mango` (uses [mango](https://github.com/mangowm/mango), a dwl-based Wayland compositor, with [Noctalia Shell](https://github.com/noctalia-dev/noctalia))
-
-Each desktop's system and Home Manager config live together in `modules/features/desktop/<name>.nix`. With several listed, pick one per session from the greetd login screen.
-
-Other features (`nixos.ai`, `nixos.gaming`, `nixos.docker`, `nixos.podman`, `nixos.k3s`, `nixos.virtualisation`) work the same way. See `modules/features/` for what each one installs.
+This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built with [flake-parts](https://flake.parts) and [import-tree](https://github.com/denful/import-tree). Each file adds to a named module, such as `nixos.gaming`, and a machine turns it on by listing that name. There are no `enable` options. A feature's system and Home Manager settings live in the same file.
 
 ## Development environments
 
 > [!TIP]
 > I strongly suggest using a devenv per project for local development, instead of installing languages and SDKs system-wide. Check the [devenv docs](https://devenv.sh/getting-started/) to learn how it works.
 
-Home Manager installs [devenv](https://devenv.sh/) with Fish integration. `~/nixos-config/devenvs/` holds a few [out-of-tree devenvs](https://devenv.sh/guides/out-of-tree-devenvs/) as examples. You can use one from any project without adding devenv files to it. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
+Home Manager installs [devenv](https://devenv.sh/) with Fish integration. `~/nixos-config/devenvs/` holds [out-of-tree devenvs](https://devenv.sh/guides/out-of-tree-devenvs/), currently one for .NET (`dotnet`). You can use them from any project without adding devenv files to it. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
 
 ```fish
 devenv --from "path:$HOME/nixos-config/devenvs/<name>" shell
@@ -138,6 +151,13 @@ devenv --from "path:$HOME/nixos-config/devenvs/<name>" shell
 Run `exit` to leave the shell.
 
 To update the project's `devenv.lock` to the latest inputs, run `update` instead of `shell`. This only affects the current project.
+
+## My machines
+
+The names come from the Adeptus Mechanicus of Warhammer 40k:
+
+- `omnissiah` (`workstation`, desktop with AMD GPU): the Machine God, the source of all knowledge and the spirit inside every machine.
+- `servitor` (`zenbook`, ASUS Zenbook laptop): a mind-wiped cyborg that obediently serves the Omnissiah.
 
 ## License
 
