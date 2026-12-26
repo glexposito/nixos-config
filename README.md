@@ -87,7 +87,7 @@ This is a personal config, so fork it rather than cloning it directly. Your fork
 
 Accounts are defined under `modules/users/`, each as `nixos.<name>`. This repo ships with my own accounts as examples; replace them with your own.
 
-- `nixos.guille` is part of `nixos.pc`, which both hosts list. It uses Fish, has admin access, and gets Docker and GameMode access on hosts that include `nixos.docker` or `nixos.gaming`.
+- `nixos.guille` is listed by both hosts. It uses Fish, has admin access, and gets Docker and GameMode access on hosts that include `nixos.docker` or `nixos.gaming`.
 - `nixos.sol` is listed only by the Zenbook, so it exists only there. It uses Fish with the shared shell aliases and has network management access.
 
 Every account receives the shared home configuration (`homeManager.base`, from `modules/home/`) through `home-manager.sharedModules` in `modules/core/home-manager.nix`, plus the home half of each feature the host lists. Home Manager derives each username and home directory from the corresponding NixOS account.
@@ -112,7 +112,6 @@ The config follows the [dendritic pattern](https://github.com/mightyiam/dendriti
 - `modules/home/` is `homeManager.base`, the user-level config every account gets (e.g. Git tooling in `git.nix`, Fish aliases in `shell.nix`).
 - `modules/users/` contains each account's NixOS settings and Git identity.
 - `modules/features/` contains opt-in features, one concern per file. Features with user-level config keep both halves in one file. A feature that ships its own config files gets a folder for them (e.g. `ai/`).
-- `modules/profiles/` contains bundles that compose modules across areas, like `nixos.pc`.
 - `modules/hosts/` contains per-machine configuration, including generated hardware files (see [Hosts](#hosts)).
 
 Host files should stay small: a list of features plus machine-specific settings. Shared behavior belongs in `modules/core/`, `modules/home/`, or a feature under `modules/features/`.
@@ -124,8 +123,6 @@ A host gets a feature by listing it; there are no `enable` options. Desktop envi
 - **Umbriel**: `nixos.umbriel` (uses [Umbriel](https://github.com/noctalia-dev/umbriel) with its own Noctalia profile)
 - **GNOME**: `nixos.gnome`
 - **Mango**: `nixos.mango` (uses [mango](https://github.com/mangowm/mango), a dwl-based Wayland compositor, with [Noctalia Shell](https://github.com/noctalia-dev/noctalia))
-
-`nixos.pc` bundles what every one of my machines gets: `nixos.core` and `nixos.guille`. Each host adds its own desktops on top.
 
 Each desktop's system and Home Manager config live together in `modules/features/desktop/<name>.nix`. With several listed, pick one per session from the greetd login screen.
 

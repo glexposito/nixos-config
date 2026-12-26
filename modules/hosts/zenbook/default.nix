@@ -7,7 +7,8 @@ in
     system = "x86_64-linux";
     modules = [
       ./_hardware-configuration.nix
-      nixos.pc
+      nixos.core
+      nixos.guille
       nixos.sol
       nixos.umbriel
 
