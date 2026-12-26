@@ -13,7 +13,7 @@ in
 
       nixos.ai
       nixos.gaming
-      nixos.containers.kiri
+      nixos.containers.podman
 
       {
         networking.hostName = "omnissiah";
