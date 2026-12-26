@@ -102,16 +102,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797928625,
-        "narHash": "sha256-r1EHsQOJaAc1Dk74EA97WdsZB0dZ8bgaAz6eUkJt39Y=",
+        "lastModified": 1798320177,
+        "narHash": "sha256-irFhkERTvy1Pmh1W14iKHu/x8g+2sFDP84FmiWOAGrM=",
         "owner": "libracoder",
         "repo": "kiri",
-        "rev": "f0b14c35c073338eaefcde98697ff5bb312d182f",
+        "rev": "f91b348c563a3fba9dfb402b058951e4815a975e",
         "type": "github"
       },
       "original": {
         "owner": "libracoder",
-        "ref": "v0.3.4",
         "repo": "kiri",
         "type": "github"
       }

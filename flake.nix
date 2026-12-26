@@ -28,7 +28,7 @@
     # Latest release; moves only on `nix flake update`.
     pi.url = "github:earendil-works/pi/stable";
     kiri = {
-      url = "github:libracoder/kiri/v0.3.4";
+      url = "github:libracoder/kiri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
