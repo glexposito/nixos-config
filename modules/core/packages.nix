@@ -49,7 +49,7 @@
         cargo-nextest
         gcc
         gnumake
-        nil
+        nixd
         python3
         uv
 
