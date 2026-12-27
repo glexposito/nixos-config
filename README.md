@@ -6,7 +6,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 ## What you get
 
-- **A polished Umbriel desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too, and you can switch on the login screen.
+- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Easy to pick apart:** each feature is one file or folder, and a machine turns it on with one line. Nothing to register, no `enable` options.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
@@ -114,13 +114,13 @@ These are set for me, so change them in your fork:
 
 ## How it's organised
 
-| Folder | What's in it |
-| --- | --- |
-| `modules/core/` | `nixos.core`, the system base every machine gets |
-| `modules/home/` | `homeManager.base`, the shell, editors and terminals every user gets |
-| `modules/features/` | Optional features, one per file or folder |
-| `modules/users/` | One file per account |
-| `modules/hosts/` | One folder per machine: its features and its own settings |
+| Folder              | What's in it                                                         |
+| ------------------- | -------------------------------------------------------------------- |
+| `modules/core/`     | `nixos.core`, the system base every machine gets                     |
+| `modules/home/`     | `homeManager.base`, the shell, editors and terminals every user gets |
+| `modules/features/` | Optional features, one per file or folder                            |
+| `modules/users/`    | One file per account                                                 |
+| `modules/hosts/`    | One folder per machine: its features and its own settings            |
 
 Every `.nix` file under `modules/` is loaded automatically, so there's nothing to register in `flake.nix`. The exception is any path containing `/_`, like the generated hardware files.
 
