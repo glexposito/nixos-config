@@ -8,7 +8,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 - **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
-- **Easy to pick apart:** each feature is one file or folder, and a machine turns it on with one line. Nothing to register, no `enable` options.
+- **Easy to pick apart:** each feature lives in one file or folder. Want gaming? Add `nixos.gaming` to your host's `modules` list.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
 See [`modules/features/`](modules/features/) for everything.
@@ -124,9 +124,9 @@ To make this config yours, check these in your fork:
 | `modules/users/`    | One file per account                                                 |
 | `modules/hosts/`    | One folder per machine: its features and its own settings            |
 
-Every `.nix` file under `modules/` is loaded automatically, so there's nothing to register in `flake.nix`. The exception is any path containing `/_`, like the generated hardware files.
+[`import-tree`](https://github.com/denful/import-tree) loads `.nix` files under `modules/` automatically, except for paths containing `/_`. Each host imports its own generated hardware file explicitly.
 
-This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built with [flake-parts](https://flake.parts) and [import-tree](https://github.com/denful/import-tree). Each file adds to a named module, such as `nixos.gaming` or `nixos.desktop.umbriel`, and a machine turns it on by listing that name. There are no `enable` options. A feature's system and Home Manager settings live in the same file.
+I use the [dendritic pattern](https://github.com/mightyiam/dendritic) with [flake-parts](https://flake.parts) to keep a feature's NixOS and Home Manager settings together. Each host chooses which features to use. For example, both [workstation](modules/hosts/workstation/default.nix) and [zenbook](modules/hosts/zenbook/default.nix) include `nixos.desktop.umbriel`, but only the workstation includes `nixos.gaming`.
 
 ## Development environments
 
