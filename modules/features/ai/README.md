@@ -50,7 +50,7 @@ Vulkan backend, with the models in `models.ini`. The settings used here are in b
 
 For mixture-of-experts models too big for 16 GB of VRAM, I use [Strata](https://github.com/Niko1221/Strata), which keeps the most-used experts on the GPU and the rest in system RAM.
 
-It isn't managed by this config. Strata has no Nix package yet (its flake is only a CUDA development shell), so I installed it by hand. Only the Pi provider in `pi-models.json` lives here.
+It isn't managed by this config. Strata isn't in nixpkgs and has no official flake package yet (its flake is only a CUDA development shell), so I installed it by hand. Only the Pi provider in `pi-models.json` lives here.
 
 | Model | Size | Median tok/s | Typical range |
 | --- | --- | --- | --- |
