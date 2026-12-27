@@ -127,19 +127,9 @@ This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built w
 ## Development environments
 
 > [!TIP]
-> I strongly suggest using a devenv per project for local development, instead of installing languages and SDKs system-wide. Check the [devenv docs](https://devenv.sh/getting-started/) to learn how it works.
+> I strongly suggest using a devenv per project for local development, instead of installing languages and SDKs system-wide. devenv is already installed; check the [devenv docs](https://devenv.sh/getting-started/) to learn how it works.
 >
 > The base system still includes Node, Rust and Python for quick scripts and tools.
-
-Home Manager installs [devenv](https://devenv.sh/) with Fish integration. `~/nixos-config/devenvs/` holds [out-of-tree devenvs](https://devenv.sh/guides/out-of-tree-devenvs/), currently one for .NET (`dotnet`). You can use them from any project without adding devenv files to it. From your project directory, run the following command with `<name>` replaced by a folder name from `~/nixos-config/devenvs/`.
-
-```fish
-devenv --from "path:$HOME/nixos-config/devenvs/<name>" shell
-```
-
-Run `exit` to leave the shell.
-
-To update the project's `devenv.lock` to the latest inputs, run `update` instead of `shell`. This only affects the current project.
 
 ## My machines
 
