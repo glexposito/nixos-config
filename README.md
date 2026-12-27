@@ -11,7 +11,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 - **Easy to pick apart:** each feature lives in one file or folder. Want gaming? Add `nixos.gaming` to your host's `modules` list.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
-## Philosophy: keep it simple
+## My philosophy: keep it simple
 
 I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
 
