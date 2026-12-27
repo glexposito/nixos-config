@@ -1,4 +1,9 @@
-{ lib, inputs, config, ... }:
+{
+  lib,
+  inputs,
+  config,
+  ...
+}:
 let
   hm = config.homeManager;
   noctaliaSettings = config.noctaliaSettings;
@@ -36,7 +41,13 @@ in
     };
 
   config.homeManager.desktop.umbriel =
-    { config, pkgs, lib, osConfig, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      osConfig,
+      ...
+    }:
     let
       # Noctalia under umbriel runs as its own profile: separate config and state
       # roots (NOCTALIA_CONFIG_HOME reads $root/noctalia/), so nothing is shared

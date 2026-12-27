@@ -41,7 +41,12 @@ in
     };
 
   config.homeManager.containers.podman =
-    { config, osConfig, pkgs, ... }:
+    {
+      config,
+      osConfig,
+      pkgs,
+      ...
+    }:
     let
       uid = osConfig.users.users.${config.home.username}.uid;
       socket = "/run/user/${toString uid}/podman/podman.sock";
@@ -57,12 +62,13 @@ in
       # podman-tui only connects through podman's connection list, and the uri
       # isn't documented to expand variables, so each user gets their own UID here.
       xdg.configFile."containers/containers.conf.d/podman-tui.conf".source =
-        (pkgs.formats.toml { }).generate "podman-tui.conf" {
-          engine = {
-            active_service = "local";
-            service_destinations.local.uri = "unix://${socket}";
+        (pkgs.formats.toml { }).generate "podman-tui.conf"
+          {
+            engine = {
+              active_service = "local";
+              service_destinations.local.uri = "unix://${socket}";
+            };
           };
-        };
 
       # lazydocker reads DOCKER_HOST; point it at this user's rootless socket
       home.sessionVariables.DOCKER_HOST = "unix://${socket}";

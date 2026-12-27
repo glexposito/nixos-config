@@ -6,7 +6,12 @@
   };
 
   config.homeManager.base =
-    { config, osConfig, pkgs, ... }:
+    {
+      config,
+      osConfig,
+      pkgs,
+      ...
+    }:
     let
       firefoxDesktop = [ "firefox.desktop" ];
     in

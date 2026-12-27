@@ -40,7 +40,10 @@
 
       programs.starship = {
         enable = true;
-        presets = [ "bracketed-segments" "nerd-font-symbols" ];
+        presets = [
+          "bracketed-segments"
+          "nerd-font-symbols"
+        ];
       };
     };
 }

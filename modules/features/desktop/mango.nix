@@ -1,4 +1,9 @@
-{ lib, inputs, config, ... }:
+{
+  lib,
+  inputs,
+  config,
+  ...
+}:
 let
   hm = config.homeManager;
   noctaliaSettings = config.noctaliaSettings;
@@ -14,7 +19,12 @@ in
   };
 
   config.nixos.desktop.mango =
-    { lib, config, pkgs, ... }:
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
     {
       imports = [ inputs.mango.nixosModules.mango ];
 
@@ -37,12 +47,11 @@ in
       #
       # Also drops the default Ctrl+1-9 view binds, which games need (e.g.
       # control groups); they're rebound to SUPER in the user config.
-      environment.etc."mango/config.conf".source =
-        pkgs.runCommand "mango-default-config.conf" { } ''
-          sed -E -e '/^bind=CTRL(\+SHIFT)?,(Left|Right),/d' \
-                 -e '/^bind=Ctrl,[1-9],view,/d' \
-            ${config.programs.mango.package}/etc/mango/config.conf > $out
-        '';
+      environment.etc."mango/config.conf".source = pkgs.runCommand "mango-default-config.conf" { } ''
+        sed -E -e '/^bind=CTRL(\+SHIFT)?,(Left|Right),/d' \
+               -e '/^bind=Ctrl,[1-9],view,/d' \
+          ${config.programs.mango.package}/etc/mango/config.conf > $out
+      '';
 
       # Noctalia's recommended companion services.
       hardware.bluetooth.enable = lib.mkDefault true;
@@ -51,7 +60,12 @@ in
     };
 
   config.homeManager.desktop.mango =
-    { config, pkgs, osConfig, ... }:
+    {
+      config,
+      pkgs,
+      osConfig,
+      ...
+    }:
     {
       imports = [
         inputs.mango.hmModules.mango
@@ -102,9 +116,7 @@ in
             "QT_QPA_PLATFORMTHEME,gtk3"
           ];
 
-          bind =
-            map (n: "SUPER,${toString n},view,${toString n},0") (lib.range 1 9)
-            ++ [
+          bind = map (n: "SUPER,${toString n},view,${toString n},0") (lib.range 1 9) ++ [
             "SUPER,Return,spawn,xdg-terminal-exec"
             "SUPER,w,spawn,firefox"
             "SUPER,c,spawn,zeditor"

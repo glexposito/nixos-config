@@ -22,7 +22,7 @@
           opener = {
             edit = [
               {
-                run = ''nvim %s'';
+                run = "nvim %s";
                 block = true;
               }
             ];
