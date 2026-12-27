@@ -23,6 +23,27 @@
         enableFishIntegration = true;
       };
 
+      programs.cava = {
+        enable = true;
+        settings = {
+          general.framerate = 60;
+          # Quotes are part of the value: Noctalia looks for exactly theme="noctalia".
+          color.theme = ''"noctalia"'';
+          smoothing = {
+            noise_reduction = 85;
+            monstercat = 1;
+            gravity = 120;
+          };
+          eq = {
+            "1" = 0.8;
+            "2" = 0.9;
+            "3" = 1.0;
+            "4" = 1.1;
+            "5" = 1.2;
+          };
+        };
+      };
+
       programs.bat = {
         enable = true;
         config.theme = "gruvbox-dark";

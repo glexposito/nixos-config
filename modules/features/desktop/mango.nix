@@ -168,13 +168,7 @@ in
         enable = true;
         package = pkgs.noctalia;
         systemd.enable = true;
-        settings = lib.recursiveUpdate (noctaliaSettings config.home.homeDirectory) {
-          theme.templates.builtin_ids = [
-            "mango"
-            "gtk3"
-            "gtk4"
-            "luciole"
-          ];
+        settings = lib.recursiveUpdate (noctaliaSettings "mango" config.home.homeDirectory) {
           # noctalia has no "add one widget" option -- setting `start` replaces
           # the whole lane, so this reproduces its built-in default
           # (src/config/config_types.h: launcher, wallpaper, workspaces) with

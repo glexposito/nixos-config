@@ -1,18 +1,25 @@
 { lib, ... }:
 {
   # Noctalia settings shared by the mango and umbriel profiles. Each one
-  # layers its own templates, bar and launcher on top with lib.recursiveUpdate
+  # layers its own bar and launcher on top with lib.recursiveUpdate
   # (modules/features/desktop/{mango,umbriel}.nix).
   options.noctaliaSettings = lib.mkOption {
-    type = lib.types.functionTo lib.types.attrs;
-    description = "Noctalia settings common to every compositor, given the user's home directory.";
+    type = lib.types.functionTo (lib.types.functionTo lib.types.attrs);
+    description = "Noctalia settings common to every compositor, given its name and the user's home directory.";
   };
 
-  config.noctaliaSettings = homeDirectory: {
+  config.noctaliaSettings = compositor: homeDirectory: {
     theme = {
       mode = "dark";
       source = "builtin";
       builtin = "Gruvbox";
+      templates.builtin_ids = [
+        compositor
+        "gtk3"
+        "gtk4"
+        "luciole"
+        "cava"
+      ];
     };
     wallpaper = {
       enabled = true;

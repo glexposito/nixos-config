@@ -55,14 +55,7 @@ in
       noctaliaConfigHome = "${config.xdg.configHome}/noctalia-umbriel";
       noctaliaStateHome = "${config.xdg.stateHome}/noctalia-umbriel";
 
-      settings = lib.recursiveUpdate (noctaliaSettings config.home.homeDirectory) {
-        # "umbriel" writes ~/.config/umbriel/noctalia.toml (included below).
-        theme.templates.builtin_ids = [
-          "umbriel"
-          "gtk3"
-          "gtk4"
-          "luciole"
-        ];
+      settings = lib.recursiveUpdate (noctaliaSettings "umbriel" config.home.homeDirectory) {
         # NixOS snowflake as the launcher icon, tinted like the other bar glyphs.
         widget.launcher = {
           custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
