@@ -110,7 +110,8 @@ These are set for me, so change them in your fork:
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/home/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
-- **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`. Then put your host's name in `.github/workflows/update-flake-lock.yml`, which checks both of mine.
+- **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
+- **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if my hosts pass. Feel free to delete it and run `nfu` when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
 
 ## How it's organised
 
