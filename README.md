@@ -126,10 +126,7 @@ This is the [dendritic pattern](https://github.com/mightyiam/dendritic), built w
 
 ## Development environments
 
-> [!TIP]
-> I strongly suggest using a devenv per project for local development, instead of installing languages and SDKs system-wide. devenv is already installed; check the [devenv docs](https://devenv.sh/getting-started/) to learn how it works.
->
-> The base system still includes Node, Rust and Python for quick scripts and tools.
+[devenv](https://devenv.sh/getting-started/) is already installed, and I recommend using one per project instead of installing languages and SDKs system-wide. The base system still includes Node, Rust and Python for quick scripts and tools.
 
 ## My machines
 
