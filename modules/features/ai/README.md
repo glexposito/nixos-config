@@ -54,7 +54,7 @@ It isn't managed by this config. Strata isn't in nixpkgs and has no official fla
 
 | Model | Size | Median tok/s | Typical range |
 | --- | --- | --- | --- |
-| Qwen4 35B-A3B (GSQ-RCO Q4_K_S) | 20.9 GB | 107 | 79-150 |
+| Qwen4 35B-A3B (GSQ-RCO Q4_K_S) | 42.7 GB | 107 | 79-150 |
 | NemoChonk Nano 95B-A7B (Ultra) | 50.7 GB | 48 | 37-52 |
 
 From Strata 0.2.x server logs at 256K max context, counting only replies of 200+ tokens (43 for Qwen4, 53 for NemoChonk). The range covers the middle 80%.
