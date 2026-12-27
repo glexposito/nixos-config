@@ -11,13 +11,17 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 - **Easy to pick apart:** each feature lives in one file or folder. Want gaming? Add `nixos.gaming` to your host's `modules` list.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
-See [`modules/features/`](modules/features/) for everything.
+## Philosophy: keep it simple
+
+I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
+
+I also try not to fork things just for the sake of it. AI has made it easy to change almost any project, but a fork still has to be maintained. If configuration can do the job, I use that. If it can't, I'd rather use AI to help contribute the change upstream, where everyone benefits.
 
 ## Quick start
 
 You need NixOS already installed on an x86_64 machine that boots in UEFI mode. In these steps, replace `<host>` with any name for your machine and `<user>` with the account name you already use.
 
-> [!NOTE]
+> [!IMPORTANT]
 > This replaces your current bootloader with Limine. To keep yours, change `modules/core/boot.nix` before building.
 
 1. **Fork this repo**, then clone your fork into `~/nixos-config`. Some aliases and links expect it there.
@@ -106,7 +110,8 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
 To make this config yours, check these in your fork:
 
-- **Your apps and services:** these aren't copied from your existing NixOS config. Add them to an existing module where they fit (for example, system-wide apps in `modules/core/packages.nix`), or create a module under `modules/features/` for your needs and add it to your host. Keep machine-specific settings in your host file.
+- **Your apps and services** won't carry over automatically. Add or remove system-wide apps in [`packages.nix`](modules/core/packages.nix) and adjust other apps and services in the modules that configure them. Keep machine-specific settings in your host file.
+- **Optional features** live in [`modules/features/`](modules/features/). To add a new one, create a module there and add it to your host's `modules` list. To drop a feature, remove it from that list. If none of your hosts use it, you can delete the module itself.
 - **Weather location:** `location.address` in `modules/features/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/home/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
