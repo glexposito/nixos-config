@@ -104,8 +104,9 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
 ### Make it yours
 
-These are set for me, so change them in your fork:
+To make this config yours, check these in your fork:
 
+- **Your apps and services:** these aren't copied from your existing NixOS config. Add them to an existing module where they fit (for example, system-wide apps in `modules/core/packages.nix`), or create a module under `modules/features/` for your needs and add it to your host. Keep machine-specific settings in your host file.
 - **Weather location:** `location.address` in `modules/features/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/home/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
