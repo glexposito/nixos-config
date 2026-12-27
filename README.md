@@ -15,7 +15,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
 
-I also try not to fork things just for the sake of it. AI has made it easy to change almost any project, but a fork still has to be maintained. If configuration can do the job, I use that. If it can't, I'd rather use AI to help contribute the change upstream, where everyone benefits.
+I also try not to fork things just for the sake of it. AI makes that easy, but a fork still has to be maintained. If configuration can't do the job, I'd rather use AI to help contribute the change upstream, where everyone benefits.
 
 ## Quick start
 
