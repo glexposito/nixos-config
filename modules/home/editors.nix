@@ -4,6 +4,7 @@
     {
       programs.zed-editor = {
         enable = true;
+        extensions = [ "nix" ];
         userSettings = {
           theme = "Gruvbox Dark";
           # Zed's Nix extension starts both nil and nixd by default.
