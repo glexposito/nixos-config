@@ -28,6 +28,8 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
    cd ~/nixos-config
    ```
 
+   Stay in this shell until step 5 is done, because it's what provides `git`.
+
 2. **Generate your hardware config:**
 
    ```bash
