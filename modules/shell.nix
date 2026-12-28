@@ -1,5 +1,12 @@
 { inputs, ... }:
 {
+  nixos.core =
+    { pkgs, ... }:
+    {
+      programs.fish.enable = true;
+      environment.systemPackages = [ pkgs.fastfetch ];
+    };
+
   homeManager.base =
     { pkgs, ... }:
     {

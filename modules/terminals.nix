@@ -1,4 +1,12 @@
 {
+  nixos.core.xdg.terminal-exec = {
+    enable = true;
+    settings = {
+      default = [ "Alacritty.desktop" ];
+      GNOME = [ "kitty.desktop" ];
+    };
+  };
+
   homeManager.base =
     { ... }:
     {

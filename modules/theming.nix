@@ -1,4 +1,17 @@
 {
+  nixos.core =
+    { pkgs, ... }:
+    {
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
+      environment.systemPackages = with pkgs; [
+        nwg-look
+        adw-gtk3
+        tela-icon-theme
+        capitaine-cursors
+      ];
+    };
+
   homeManager.base =
     { config, pkgs, ... }:
     {
