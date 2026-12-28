@@ -1,4 +1,8 @@
 { config, ... }:
+let
+  # Same theme as the desktop, set in modules/desktop/noctalia.nix.
+  inherit (config.noctaliaSettings "" "") theme;
+in
 {
   nixos.core =
     { pkgs, ... }:
@@ -6,8 +10,7 @@
       services.displayManager.noctalia-greeter = {
         enable = true;
         settings = {
-          # Same theme as the desktop, set in modules/desktop/noctalia.nix.
-          appearance.scheme = config.noctaliaTheme;
+          appearance.scheme = theme.builtin;
           session.default = "Umbriel";
           cursor.size = 24;
           keyboard.layout = "us";

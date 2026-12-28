@@ -1,27 +1,20 @@
-{ lib, config, ... }:
+{ lib, ... }:
 {
-  # Also used by the login screen (modules/core/greetd.nix).
-  options.noctaliaTheme = lib.mkOption {
-    type = lib.types.str;
-    default = "Gruvbox";
-    description = "Noctalia colour theme for the desktop and the login screen.";
-  };
-
-  # Noctalia settings shared by mango and umbriel. Mango
-  # layers its own bar and plugin on top with lib.recursiveUpdate
-  # (modules/desktop/mango.nix).
+  # Noctalia settings shared by the mango and umbriel profiles. Each one
+  # layers its own bar and launcher on top with lib.recursiveUpdate
+  # (modules/desktop/{mango,umbriel}.nix).
   options.noctaliaSettings = lib.mkOption {
-    type = lib.types.functionTo (lib.types.functionTo (lib.types.functionTo lib.types.attrs));
-    description = "Noctalia settings common to every compositor, given pkgs, its name and the user's home directory.";
+    type = lib.types.functionTo (lib.types.functionTo lib.types.attrs);
+    description = "Noctalia settings common to every compositor, given its name and the user's home directory.";
   };
 
-  config.noctaliaSettings = pkgs: compositor: homeDirectory: {
+  config.noctaliaSettings = compositor: homeDirectory: {
     # Colours every app below. Each app selects a theme called "noctalia" in its
-    # own config.
+    # own config. The login screen (modules/core/greetd.nix) uses `builtin` too.
     theme = {
       mode = "dark";
       source = "builtin";
-      builtin = config.noctaliaTheme;
+      builtin = "Gruvbox";
       templates = {
         builtin_ids = [
           compositor
@@ -72,11 +65,6 @@
       margin_ends = 0;
     };
     widget.media.hide_when_no_media = true;
-    # NixOS snowflake as the launcher icon, tinted like the other bar glyphs.
-    widget.launcher = {
-      custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-      custom_image_colorize = true;
-    };
     dock.shadow = false;
     shell.panel.shadow = false;
   };

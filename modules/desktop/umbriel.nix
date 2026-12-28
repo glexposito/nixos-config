@@ -15,7 +15,7 @@ in
   };
   options.homeManager.desktop.umbriel = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Home side of Umbriel: compositor config and Noctalia.";
+    description = "Home side of Umbriel: compositor config and its own Noctalia profile.";
   };
 
   config.nixos.desktop.umbriel =
@@ -48,13 +48,29 @@ in
       osConfig,
       ...
     }:
+    let
+      # Noctalia under umbriel runs as its own profile: separate config and state
+      # roots (NOCTALIA_CONFIG_HOME reads $root/noctalia/), so nothing is shared
+      # with mango's noctalia (modules/desktop/mango.nix) and mango's plugins don't leak in.
+      noctaliaConfigHome = "${config.xdg.configHome}/noctalia-umbriel";
+      noctaliaStateHome = "${config.xdg.stateHome}/noctalia-umbriel";
+
+      settings = lib.recursiveUpdate (noctaliaSettings "umbriel" config.home.homeDirectory) {
+        # NixOS snowflake as the launcher icon, tinted like the other bar glyphs.
+        widget.launcher = {
+          custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+          custom_image_colorize = true;
+        };
+      };
+    in
     {
       imports = [ inputs.umbriel.homeModules.default ];
 
-      programs.noctalia = {
-        enable = true;
-        settings = noctaliaSettings pkgs "umbriel" config.home.homeDirectory;
-      };
+      home.packages = [ pkgs.noctalia ];
+
+      xdg.configFile."noctalia-umbriel/noctalia/config.toml".source =
+        (pkgs.formats.toml { }).generate "noctalia-umbriel-config.toml"
+          settings;
 
       programs.umbriel = {
         enable = true;
@@ -69,7 +85,11 @@ in
             optional.files = [ "noctalia.toml" ];
           };
 
-          general.autostart = [ "noctalia" ];
+          # Umbriel runs autostart through /bin/sh -c. `noctalia msg` finds this
+          # instance by WAYLAND_DISPLAY, so keybinds below need no env.
+          general.autostart = [
+            "NOCTALIA_CONFIG_HOME=${noctaliaConfigHome} NOCTALIA_STATE_HOME=${noctaliaStateHome} noctalia"
+          ];
           # Don't open the keybind cheatsheet on every start.
           general.show_cheatsheet = false;
 
