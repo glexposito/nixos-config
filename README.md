@@ -47,27 +47,19 @@ modules/
 
 ### Choosing what a machine gets
 
-Each machine has a short list of what it uses:
-
-| Name                                            | What you get                                                                             |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `nixos.core`                                    | What the computer needs to run                                                           |
-| `nixos.pc`                                      | Login screen, graphics, sound and everyday apps: browsers, editors, terminals, dev tools |
-| `nixos.guille`, etc.                            | A user account                                                                           |
-| `nixos.desktop.umbriel`, etc.                   | The desktop                                                                              |
-| `nixos.gaming`, `nixos.containers.podman`, etc. | Optional features: only on machines that list them                                       |
-
-My laptop uses these:
+Each machine lists what it uses in [`modules/hosts/`](modules/hosts/). For example:
 
 ```nix
 nixos.core
 nixos.pc
-nixos.guille
-nixos.sol
+nixos.<user>
 nixos.desktop.umbriel
-```
 
-My desktop adds gaming, local AI and Podman. The lists are in [`modules/hosts/`](modules/hosts/), with each machine's own settings, like its name and screen.
+# Optional features
+nixos.ai
+nixos.gaming
+nixos.containers.podman
+```
 
 ## Quick start
 
