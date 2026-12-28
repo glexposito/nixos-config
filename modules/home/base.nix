@@ -54,19 +54,15 @@
         XCURSOR_SIZE=${toString config.home.pointerCursor.size}
       '';
 
-      programs.swayimg.enable = true;
-
       xdg.mimeApps = {
         enable = true;
         defaultApplications = {
-          "image/*" = "swayimg.desktop";
           "text/*" = "org.neovim.nvim.desktop";
           "application/json" = "org.neovim.nvim.desktop";
           "application/sql" = "org.neovim.nvim.desktop";
           "application/toml" = "org.neovim.nvim.desktop";
           "application/xml" = "org.neovim.nvim.desktop";
           "application/yaml" = "org.neovim.nvim.desktop";
-          "application/pdf" = "firefox.desktop";
           "application/xhtml+xml" = "firefox.desktop";
           "text/html" = "firefox.desktop";
           "x-scheme-handler/http" = "firefox.desktop";
