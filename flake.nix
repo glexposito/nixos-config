@@ -12,6 +12,8 @@
     };
     # Imports every .nix file under ./modules (paths containing /_ are skipped).
     import-tree.url = "github:denful/import-tree";
+    # Builds the hosts from the features ("aspects") in ./modules.
+    den.url = "github:denful/den";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,5 +1,5 @@
 {
-  nixos.pc =
+  den.aspects.pc.nixos =
     { lib, ... }:
     {
       # Set per host; the mango and umbriel home configs render it into each

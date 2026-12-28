@@ -1,11 +1,5 @@
-{ lib, ... }:
 {
-  options.nixos.containers.docker = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "Docker container support.";
-  };
-
-  config.nixos.containers.docker =
+  den.aspects.docker.nixos =
     { pkgs, ... }:
     {
       virtualisation.docker.enable = true;

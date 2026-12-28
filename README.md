@@ -8,7 +8,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 ## What you get
 
-- **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `nixos.gaming` to the list. See [how it's organised](#how-its-organised).
+- **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `gaming` to the list. See [how it's organised](#how-its-organised).
 - **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
@@ -17,10 +17,11 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `pc/browsers.nix`.
 
-I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a topic goes in one place, both the system settings and the user settings managed by [Home Manager](https://github.com/nix-community/home-manager).
+I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a topic goes in one place, both the system settings and the user settings managed by [Home Manager](https://github.com/nix-community/home-manager). [Den](https://github.com/denful/den) calls each topic an "aspect" and builds every machine from the ones it lists.
 
 ```
 modules/
+├── den.nix              connects Den to the hosts and users
 ├── hosts/               one folder per machine, lists what it uses
 │
 │   # On every machine
@@ -66,57 +67,50 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 3. **Create your user** in `modules/users/<user>.nix`:
 
    ```nix
-   { lib, ... }:
    {
-     options.nixos.<user> = lib.mkOption {
-       type = lib.types.deferredModule;
-     };
-
-     config.nixos.<user> =
-       { pkgs, ... }:
-       {
-         users.users.<user> = {
-           isNormalUser = true;
-           uid = 1000; # must match the output of `id -u`
-           extraGroups = [ "networkmanager" "wheel" ]; # wheel allows sudo
-           shell = pkgs.fish;
-         };
-
-         home-manager.users.<user>.programs.git.settings.user = {
-           name = "Your Name";
-           email = "you@example.com";
-         };
+     den.aspects.<user> = {
+       # Your account. Den creates it with a home in /home/<user>.
+       user = { pkgs, ... }: {
+         uid = 1000; # must match the output of `id -u`
+         extraGroups = [ "networkmanager" "wheel" ]; # wheel allows sudo
+         shell = pkgs.fish;
        };
+
+       homeManager.programs.git.settings.user = {
+         name = "Your Name";
+         email = "you@example.com";
+       };
+     };
    }
    ```
 
 4. **Create your machine** in `modules/hosts/<host>/default.nix`:
 
    ```nix
-   { inputs, config, ... }:
-   let
-     nixos = config.nixos;
-   in
+   { den, ... }:
    {
-     flake.nixosConfigurations.<host> = inputs.nixpkgs.lib.nixosSystem {
-       system = "x86_64-linux";
-       modules = [
-         ./_hardware-configuration.nix
-         nixos.core
-         nixos.pc
-         nixos.<user>
-         nixos.desktop.umbriel
+     den.hosts.x86_64-linux.<host> = {
+       hostName = "<host>";
+       users.<user> = { };
+     };
+
+     den.aspects.<host> = {
+       includes = with den.aspects; [
+         core
+         pc
+         umbriel
 
          # Add features here, for example:
-         nixos.ai
-
-         {
-           networking.hostName = "<host>";
-           time.timeZone = "Pacific/Auckland";
-           i18n.defaultLocale = "en_US.UTF-8";
-           system.stateVersion = "26.05"; # copy yours from /etc/nixos/configuration.nix
-         }
+         ai
        ];
+
+       nixos = {
+         imports = [ ./_hardware-configuration.nix ];
+
+         time.timeZone = "Pacific/Auckland";
+         i18n.defaultLocale = "en_US.UTF-8";
+         system.stateVersion = "26.05"; # copy yours from /etc/nixos/configuration.nix
+       };
      };
    }
    ```
@@ -137,7 +131,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
-- **Features** are off by default. To turn one on, add it to your host's `modules` list, like `nixos.gaming`, `nixos.ai` or `nixos.containers.podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
+- **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/pc/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/pc/greetd.nix`.

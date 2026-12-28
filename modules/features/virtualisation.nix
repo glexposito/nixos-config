@@ -1,11 +1,5 @@
-{ lib, ... }:
 {
-  options.nixos.virtualisation = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "GNOME Boxes virtual machines.";
-  };
-
-  config.nixos.virtualisation =
+  den.aspects.virtualisation.nixos =
     { pkgs, ... }:
     {
       virtualisation = {

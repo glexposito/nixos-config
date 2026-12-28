@@ -1,11 +1,6 @@
-{ lib, inputs, ... }:
+{ inputs, ... }:
 {
-  options.nixos.containers.kiri = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "Kiri container support.";
-  };
-
-  config.nixos.containers.kiri =
+  den.aspects.kiri.nixos =
     { pkgs, ... }:
     {
       imports = [ inputs.kiri.nixosModules.default ];
