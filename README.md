@@ -23,7 +23,7 @@ I also try not to fork things just for the sake of it. AI makes that easy, but a
 
 Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `pc/browsers.nix`.
 
-I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a feature goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
+I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a topic goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
 
 ```
 modules/
@@ -53,6 +53,7 @@ Each machine has a short list of what it uses:
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `nixos.core`                                    | What the computer needs to run                                                           |
 | `nixos.pc`                                      | Login screen, graphics, sound and everyday apps: browsers, editors, terminals, dev tools |
+| `nixos.guille`, etc.                            | A user account                                                                           |
 | `nixos.desktop.umbriel`, etc.                   | The desktop                                                                              |
 | `nixos.gaming`, `nixos.containers.podman`, etc. | Optional features: only on machines that list them                                       |
 
@@ -61,6 +62,8 @@ My laptop uses these:
 ```nix
 nixos.core
 nixos.pc
+nixos.guille
+nixos.sol
 nixos.desktop.umbriel
 ```
 
