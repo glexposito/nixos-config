@@ -6,12 +6,7 @@
   };
 
   config.nixos.guille =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { pkgs, ... }:
     {
       users.users.guille = {
         isNormalUser = true;
@@ -20,14 +15,15 @@
         # changing it would leave /home/guille owned by the old UID.
         uid = 1000;
         description = "Guillermo";
+        # Groups that don't exist on a host are ignored.
         extraGroups = [
           "networkmanager"
           "wheel"
-        ]
-        ++ lib.optional config.virtualisation.docker.enable "docker"
-        ++ lib.optional (config.services.kiri.enable or false) "kiri"
-        ++ lib.optional config.services.k3s.enable "k3s"
-        ++ lib.optional config.programs.gamemode.enable "gamemode";
+          "docker"
+          "kiri"
+          "k3s"
+          "gamemode"
+        ];
         shell = pkgs.fish;
       };
 
