@@ -2,21 +2,23 @@
   nixos.core =
     { pkgs, lib, ... }:
     {
-      boot.loader.systemd-boot.enable = false;
+      boot = {
+        loader = {
+          systemd-boot.enable = false;
+          efi.canTouchEfiVariables = true;
+          limine = {
+            enable = true;
+            efiSupport = true;
+            maxGenerations = 10;
+          };
+        };
 
-      boot.loader.efi.canTouchEfiVariables = true;
+        kernelPackages = pkgs.linuxPackages_zen;
 
-      boot.loader.limine = {
-        enable = true;
-        efiSupport = true;
-        maxGenerations = 10;
-      };
-
-      boot.kernelPackages = pkgs.linuxPackages_zen;
-
-      boot.kernel.sysctl = {
-        "vm.swappiness" = lib.mkDefault 100;
-        "vm.vfs_cache_pressure" = 50;
+        kernel.sysctl = {
+          "vm.swappiness" = lib.mkDefault 100;
+          "vm.vfs_cache_pressure" = 50;
+        };
       };
     };
 }
