@@ -34,7 +34,7 @@
         enable = true;
         settings = {
           editor = "nvim";
-          theme = "gruvbox-dark-hard";
+          theme = "noctalia";
           ignore_missing_fields = true;
         };
       };

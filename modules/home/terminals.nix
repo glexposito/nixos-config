@@ -5,7 +5,7 @@
       programs.ghostty = {
         enable = true;
         settings = {
-          theme = "Gruvbox Dark";
+          theme = "noctalia";
           background-opacity = 0.95;
           background-opacity-cells = true;
           window-padding-x = 10;
@@ -19,8 +19,8 @@
 
       programs.alacritty = {
         enable = true;
-        theme = "gruvbox_dark";
         settings = {
+          general.import = [ "~/.config/alacritty/themes/noctalia.toml" ];
           font = {
             normal.family = "JetBrainsMono Nerd Font";
             size = 12;
@@ -46,7 +46,7 @@
 
       programs.kitty = {
         enable = true;
-        themeFile = "gruvbox-dark";
+        extraConfig = "include themes/noctalia.conf";
         font = {
           name = "JetBrainsMono Nerd Font";
           size = 12;

@@ -80,7 +80,7 @@ in
             # column width, etc. Like mango's source_optional=/etc/mango/config.conf,
             # only our changes go below; this file is applied last and wins.
             files = [ "${config.programs.umbriel.package}/share/umbriel/config.toml" ];
-            # Gruvbox colours from noctalia's umbriel template. Optional so umbriel
+            # Colours from noctalia's umbriel template. Optional so umbriel
             # still starts before noctalia first writes it.
             optional.files = [ "noctalia.toml" ];
           };

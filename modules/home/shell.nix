@@ -46,7 +46,8 @@
 
       programs.bat = {
         enable = true;
-        config.theme = "gruvbox-dark";
+        # Uses the terminal's colours.
+        config.theme = "ansi";
       };
 
       programs.eza = {

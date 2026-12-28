@@ -9,17 +9,28 @@
   };
 
   config.noctaliaSettings = compositor: homeDirectory: {
+    # Colours every app below. Each app selects a theme called "noctalia" in its
+    # own config. The login screen (modules/core/greetd.nix) uses `builtin` too.
     theme = {
       mode = "dark";
       source = "builtin";
       builtin = "Gruvbox";
-      templates.builtin_ids = [
-        compositor
-        "gtk3"
-        "gtk4"
-        "luciole"
-        "cava"
-      ];
+      templates = {
+        builtin_ids = [
+          compositor
+          "gtk3"
+          "gtk4"
+          "luciole"
+          "cava"
+          "ghostty"
+          "alacritty"
+          "kitty"
+        ];
+        # Downloaded by Noctalia, not pinned by Nix.
+        community_ids = [
+          "superfile"
+        ];
+      };
     };
     wallpaper = {
       enabled = true;
