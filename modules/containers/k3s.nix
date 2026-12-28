@@ -1,11 +1,11 @@
 { lib, ... }:
 {
-  options.nixos.k3s = lib.mkOption {
+  options.nixos.containers.k3s = lib.mkOption {
     type = lib.types.deferredModule;
     description = "k3s Kubernetes cluster.";
   };
 
-  config.nixos.k3s =
+  config.nixos.containers.k3s =
     { pkgs, ... }:
     {
       services.k3s = {
