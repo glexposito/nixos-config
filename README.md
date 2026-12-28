@@ -13,12 +13,6 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
-## My philosophy: keep it simple
-
-I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
-
-I also try not to fork things just for the sake of it. AI makes that easy, but a fork still has to be maintained. If configuration can't do the job, I'd rather use AI to help contribute the change upstream, where everyone benefits.
-
 ## How it's organised
 
 Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `pc/browsers.nix`.
@@ -156,6 +150,12 @@ To make this config yours, check these in your fork:
 [devenv](https://devenv.sh/) is already installed, and I strongly recommend it for development. Each project gets its own languages, tools and services, such as PostgreSQL or Redis, without installing anything system-wide. See [Getting started](https://devenv.sh/getting-started/) to set one up.
 
 Node, Rust and Python are still there for quick scripts and tools, in [`dev.nix`](modules/pc/dev.nix).
+
+## My philosophy: keep it simple
+
+I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
+
+I also try not to fork things just for the sake of it. AI makes that easy, but a fork still has to be maintained. If configuration can't do the job, I'd rather use AI to help contribute the change upstream, where everyone benefits.
 
 ## My machines
 
