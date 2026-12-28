@@ -19,6 +19,14 @@
       };
 
       programs.neovim.defaultEditor = true;
+      xdg.mimeApps.defaultApplications = {
+        "text/*" = "org.neovim.nvim.desktop";
+        "application/json" = "org.neovim.nvim.desktop";
+        "application/sql" = "org.neovim.nvim.desktop";
+        "application/toml" = "org.neovim.nvim.desktop";
+        "application/xml" = "org.neovim.nvim.desktop";
+        "application/yaml" = "org.neovim.nvim.desktop";
+      };
       programs.lazyvim = {
         enable = true;
         extras.lang = {

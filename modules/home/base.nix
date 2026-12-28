@@ -57,12 +57,6 @@
       xdg.mimeApps = {
         enable = true;
         defaultApplications = {
-          "text/*" = "org.neovim.nvim.desktop";
-          "application/json" = "org.neovim.nvim.desktop";
-          "application/sql" = "org.neovim.nvim.desktop";
-          "application/toml" = "org.neovim.nvim.desktop";
-          "application/xml" = "org.neovim.nvim.desktop";
-          "application/yaml" = "org.neovim.nvim.desktop";
           "application/xhtml+xml" = "firefox.desktop";
           "text/html" = "firefox.desktop";
           "x-scheme-handler/http" = "firefox.desktop";
