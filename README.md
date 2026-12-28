@@ -1,13 +1,13 @@
 # nixos-config
 
-Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
+Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/ai/) on a 16 GB AMD GPU.
 
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
 ## What you get
 
 - **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
-- **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
+- **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Easy to pick apart:** each feature lives in one file or folder. Want gaming? Add `nixos.gaming` to your host's `modules` list.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
@@ -111,8 +111,8 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add or remove system-wide apps in [`packages.nix`](modules/core/packages.nix) and adjust other apps and services in the modules that configure them. Keep machine-specific settings in your host file.
-- **Optional features** live in [`modules/features/`](modules/features/). To add a new one, create a module there and add it to your host's `modules` list. To drop a feature, remove it from that list. If none of your hosts use it, you can delete the module itself.
-- **Weather location:** `location.address` in `modules/features/desktop/noctalia.nix`.
+- **Optional features** are the modules with their own `nixos.<name>` option, such as [`gaming.nix`](modules/gaming.nix). To add a new one, create a module in `modules/` and add it to your host's `modules` list. To drop a feature, remove it from that list. If none of your hosts use it, you can delete the module itself.
+- **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
@@ -124,10 +124,11 @@ To make this config yours, check these in your fork:
 | Folder              | What's in it                                                         |
 | ------------------- | -------------------------------------------------------------------- |
 | `modules/core/`     | `nixos.core`, the system base every machine gets                     |
-| `modules/*.nix`     | `homeManager.base`, the shell, editors and terminals every user gets |
-| `modules/features/` | Optional features, one per file or folder                            |
 | `modules/users/`    | One file per account                                                 |
 | `modules/hosts/`    | One folder per machine: its features and its own settings            |
+| Rest of `modules/`  | One file or folder per topic, such as `editors.nix` or `desktop/`    |
+
+Topics that add to `homeManager.base`, such as the shell and editors, are always on. Topics with their own `nixos.<name>`, such as `nixos.gaming`, are only on for the hosts that list them.
 
 [`import-tree`](https://github.com/denful/import-tree) loads `.nix` files under `modules/` automatically, except for paths containing `/_`. Each host imports its own generated hardware file explicitly.
 
