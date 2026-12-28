@@ -1,5 +1,5 @@
 {
-  nixos.core.xdg.terminal-exec = {
+  nixos.pc.xdg.terminal-exec = {
     enable = true;
     settings = {
       default = [ "Alacritty.desktop" ];
@@ -7,7 +7,7 @@
     };
   };
 
-  homeManager.base =
+  homeManager.pc =
     { ... }:
     {
       programs.ghostty = {

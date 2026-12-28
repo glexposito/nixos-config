@@ -1,13 +1,13 @@
 { inputs, ... }:
 {
-  nixos.core =
+  nixos.pc =
     { pkgs, ... }:
     {
       # Nix language server, used by Zed.
       environment.systemPackages = [ pkgs.nixd ];
     };
 
-  homeManager.base =
+  homeManager.pc =
     { pkgs, ... }:
     {
       imports = [ inputs.lazyvim.homeManagerModules.default ];

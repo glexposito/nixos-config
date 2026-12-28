@@ -6,9 +6,9 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 ## What you get
 
+- **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `nixos.gaming` to the list. See [how it's organised](#how-its-organised).
 - **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
-- **Easy to pick apart:** each feature lives in one file or folder. Want gaming? Add `nixos.gaming` to your host's `modules` list.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
 ## My philosophy: keep it simple
@@ -81,8 +81,9 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
        modules = [
          ./_hardware-configuration.nix
          nixos.core
+         nixos.pc
          nixos.<user>
-         nixos.desktop.umbriel # add more features here
+         nixos.desktop.umbriel # add more extras here
 
          {
            networking.hostName = "<host>";
@@ -111,7 +112,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/browsers.nix) or [`dev.nix`](modules/dev.nix). Keep machine-specific settings in your host file.
-- **Optional features** are the modules with their own `nixos.<name>` option, such as [`gaming.nix`](modules/gaming.nix). To add a new one, create a module in `modules/` and add it to your host's `modules` list. To drop a feature, remove it from that list. If none of your hosts use it, you can delete the module itself. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
+- **Extras** such as [`gaming.nix`](modules/gaming.nix) are only on for the hosts that list them. To drop one, remove it from your host's `modules` list. If none of your hosts use it, you can delete the file too. To add your own, copy how `gaming.nix` does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
@@ -121,24 +122,47 @@ To make this config yours, check these in your fork:
 
 ## How it's organised
 
-| Folder              | What's in it                                                         |
-| ------------------- | -------------------------------------------------------------------- |
-| `modules/core/`     | `nixos.core`, the system base every machine gets                     |
-| `modules/users/`    | One file per account                                                 |
-| `modules/hosts/`    | One folder per machine: its features and its own settings            |
-| Rest of `modules/`  | One file or folder per topic, such as `editors.nix` or `desktop/`    |
+Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `browsers.nix`.
 
-Topics that add to `nixos.core` or `homeManager.base`, such as the shell and editors, are always on. Topics with their own `nixos.<name>`, such as `nixos.gaming`, are only on for the hosts that list them.
+I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a feature goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
 
-[`import-tree`](https://github.com/denful/import-tree) loads `.nix` files under `modules/` automatically, except for paths containing `/_`. Each host imports its own generated hardware file explicitly.
+```
+modules/
+├── core/          boot, networking, sound, graphics
+├── hosts/         one folder per machine
+├── users/         one file per account
+├── desktop/       Umbriel, Mango, GNOME
+├── browsers.nix
+├── editors.nix
+├── gaming.nix
+└── ...            one file or folder per topic
+```
 
-I use the [dendritic pattern](https://github.com/mightyiam/dendritic) with [flake-parts](https://flake.parts) to keep a feature's NixOS and Home Manager settings together. Each host chooses which features to use. For example, both [workstation](modules/hosts/workstation/default.nix) and [zenbook](modules/hosts/zenbook/default.nix) include `nixos.desktop.umbriel`, but only the workstation includes `nixos.gaming`.
+### Choosing what a machine gets
+
+Each machine has a short list of what it uses:
+
+| Name                                          | What you get                                             |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `nixos.core`                                  | What the computer needs to run                           |
+| `nixos.pc`                                    | Everyday things: browsers, editors, terminals, dev tools |
+| `nixos.gaming`, `nixos.desktop.umbriel`, etc. | Extras                                                   |
+
+My laptop uses these:
+
+```nix
+nixos.core
+nixos.pc
+nixos.desktop.umbriel
+```
+
+My desktop adds gaming, local AI and Podman. The lists are in [`modules/hosts/`](modules/hosts/), with each machine's own settings, like its name and screen.
 
 ## Development environments
 
 [devenv](https://devenv.sh/) is already installed, and I strongly recommend it for development. Each project gets its own languages, tools and services, such as PostgreSQL or Redis, without installing anything system-wide. See [Getting started](https://devenv.sh/getting-started/) to set one up.
 
-The base system still includes Node, Rust and Python for quick scripts and tools.
+Node, Rust and Python are still there for quick scripts and tools, in [`dev.nix`](modules/dev.nix).
 
 ## My machines
 

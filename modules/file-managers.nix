@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  homeManager.base =
+  homeManager.pc =
     { ... }:
     {
       imports = [ inputs.luciole.homeModules.default ];

@@ -1,13 +1,12 @@
-{ inputs, ... }:
 {
-  nixos.core =
+  nixos.pc =
     { pkgs, ... }:
     {
       programs.fish.enable = true;
       environment.systemPackages = [ pkgs.fastfetch ];
     };
 
-  homeManager.base =
+  homeManager.pc =
     { pkgs, ... }:
     {
       programs.fish = {
@@ -27,12 +26,6 @@
       # Full preset for plain `fastfetch`; the ff alias shows a shorter one.
       xdg.configFile."fastfetch/config.jsonc".source =
         "${pkgs.fastfetch}/share/fastfetch/presets/examples/6.jsonc";
-
-      programs.devenv = {
-        enable = true;
-        package = inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.devenv;
-        enableFishIntegration = true;
-      };
 
       programs.cava = {
         enable = true;

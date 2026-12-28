@@ -1,5 +1,5 @@
 {
-  nixos.core =
+  nixos.pc =
     { pkgs, ... }:
     {
       fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
@@ -12,7 +12,7 @@
       ];
     };
 
-  homeManager.base =
+  homeManager.pc =
     { config, pkgs, ... }:
     {
       home.file.".local/share/wallpapers/nix-binary-black.png".source =

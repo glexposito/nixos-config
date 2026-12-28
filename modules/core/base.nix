@@ -2,7 +2,7 @@
 {
   options.nixos.core = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Base every host gets: Nix settings, boot, networking, packages, services, graphics, greetd and Home Manager.";
+    description = "Base every host gets: Nix settings, boot, networking, services, graphics, greetd and Home Manager.";
   };
 
   config.nixos.core =

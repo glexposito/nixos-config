@@ -1,5 +1,5 @@
 {
-  homeManager.base =
+  homeManager.pc =
     { pkgs, ... }:
     {
       programs.swayimg.enable = true;

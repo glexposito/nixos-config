@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
-  nixos.core =
+  nixos.pc =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
@@ -11,5 +12,15 @@
         python3
         uv
       ];
+    };
+
+  homeManager.pc =
+    { pkgs, ... }:
+    {
+      programs.devenv = {
+        enable = true;
+        package = inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.devenv;
+        enableFishIntegration = true;
+      };
     };
 }
