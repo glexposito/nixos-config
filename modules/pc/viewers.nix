@@ -1,20 +1,23 @@
 {
-  homeManager.pc =
+  nixos.pc =
     { pkgs, ... }:
     {
-      programs.swayimg.enable = true;
-
-      home.packages = [ pkgs.miro ];
-      # The miro package ships no .desktop file.
-      xdg.desktopEntries.miro-pdf = {
-        name = "Miro";
-        exec = "miro-pdf %f";
-        mimeType = [ "application/pdf" ];
-      };
-
-      xdg.mimeApps.defaultApplications = {
-        "image/*" = "swayimg.desktop";
-        "application/pdf" = "miro-pdf.desktop";
-      };
+      environment.systemPackages = [ pkgs.miro ];
     };
+
+  homeManager.pc = {
+    programs.swayimg.enable = true;
+
+    # The miro package ships no .desktop file.
+    xdg.desktopEntries.miro-pdf = {
+      name = "Miro";
+      exec = "miro-pdf %f";
+      mimeType = [ "application/pdf" ];
+    };
+
+    xdg.mimeApps.defaultApplications = {
+      "image/*" = "swayimg.desktop";
+      "application/pdf" = "miro-pdf.desktop";
+    };
+  };
 }
