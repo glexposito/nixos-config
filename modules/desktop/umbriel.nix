@@ -60,12 +60,9 @@ in
         enable = true;
         settings = {
           include = {
-            # Umbriel's packaged config, as the base: its keybinds, window rules,
-            # column width, etc. Like mango's source_optional=/etc/mango/config.conf,
-            # only our changes go below; this file is applied last and wins.
+            # Umbriel's own config, for its keybinds and window rules. Ours goes on top.
             files = [ "${config.programs.umbriel.package}/share/umbriel/config.toml" ];
-            # Colours from noctalia's umbriel template. Optional so umbriel
-            # still starts before noctalia first writes it.
+            # Colours written by noctalia. Optional, because they don't exist on first start.
             optional.files = [ "noctalia.toml" ];
           };
 
