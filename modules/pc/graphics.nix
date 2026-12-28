@@ -1,5 +1,5 @@
 {
-  nixos.core =
+  nixos.pc =
     { ... }:
     {
       hardware.graphics = {

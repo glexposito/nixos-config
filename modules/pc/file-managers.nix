@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  nixos.pc = {
+    # Trash and network folders for file managers and GTK apps. Luciole needs it.
+    services.gvfs.enable = true;
+  };
+
   homeManager.pc =
     { ... }:
     {

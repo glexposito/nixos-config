@@ -21,18 +21,18 @@ I also try not to fork things just for the sake of it. AI makes that easy, but a
 
 ## How it's organised
 
-Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `browsers.nix`.
+Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `pc/browsers.nix`.
 
 I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a feature goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
 
 ```
 modules/
-├── core/          boot, networking, sound, graphics
+├── core/          boot, networking, Home Manager
+├── pc/            login screen, sound, browsers, editors, dev tools
 ├── hosts/         one folder per machine
 ├── users/         one file per account
 ├── desktop/       Umbriel, Mango, GNOME
-├── browsers.nix
-├── editors.nix
+├── containers/    Podman, Docker, Kiri, k3s
 ├── gaming.nix
 └── ...            one file or folder per topic
 ```
@@ -41,11 +41,11 @@ modules/
 
 Each machine has a short list of what it uses:
 
-| Name                                          | What you get                                             |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `nixos.core`                                  | What the computer needs to run                           |
-| `nixos.pc`                                    | Everyday things: browsers, editors, terminals, dev tools |
-| `nixos.gaming`, `nixos.desktop.umbriel`, etc. | Extras                                                   |
+| Name                                          | What you get                                                                             |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `nixos.core`                                  | What the computer needs to run                                                           |
+| `nixos.pc`                                    | Login screen, graphics, sound and everyday apps: browsers, editors, terminals, dev tools |
+| `nixos.gaming`, `nixos.desktop.umbriel`, etc. | Extras                                                                                   |
 
 My laptop uses these:
 
@@ -151,11 +151,11 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
 To make this config yours, check these in your fork:
 
-- **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/browsers.nix) or [`dev.nix`](modules/dev.nix). Keep machine-specific settings in your host file.
+- **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
 - **Extras** such as [`gaming.nix`](modules/gaming.nix) are only on for the hosts that list them. To drop one, remove it from your host's `modules` list. If none of your hosts use it, you can delete the file too. To add your own, copy how `gaming.nix` does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
-- **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/shell.nix` point to my machines.
-- **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
+- **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/pc/shell.nix` point to my machines.
+- **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/pc/greetd.nix`.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
 - **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
@@ -164,7 +164,7 @@ To make this config yours, check these in your fork:
 
 [devenv](https://devenv.sh/) is already installed, and I strongly recommend it for development. Each project gets its own languages, tools and services, such as PostgreSQL or Redis, without installing anything system-wide. See [Getting started](https://devenv.sh/getting-started/) to set one up.
 
-Node, Rust and Python are still there for quick scripts and tools, in [`dev.nix`](modules/dev.nix).
+Node, Rust and Python are still there for quick scripts and tools, in [`dev.nix`](modules/pc/dev.nix).
 
 ## My machines
 

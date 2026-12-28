@@ -1,6 +1,6 @@
 { lib, config, ... }:
 {
-  # Also used by the login screen (modules/core/greetd.nix).
+  # Also used by the login screen (modules/pc/greetd.nix).
   options.noctaliaTheme = lib.mkOption {
     type = lib.types.str;
     default = "Gruvbox";

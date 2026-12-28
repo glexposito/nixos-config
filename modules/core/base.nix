@@ -2,7 +2,7 @@
 {
   options.nixos.core = lib.mkOption {
     type = lib.types.deferredModule;
-    description = "Base every host gets: Nix settings, boot, networking, services, graphics, greetd and Home Manager.";
+    description = "Base every host gets: Nix settings, boot, networking, app compatibility and Home Manager.";
   };
 
   config.nixos.core =
@@ -30,5 +30,6 @@
       nix.optimise.automatic = true;
 
       zramSwap.enable = true;
+      services.fstrim.enable = true;
     };
 }
