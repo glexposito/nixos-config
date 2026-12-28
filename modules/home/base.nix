@@ -12,9 +12,6 @@
       pkgs,
       ...
     }:
-    let
-      firefoxDesktop = [ "firefox.desktop" ];
-    in
     {
       # NixOS supplies home.username and home.homeDirectory for each account.
 
@@ -56,25 +53,24 @@
         XCURSOR_SIZE=${toString config.home.pointerCursor.size}
       '';
 
+      programs.swayimg.enable = true;
+
       xdg.mimeApps = {
         enable = true;
         defaultApplications = {
-          "application/pdf" = firefoxDesktop;
-          "application/xhtml+xml" = firefoxDesktop;
-          "image/avif" = firefoxDesktop;
-          "image/bmp" = firefoxDesktop;
-          "image/gif" = firefoxDesktop;
-          "image/jpeg" = firefoxDesktop;
-          "image/png" = firefoxDesktop;
-          "image/svg+xml" = firefoxDesktop;
-          "image/webp" = firefoxDesktop;
-          "image/x-icon" = firefoxDesktop;
-          "text/html" = firefoxDesktop;
-          "x-scheme-handler/http" = firefoxDesktop;
-          "x-scheme-handler/https" = firefoxDesktop;
-          "x-scheme-handler/discord-464069837237518357" = [
-            "discord-464069837237518357.desktop"
-          ];
+          "image/*" = "swayimg.desktop";
+          "text/*" = "org.neovim.nvim.desktop";
+          "application/json" = "org.neovim.nvim.desktop";
+          "application/sql" = "org.neovim.nvim.desktop";
+          "application/toml" = "org.neovim.nvim.desktop";
+          "application/xml" = "org.neovim.nvim.desktop";
+          "application/yaml" = "org.neovim.nvim.desktop";
+          "application/pdf" = "firefox.desktop";
+          "application/xhtml+xml" = "firefox.desktop";
+          "text/html" = "firefox.desktop";
+          "x-scheme-handler/http" = "firefox.desktop";
+          "x-scheme-handler/https" = "firefox.desktop";
+          "x-scheme-handler/discord-464069837237518357" = "discord-464069837237518357.desktop";
         };
       };
 
