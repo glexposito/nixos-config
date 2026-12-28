@@ -13,11 +13,11 @@
           nfu = "nix flake update --flake ~/nixos-config";
           nrs-w = "sudo nixos-rebuild switch --flake ~/nixos-config#workstation";
           nrs-z = "sudo nixos-rebuild switch --flake ~/nixos-config#zenbook";
-          ff = "fastfetch";
+          ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/32.jsonc";
         };
       };
 
-      # Default config, so plain `fastfetch` uses this preset too.
+      # Full preset for plain `fastfetch`; the ff alias shows a shorter one.
       xdg.configFile."fastfetch/config.jsonc".source =
         "${pkgs.fastfetch}/share/fastfetch/presets/examples/6.jsonc";
 
