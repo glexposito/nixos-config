@@ -1,6 +1,6 @@
 # nixos-config
 
-Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/ai/) on a 16 GB AMD GPU.
+Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
 **Want to try it? Go to the [Quick start](#quick-start).**
 
@@ -10,7 +10,7 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 
 - **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `nixos.gaming` to the list. See [how it's organised](#how-its-organised).
 - **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
-- **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
+- **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
 ## My philosophy: keep it simple
@@ -38,10 +38,11 @@ modules/
 ├── desktop/             Umbriel, Mango, GNOME
 │
 │   # Optional features
-├── ai/                  local AI models
-├── containers/          Podman, Docker, Kiri, k3s
-├── gaming.nix           Steam, RetroArch, OpenRA
-└── virtualisation.nix   virtual machines
+└── features/
+    ├── ai/                  local AI models
+    ├── containers/          Podman, Docker, Kiri, k3s
+    ├── gaming.nix           Steam, RetroArch, OpenRA
+    └── virtualisation.nix   virtual machines
 ```
 
 ### Choosing what a machine gets
@@ -160,7 +161,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
-- **Optional features** such as [`gaming.nix`](modules/gaming.nix) are only on for the hosts that list them. To drop one, remove it from your host's `modules` list. If none of your hosts use it, you can delete the file too. To add your own, copy how `gaming.nix` does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
+- **Optional features** such as [`gaming.nix`](modules/features/gaming.nix) are only on for the hosts that list them. To drop one, remove it from your host's `modules` list. If none of your hosts use it, you can delete the file too. To add your own, copy how `gaming.nix` does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/pc/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/pc/greetd.nix`.

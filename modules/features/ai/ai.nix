@@ -33,7 +33,7 @@ in
     let
       link =
         file:
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/ai/${file}";
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/features/ai/${file}";
     in
     {
       # Pi from its upstream flake (latest release; nixpkgs lags behind). Only
