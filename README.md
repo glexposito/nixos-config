@@ -23,7 +23,7 @@ I also try not to fork things just for the sake of it. AI makes that easy, but a
 
 Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `pc/browsers.nix`.
 
-I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a topic goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
+I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a topic goes in one place, both the system settings and the user settings managed by [Home Manager](https://github.com/nix-community/home-manager).
 
 ```
 modules/
