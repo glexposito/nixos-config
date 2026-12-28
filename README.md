@@ -2,6 +2,8 @@
 
 Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/ai/) on a 16 GB AMD GPU.
 
+**Want to try it? Go to the [Quick start](#quick-start).**
+
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
 ## What you get
@@ -16,6 +18,44 @@ Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modul
 I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
 
 I also try not to fork things just for the sake of it. AI makes that easy, but a fork still has to be maintained. If configuration can't do the job, I'd rather use AI to help contribute the change upstream, where everyone benefits.
+
+## How it's organised
+
+Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `browsers.nix`.
+
+I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a feature goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
+
+```
+modules/
+├── core/          boot, networking, sound, graphics
+├── hosts/         one folder per machine
+├── users/         one file per account
+├── desktop/       Umbriel, Mango, GNOME
+├── browsers.nix
+├── editors.nix
+├── gaming.nix
+└── ...            one file or folder per topic
+```
+
+### Choosing what a machine gets
+
+Each machine has a short list of what it uses:
+
+| Name                                          | What you get                                             |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `nixos.core`                                  | What the computer needs to run                           |
+| `nixos.pc`                                    | Everyday things: browsers, editors, terminals, dev tools |
+| `nixos.gaming`, `nixos.desktop.umbriel`, etc. | Extras                                                   |
+
+My laptop uses these:
+
+```nix
+nixos.core
+nixos.pc
+nixos.desktop.umbriel
+```
+
+My desktop adds gaming, local AI and Podman. The lists are in [`modules/hosts/`](modules/hosts/), with each machine's own settings, like its name and screen.
 
 ## Quick start
 
@@ -119,44 +159,6 @@ To make this config yours, check these in your fork:
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
 - **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
-
-## How it's organised
-
-Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `browsers.nix`.
-
-I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a feature goes in one place. That means the system part and also each user's apps and settings, which [Home Manager](https://github.com/nix-community/home-manager) takes care of.
-
-```
-modules/
-├── core/          boot, networking, sound, graphics
-├── hosts/         one folder per machine
-├── users/         one file per account
-├── desktop/       Umbriel, Mango, GNOME
-├── browsers.nix
-├── editors.nix
-├── gaming.nix
-└── ...            one file or folder per topic
-```
-
-### Choosing what a machine gets
-
-Each machine has a short list of what it uses:
-
-| Name                                          | What you get                                             |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `nixos.core`                                  | What the computer needs to run                           |
-| `nixos.pc`                                    | Everyday things: browsers, editors, terminals, dev tools |
-| `nixos.gaming`, `nixos.desktop.umbriel`, etc. | Extras                                                   |
-
-My laptop uses these:
-
-```nix
-nixos.core
-nixos.pc
-nixos.desktop.umbriel
-```
-
-My desktop adds gaming, local AI and Podman. The lists are in [`modules/hosts/`](modules/hosts/), with each machine's own settings, like its name and screen.
 
 ## Development environments
 
