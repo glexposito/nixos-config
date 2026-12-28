@@ -8,6 +8,7 @@ in
     modules = [
       ./_hardware-configuration.nix
       nixos.core
+      nixos.pc
       nixos.guille
       nixos.desktop.umbriel
 

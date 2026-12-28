@@ -1,5 +1,5 @@
 {
-  nixos.core =
+  nixos.pc =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
