@@ -126,9 +126,6 @@ in
             "Mod+C" = "spawn zeditor";
             "Mod+E" = "spawn alacritty -o font.size=16 -e superfile";
             "Mod+Shift+E" = "spawn luciole";
-            "Print" = "spawn noctalia msg screenshot-region";
-            # Replaces the packaged scratchpad-toggle on this key.
-            "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
             "Mod+S" = "spawn noctalia msg panel-toggle control-center";
             "Mod+Shift+S" = "spawn noctalia msg settings-toggle";
             # Cycle scrolling -> dwindle -> master -> stacking on this workspace.
