@@ -113,7 +113,7 @@ To make this config yours, check these in your fork:
 - **Your apps and services** won't carry over automatically. Add or remove system-wide apps in [`packages.nix`](modules/core/packages.nix) and adjust other apps and services in the modules that configure them. Keep machine-specific settings in your host file.
 - **Optional features** live in [`modules/features/`](modules/features/). To add a new one, create a module there and add it to your host's `modules` list. To drop a feature, remove it from that list. If none of your hosts use it, you can delete the module itself.
 - **Weather location:** `location.address` in `modules/features/desktop/noctalia.nix`.
-- **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/home/shell.nix` point to my machines.
+- **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/core/greetd.nix`.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
@@ -124,7 +124,7 @@ To make this config yours, check these in your fork:
 | Folder              | What's in it                                                         |
 | ------------------- | -------------------------------------------------------------------- |
 | `modules/core/`     | `nixos.core`, the system base every machine gets                     |
-| `modules/home/`     | `homeManager.base`, the shell, editors and terminals every user gets |
+| `modules/*.nix`     | `homeManager.base`, the shell, editors and terminals every user gets |
 | `modules/features/` | Optional features, one per file or folder                            |
 | `modules/users/`    | One file per account                                                 |
 | `modules/hosts/`    | One folder per machine: its features and its own settings            |

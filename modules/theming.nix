@@ -1,26 +1,13 @@
-{ lib, ... }:
 {
-  options.homeManager.base = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "Home config every account gets: shell, terminals, editors, file managers, Git, theming.";
-  };
-
-  config.homeManager.base =
+  homeManager.base =
+    { config, pkgs, ... }:
     {
-      config,
-      osConfig,
-      pkgs,
-      ...
-    }:
-    {
-      # NixOS supplies home.username and home.homeDirectory for each account.
-
       home.file.".local/share/wallpapers/nix-binary-black.png".source =
         "${pkgs.nixos-artwork.wallpapers.binary-black}/share/backgrounds/nixos/nix-wallpaper-binary-black.png";
       # From github.com/AngelJumbo/gruvbox-wallpapers
       home.file.".local/share/wallpapers/this-wallpaper-is-not-available.png".source =
-        ../../assets/wallpapers/this-wallpaper-is-not-available.png;
-      home.file.".local/share/wallpapers/gruv-focus.png".source = ../../assets/wallpapers/gruv-focus.png;
+        ../assets/wallpapers/this-wallpaper-is-not-available.png;
+      home.file.".local/share/wallpapers/gruv-focus.png".source = ../assets/wallpapers/gruv-focus.png;
 
       gtk = {
         enable = true;
@@ -53,20 +40,5 @@
         XCURSOR_THEME=${config.home.pointerCursor.name}
         XCURSOR_SIZE=${toString config.home.pointerCursor.size}
       '';
-
-      xdg.mimeApps = {
-        enable = true;
-        defaultApplications = {
-          "application/xhtml+xml" = "firefox.desktop";
-          "text/html" = "firefox.desktop";
-          "x-scheme-handler/http" = "firefox.desktop";
-          "x-scheme-handler/https" = "firefox.desktop";
-          "x-scheme-handler/discord-464069837237518357" = "discord-464069837237518357.desktop";
-        };
-      };
-
-      home.sessionPath = [ "$HOME/.local/bin" ];
-
-      home.stateVersion = osConfig.system.stateVersion;
     };
 }
