@@ -114,24 +114,6 @@ in
           # mango's warp_cursor.
           input.cursor.follows_focus = true;
 
-          # Recommended by Noctalia for umbriel (docs.noctalia.dev/noctalia/
-          # compositor-settings/umbriel): rounded windows, borders, blur.
-          appearance = {
-            prefer_no_csd = true;
-            border_width = 2;
-            corner_radius = 10;
-            blur = {
-              enabled = true;
-              optimized = true;
-              passes = 2;
-              radius = 3;
-              noise = 0.02;
-              brightness = 0.9;
-              contrast = 0.9;
-              saturation = 1.1;
-            };
-          };
-
           # Only our binds; the packaged ones (Mod+Q, Mod+O, ...) come from the
           # include. Mod+W and Mod+Comma are taken there, so these use free keys.
           keybinds = {
