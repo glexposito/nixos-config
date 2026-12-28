@@ -1,5 +1,5 @@
 {
-  nixos.pc = {
+  den.aspects.pc.nixos = {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {

@@ -1,5 +1,5 @@
 {
-  homeManager.pc =
+  den.aspects.pc.homeManager =
     { ... }:
     {
       # Each account's Git identity is configured in modules/users/<name>.nix.

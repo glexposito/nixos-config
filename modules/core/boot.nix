@@ -1,5 +1,5 @@
 {
-  nixos.core =
+  den.aspects.core.nixos =
     { pkgs, lib, ... }:
     {
       boot = {

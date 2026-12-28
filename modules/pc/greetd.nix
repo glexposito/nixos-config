@@ -1,6 +1,6 @@
 { config, ... }:
 {
-  nixos.pc =
+  den.aspects.pc.nixos =
     { pkgs, ... }:
     {
       services.xserver.xkb.layout = "us";

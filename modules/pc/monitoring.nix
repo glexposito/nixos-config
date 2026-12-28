@@ -1,5 +1,5 @@
 {
-  nixos.pc =
+  den.aspects.pc.nixos =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [

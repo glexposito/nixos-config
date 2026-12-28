@@ -5,120 +5,110 @@
   ...
 }:
 let
-  hm = config.homeManager;
   noctaliaSettings = config.noctaliaSettings;
 in
 {
-  options.nixos.desktop.umbriel = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "Umbriel desktop.";
-  };
-  options.homeManager.desktop.umbriel = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "Home side of Umbriel: compositor config and Noctalia.";
-  };
+  den.aspects.umbriel = {
+    nixos =
+      { lib, ... }:
+      {
+        imports = [ inputs.umbriel.nixosModules.default ];
 
-  config.nixos.desktop.umbriel =
-    { lib, ... }:
-    {
-      imports = [ inputs.umbriel.nixosModules.default ];
+        programs.umbriel.enable = true;
 
-      home-manager.sharedModules = [ hm.desktop.umbriel ];
+        # Noctalia's recommended companion services.
+        hardware.bluetooth.enable = lib.mkDefault true;
+        services.upower.enable = lib.mkDefault true;
+        services.power-profiles-daemon.enable = lib.mkDefault true;
 
-      programs.umbriel.enable = true;
-
-      # Noctalia's recommended companion services.
-      hardware.bluetooth.enable = lib.mkDefault true;
-      services.upower.enable = lib.mkDefault true;
-      services.power-profiles-daemon.enable = lib.mkDefault true;
-
-      nix.settings = {
-        extra-substituters = [ "https://umbriel.cachix.org" ];
-        extra-trusted-public-keys = [
-          "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
-        ];
-      };
-    };
-
-  config.homeManager.desktop.umbriel =
-    {
-      config,
-      pkgs,
-      lib,
-      osConfig,
-      ...
-    }:
-    {
-      imports = [ inputs.umbriel.homeModules.default ];
-
-      programs.noctalia = {
-        enable = true;
-        settings = noctaliaSettings pkgs "umbriel" config.home.homeDirectory;
+        nix.settings = {
+          extra-substituters = [ "https://umbriel.cachix.org" ];
+          extra-trusted-public-keys = [
+            "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+          ];
+        };
       };
 
-      programs.umbriel = {
-        enable = true;
-        settings = {
-          include = {
-            # Umbriel's own config, for its keybinds and window rules. Ours goes on top.
-            files = [ "${config.programs.umbriel.package}/share/umbriel/config.toml" ];
-            # Colours written by noctalia. Optional, because they don't exist on first start.
-            optional.files = [ "noctalia.toml" ];
-          };
+    homeManager =
+      {
+        config,
+        pkgs,
+        lib,
+        osConfig,
+        ...
+      }:
+      {
+        imports = [ inputs.umbriel.homeModules.default ];
 
-          general.autostart = [ "noctalia" ];
-          # Don't open the keybind cheatsheet on every start.
-          general.show_cheatsheet = false;
+        programs.noctalia = {
+          enable = true;
+          settings = noctaliaSettings pkgs "umbriel" config.home.homeDirectory;
+        };
 
-          # Without this umbriel picks each monitor's preferred mode (60Hz).
-          output = lib.listToAttrs (
-            map (m: {
-              name = m.output;
-              value = {
-                mode = "${toString m.width}x${toString m.height}@${toString m.refresh}";
-                position = [
-                  0
-                  0
-                ];
-                scale = m.scale;
-              };
-            }) osConfig.monitors
-          );
-
-          # Focus the window under the pointer, like mango does by default.
-          input.focus.follows_mouse = "sloppy";
-          # Warp the cursor to the centre of a keyboard-focused window, like
-          # mango's warp_cursor.
-          input.cursor.follows_focus = true;
-
-          # Only our binds; the packaged ones (Mod+Q, Mod+O, ...) come from the
-          # include. Mod+W and Mod+Comma are taken there, so these use free keys.
-          keybinds = {
-            # Replaces the packaged kitty bind with the default terminal.
-            "Mod+Return" = {
-              action = "spawn xdg-terminal-exec";
-              repeat = false;
+        programs.umbriel = {
+          enable = true;
+          settings = {
+            include = {
+              # Umbriel's own config, for its keybinds and window rules. Ours goes on top.
+              files = [ "${config.programs.umbriel.package}/share/umbriel/config.toml" ];
+              # Colours written by noctalia. Optional, because they don't exist on first start.
+              optional.files = [ "noctalia.toml" ];
             };
-            "Mod+B" = "spawn firefox";
-            "Mod+C" = "spawn xdg-terminal-exec nvim";
-            "Mod+Z" = "spawn zeditor";
-            "Mod+E" = "spawn alacritty -o font.size=16 -e superfile";
-            "Mod+Shift+E" = "spawn luciole";
-            "Mod+S" = "spawn noctalia msg panel-toggle control-center";
-            "Mod+Shift+S" = "spawn noctalia msg settings-toggle";
-            # Cycle scrolling -> dwindle -> master -> stacking on this workspace.
-            "Mod+Shift+L" = "workspace-set-layout toggle";
-            # Workspaces stack vertically, so Up/Down walks them.
-            "Mod+Ctrl+Up" = "workspace-previous";
-            "Mod+Ctrl+Down" = "workspace-next";
-            # Unstack: split the focused window out of its column (stacks it if alone).
-            "Mod+BracketLeft" = "window-consume-or-expel-left";
-            "Mod+BracketRight" = "window-consume-or-expel-right";
-            # Noctalia's window switcher, as its umbriel page recommends.
-            "Alt+Tab" = "spawn noctalia msg window-switcher hold";
-            "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
+
+            general.autostart = [ "noctalia" ];
+            # Don't open the keybind cheatsheet on every start.
+            general.show_cheatsheet = false;
+
+            # Without this umbriel picks each monitor's preferred mode (60Hz).
+            output = lib.listToAttrs (
+              map (m: {
+                name = m.output;
+                value = {
+                  mode = "${toString m.width}x${toString m.height}@${toString m.refresh}";
+                  position = [
+                    0
+                    0
+                  ];
+                  scale = m.scale;
+                };
+              }) osConfig.monitors
+            );
+
+            # Focus the window under the pointer, like mango does by default.
+            input.focus.follows_mouse = "sloppy";
+            # Warp the cursor to the centre of a keyboard-focused window, like
+            # mango's warp_cursor.
+            input.cursor.follows_focus = true;
+
+            # Only our binds; the packaged ones (Mod+Q, Mod+O, ...) come from the
+            # include. Mod+W and Mod+Comma are taken there, so these use free keys.
+            keybinds = {
+              # Replaces the packaged kitty bind with the default terminal.
+              "Mod+Return" = {
+                action = "spawn xdg-terminal-exec";
+                repeat = false;
+              };
+              "Mod+B" = "spawn firefox";
+              "Mod+C" = "spawn xdg-terminal-exec nvim";
+              "Mod+Z" = "spawn zeditor";
+              "Mod+E" = "spawn alacritty -o font.size=16 -e superfile";
+              "Mod+Shift+E" = "spawn luciole";
+              "Mod+S" = "spawn noctalia msg panel-toggle control-center";
+              "Mod+Shift+S" = "spawn noctalia msg settings-toggle";
+              # Cycle scrolling -> dwindle -> master -> stacking on this workspace.
+              "Mod+Shift+L" = "workspace-set-layout toggle";
+              # Workspaces stack vertically, so Up/Down walks them.
+              "Mod+Ctrl+Up" = "workspace-previous";
+              "Mod+Ctrl+Down" = "workspace-next";
+              # Unstack: split the focused window out of its column (stacks it if alone).
+              "Mod+BracketLeft" = "window-consume-or-expel-left";
+              "Mod+BracketRight" = "window-consume-or-expel-right";
+              # Noctalia's window switcher, as its umbriel page recommends.
+              "Alt+Tab" = "spawn noctalia msg window-switcher hold";
+              "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
+            };
           };
         };
       };
-    };
+  };
 }

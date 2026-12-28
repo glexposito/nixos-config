@@ -1,6 +1,6 @@
 # Lets NixOS run programs that weren't built for it.
 {
-  nixos.core =
+  den.aspects.core.nixos =
     { pkgs, ... }:
     {
       programs.appimage = {

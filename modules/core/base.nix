@@ -1,11 +1,5 @@
-{ lib, ... }:
 {
-  options.nixos.core = lib.mkOption {
-    type = lib.types.deferredModule;
-    description = "Base every host gets: Nix settings, boot, networking, app compatibility and Home Manager.";
-  };
-
-  config.nixos.core =
+  den.aspects.core.nixos =
     { ... }:
     {
       nixpkgs.config.allowUnfree = true;

@@ -1,75 +1,77 @@
 {
-  nixos.pc =
-    { pkgs, ... }:
-    {
-      programs.fish.enable = true;
-      environment.systemPackages = [ pkgs.fastfetch ];
-    };
-
-  homeManager.pc =
-    { pkgs, ... }:
-    {
-      programs.fish = {
-        enable = true;
-        interactiveShellInit = ''
-          set fish_greeting
-        '';
-        shellAliases = {
-          cat = "bat";
-          nfu = "nix flake update --flake ~/nixos-config";
-          nrs-w = "sudo nixos-rebuild switch --flake ~/nixos-config#workstation";
-          nrs-z = "sudo nixos-rebuild switch --flake ~/nixos-config#zenbook";
-          ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
-        };
+  den.aspects.pc = {
+    nixos =
+      { pkgs, ... }:
+      {
+        programs.fish.enable = true;
+        environment.systemPackages = [ pkgs.fastfetch ];
       };
 
-      # Full preset for plain `fastfetch`; the ff alias shows a shorter one.
-      xdg.configFile."fastfetch/config.jsonc".source =
-        "${pkgs.fastfetch}/share/fastfetch/presets/examples/6.jsonc";
-
-      programs.cava = {
-        enable = true;
-        settings = {
-          general.framerate = 60;
-          # Quotes are part of the value: Noctalia looks for exactly theme="noctalia".
-          color.theme = ''"noctalia"'';
-          smoothing = {
-            noise_reduction = 85;
-            monstercat = 1;
-            gravity = 120;
-          };
-          eq = {
-            "1" = 0.8;
-            "2" = 0.9;
-            "3" = 1.0;
-            "4" = 1.1;
-            "5" = 1.2;
+    homeManager =
+      { pkgs, ... }:
+      {
+        programs.fish = {
+          enable = true;
+          interactiveShellInit = ''
+            set fish_greeting
+          '';
+          shellAliases = {
+            cat = "bat";
+            nfu = "nix flake update --flake ~/nixos-config";
+            nrs-w = "sudo nixos-rebuild switch --flake ~/nixos-config#workstation";
+            nrs-z = "sudo nixos-rebuild switch --flake ~/nixos-config#zenbook";
+            ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
           };
         };
-      };
 
-      programs.bat = {
-        enable = true;
-        # Uses the terminal's colours.
-        config.theme = "ansi";
-      };
+        # Full preset for plain `fastfetch`; the ff alias shows a shorter one.
+        xdg.configFile."fastfetch/config.jsonc".source =
+          "${pkgs.fastfetch}/share/fastfetch/presets/examples/6.jsonc";
 
-      programs.eza = {
-        enable = true;
-        icons = "auto";
-        enableFishIntegration = true;
-      };
+        programs.cava = {
+          enable = true;
+          settings = {
+            general.framerate = 60;
+            # Quotes are part of the value: Noctalia looks for exactly theme="noctalia".
+            color.theme = ''"noctalia"'';
+            smoothing = {
+              noise_reduction = 85;
+              monstercat = 1;
+              gravity = 120;
+            };
+            eq = {
+              "1" = 0.8;
+              "2" = 0.9;
+              "3" = 1.0;
+              "4" = 1.1;
+              "5" = 1.2;
+            };
+          };
+        };
 
-      programs.fd.enable = true;
-      programs.fzf.enable = true;
-      programs.ripgrep.enable = true;
+        programs.bat = {
+          enable = true;
+          # Uses the terminal's colours.
+          config.theme = "ansi";
+        };
 
-      programs.starship = {
-        enable = true;
-        presets = [
-          "bracketed-segments"
-          "nerd-font-symbols"
-        ];
+        programs.eza = {
+          enable = true;
+          icons = "auto";
+          enableFishIntegration = true;
+        };
+
+        programs.fd.enable = true;
+        programs.fzf.enable = true;
+        programs.ripgrep.enable = true;
+
+        programs.starship = {
+          enable = true;
+          presets = [
+            "bracketed-segments"
+            "nerd-font-symbols"
+          ];
+        };
       };
-    };
+  };
 }
