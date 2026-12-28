@@ -123,7 +123,8 @@ in
               repeat = false;
             };
             "Mod+B" = "spawn firefox";
-            "Mod+C" = "spawn zeditor";
+            "Mod+C" = "spawn xdg-terminal-exec nvim";
+            "Mod+Z" = "spawn zeditor";
             "Mod+E" = "spawn alacritty -o font.size=16 -e superfile";
             "Mod+Shift+E" = "spawn luciole";
             "Mod+S" = "spawn noctalia msg panel-toggle control-center";

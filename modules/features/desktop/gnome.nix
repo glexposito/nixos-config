@@ -53,6 +53,7 @@ in
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/"
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/"
         ];
       };
 
@@ -84,6 +85,12 @@ in
         name = "Yazi";
         command = "kitty --start-as maximized --override font_size=18 -- yazi";
         binding = "<Super>y";
+      };
+
+      dconf.settings."org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5" = {
+        name = "Neovim";
+        command = "kitty nvim";
+        binding = "<Super>c";
       };
     };
 }
