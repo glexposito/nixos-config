@@ -6,7 +6,7 @@
       services.printing.enable = false;
       services.fstrim.enable = true;
 
-      # Luciole's Trash and remote folders need the system GVfs services.
+      # Trash and network folders for file managers and GTK apps. Luciole needs it.
       services.gvfs.enable = true;
 
       services.pulseaudio.enable = false;
