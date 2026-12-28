@@ -157,7 +157,7 @@ in
         enable = true;
         package = pkgs.noctalia;
         systemd.enable = true;
-        settings = lib.recursiveUpdate (noctaliaSettings "mango" config.home.homeDirectory) {
+        settings = lib.recursiveUpdate (noctaliaSettings pkgs "mango" config.home.homeDirectory) {
           # noctalia has no "add one widget" option -- setting `start` replaces
           # the whole lane, so this reproduces its built-in default
           # (src/config/config_types.h: launcher, wallpaper, workspaces) with
@@ -170,12 +170,6 @@ in
             "workspaces"
             "ezequiel/mango_layouts:btn"
           ];
-          widget.launcher = {
-            # Swap the default "search" glyph for the NixOS snowflake, tinted
-            # like every other bar glyph instead of shown in its original colours.
-            custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-            custom_image_colorize = true;
-          };
 
           # "Mango Layouts" community plugin: shows/switches mango's current
           # tiling layout from a bar widget; the widget itself is placed on the
