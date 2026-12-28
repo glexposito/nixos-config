@@ -148,4 +148,4 @@ The names come from the Adeptus Mechanicus of Warhammer 40k:
 
 ## License
 
-[MIT](LICENSE), except the wallpaper in `assets/wallpapers/`, which comes from [gruvbox-wallpapers](https://github.com/AngelJumbo/gruvbox-wallpapers) and belongs to its original author.
+The code is [MIT](LICENSE). The wallpapers in `assets/wallpapers/` come from [gruvbox-wallpapers](https://github.com/AngelJumbo/gruvbox-wallpapers), with credit to their original authors.

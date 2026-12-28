@@ -20,6 +20,7 @@
       # From github.com/AngelJumbo/gruvbox-wallpapers
       home.file.".local/share/wallpapers/this-wallpaper-is-not-available.png".source =
         ../../assets/wallpapers/this-wallpaper-is-not-available.png;
+      home.file.".local/share/wallpapers/gruv-focus.png".source = ../../assets/wallpapers/gruv-focus.png;
 
       gtk = {
         enable = true;

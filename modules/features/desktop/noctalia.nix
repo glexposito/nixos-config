@@ -34,7 +34,7 @@
     };
     wallpaper = {
       enabled = true;
-      default.path = "${homeDirectory}/.local/share/wallpapers/this-wallpaper-is-not-available.png";
+      default.path = "${homeDirectory}/.local/share/wallpapers/gruv-focus.png";
     };
     location = {
       auto_locate = false;
