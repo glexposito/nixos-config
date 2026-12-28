@@ -27,25 +27,33 @@ I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everyt
 
 ```
 modules/
-├── core/          boot, networking, Home Manager
-├── pc/            login screen, sound, browsers, editors, dev tools
-├── hosts/         one folder per machine
-├── users/         one file per account
-├── desktop/       Umbriel, Mango, GNOME
-├── containers/    Podman, Docker, Kiri, k3s
-├── gaming.nix
-└── ...            one file or folder per topic
+├── hosts/               one folder per machine, lists what it uses
+│
+│   # On every machine
+├── core/                boot, networking, Home Manager
+├── pc/                  login screen, sound, browsers, editors, dev tools
+│
+│   # Pick per machine
+├── users/               one file per account
+├── desktop/             Umbriel, Mango, GNOME
+│
+│   # Optional features
+├── ai/                  local AI models
+├── containers/          Podman, Docker, Kiri, k3s
+├── gaming.nix           Steam, RetroArch, OpenRA
+└── virtualisation.nix   virtual machines
 ```
 
 ### Choosing what a machine gets
 
 Each machine has a short list of what it uses:
 
-| Name                                          | What you get                                                                             |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `nixos.core`                                  | What the computer needs to run                                                           |
-| `nixos.pc`                                    | Login screen, graphics, sound and everyday apps: browsers, editors, terminals, dev tools |
-| `nixos.gaming`, `nixos.desktop.umbriel`, etc. | Extras                                                                                   |
+| Name                                            | What you get                                                                             |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `nixos.core`                                    | What the computer needs to run                                                           |
+| `nixos.pc`                                      | Login screen, graphics, sound and everyday apps: browsers, editors, terminals, dev tools |
+| `nixos.desktop.umbriel`, etc.                   | The desktop                                                                              |
+| `nixos.gaming`, `nixos.containers.podman`, etc. | Optional features: only on machines that list them                                       |
 
 My laptop uses these:
 
@@ -123,7 +131,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
          nixos.core
          nixos.pc
          nixos.<user>
-         nixos.desktop.umbriel # add more extras here
+         nixos.desktop.umbriel # add optional features here
 
          {
            networking.hostName = "<host>";
@@ -152,7 +160,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
-- **Extras** such as [`gaming.nix`](modules/gaming.nix) are only on for the hosts that list them. To drop one, remove it from your host's `modules` list. If none of your hosts use it, you can delete the file too. To add your own, copy how `gaming.nix` does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
+- **Optional features** such as [`gaming.nix`](modules/gaming.nix) are only on for the hosts that list them. To drop one, remove it from your host's `modules` list. If none of your hosts use it, you can delete the file too. To add your own, copy how `gaming.nix` does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/pc/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/pc/greetd.nix`.
