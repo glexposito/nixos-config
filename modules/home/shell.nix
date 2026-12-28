@@ -13,7 +13,7 @@
           nfu = "nix flake update --flake ~/nixos-config";
           nrs-w = "sudo nixos-rebuild switch --flake ~/nixos-config#workstation";
           nrs-z = "sudo nixos-rebuild switch --flake ~/nixos-config#zenbook";
-          ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/32.jsonc";
+          ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
         };
       };
 
