@@ -2,7 +2,7 @@
 {
   # Noctalia settings shared by the mango and umbriel profiles. Each one
   # layers its own bar and launcher on top with lib.recursiveUpdate
-  # (modules/features/desktop/{mango,umbriel}.nix).
+  # (modules/desktop/{mango,umbriel}.nix).
   options.noctaliaSettings = lib.mkOption {
     type = lib.types.functionTo (lib.types.functionTo lib.types.attrs);
     description = "Noctalia settings common to every compositor, given its name and the user's home directory.";

@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  # Same theme as the desktop, set in modules/features/desktop/noctalia.nix.
+  # Same theme as the desktop, set in modules/desktop/noctalia.nix.
   inherit (config.noctaliaSettings "" "") theme;
 in
 {
