@@ -1,5 +1,12 @@
 { inputs, ... }:
 {
+  nixos.core =
+    { pkgs, ... }:
+    {
+      # Nix language server, used by Zed.
+      environment.systemPackages = [ pkgs.nixd ];
+    };
+
   homeManager.base =
     { pkgs, ... }:
     {

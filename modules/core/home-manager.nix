@@ -31,16 +31,8 @@ in
     {
       # NixOS supplies home.username and home.homeDirectory for each account.
 
-      xdg.mimeApps = {
-        enable = true;
-        defaultApplications = {
-          "application/xhtml+xml" = "firefox.desktop";
-          "text/html" = "firefox.desktop";
-          "x-scheme-handler/http" = "firefox.desktop";
-          "x-scheme-handler/https" = "firefox.desktop";
-          "x-scheme-handler/discord-464069837237518357" = "discord-464069837237518357.desktop";
-        };
-      };
+      # Each topic sets the defaults for its own apps.
+      xdg.mimeApps.enable = true;
 
       home.sessionPath = [ "$HOME/.local/bin" ];
 
