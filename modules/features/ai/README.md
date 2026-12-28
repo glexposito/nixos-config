@@ -42,7 +42,7 @@ Vulkan backend, with the models in `models.ini`. The settings used here are in b
 | | **DFlash** | **3** | 42-73% | 52-74 |
 | | DFlash | 4 | 32-85% | 49-91 |
 | | DFlash | 15 (model card) | 14-38% | ~27 |
-| MiniCPM5 15B-A2.5B (Q4_K_M) | **none** | - | - | ~150 |
+| MiniCPM5 15B-A2.5B (Q4_K_M) | **none** | - | - | ~170 |
 | | DSpark | 2 | 39-56% | 119-151 |
 | | DSpark | 7 | not recorded | slower than none |
 
