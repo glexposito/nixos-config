@@ -28,7 +28,7 @@
         config,
         pkgs,
         lib,
-        osConfig,
+        host,
         ...
       }:
       {
@@ -63,7 +63,7 @@
                   ];
                   scale = m.scale;
                 };
-              }) osConfig.monitors
+              }) host.monitors
             );
 
             # Focus the window under the pointer, like mango does by default.

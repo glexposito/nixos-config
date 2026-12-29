@@ -2,6 +2,15 @@
 {
   den.hosts.x86_64-linux.workstation = {
     hostName = "omnissiah";
+    monitors = [
+      {
+        output = "DP-3";
+        width = 3840;
+        height = 2160;
+        refresh = 240;
+        scale = 1;
+      }
+    ];
     users = {
       guille = { };
     };
@@ -24,16 +33,6 @@
       time.timeZone = "Pacific/Auckland";
       i18n.defaultLocale = "en_NZ.UTF-8";
       system.stateVersion = "26.05";
-
-      monitors = [
-        {
-          output = "DP-3";
-          width = 3840;
-          height = 2160;
-          refresh = 240;
-          scale = 1;
-        }
-      ];
 
       # The RTL8922AE (rtw89) loses beacons with power save on.
       networking.networkmanager.wifi.powersave = false;

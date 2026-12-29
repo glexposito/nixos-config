@@ -38,7 +38,7 @@
       {
         config,
         pkgs,
-        osConfig,
+        host,
         ...
       }:
       {
@@ -75,7 +75,7 @@
             monitor_rule = map (
               m:
               "name:^${m.output}$,width:${toString m.width},height:${toString m.height},refresh:${toString m.refresh},x:0,y:0,scale:${toString m.scale}"
-            ) osConfig.monitors;
+            ) host.monitors;
 
             env = [
               "QT_QPA_PLATFORMTHEME,gtk3"

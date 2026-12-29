@@ -2,6 +2,15 @@
 {
   den.hosts.x86_64-linux.zenbook = {
     hostName = "servitor";
+    monitors = [
+      {
+        output = "eDP-1";
+        width = 2880;
+        height = 1800;
+        refresh = 90;
+        scale = 1.25;
+      }
+    ];
     users = {
       guille = { };
       sol = { };
@@ -21,16 +30,6 @@
       time.timeZone = "Pacific/Auckland";
       i18n.defaultLocale = "en_NZ.UTF-8";
       system.stateVersion = "26.05";
-
-      monitors = [
-        {
-          output = "eDP-1";
-          width = 2880;
-          height = 1800;
-          refresh = 90;
-          scale = 1.25;
-        }
-      ];
     };
   };
 }
