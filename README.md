@@ -152,8 +152,6 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 
 I want enough tools for everyday work, without unnecessary bloat. I pick good existing components and make them work well together.
 
-AI has made it easy to clone a project or reinvent the wheel, and end up with one more half-baked bespoke tool that someone has to maintain. I'd rather use AI to improve the original, where everyone benefits.
-
 ## License
 
 The code is [MIT](LICENSE). The wallpapers in `assets/wallpapers/` come from [gruvbox-wallpapers](https://github.com/AngelJumbo/gruvbox-wallpapers), with credit to their original authors.
