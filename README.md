@@ -129,6 +129,8 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
    The first build takes longer because it compiles a few things, such as Umbriel. After that, the config downloads them ready-made.
 
+   From then on, run `nrs` in a new terminal to rebuild.
+
 6. **Check your password before you reboot.** If `<user>` is a new account, it has none yet and you won't be able to log in. Set one with `sudo passwd <user>`.
 
 ### Make it yours
@@ -136,11 +138,12 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
+- **Leaving something out:** `pc` includes everything in `modules/pc/`. To skip a part, such as Discord, add `excludes = [ den.aspects.pc.chat ];` to your host, next to `includes`.
 - **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango, then GNOME.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
-- **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
+- **My hosts and users:** once yours works, delete `workstation/` and `zenbook/` from `modules/hosts/`, and `guille.nix` and `sol.nix` from `modules/users/`. Keep `modules/hosts/monitors.nix`.
 - **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` (updates `flake.lock`) and rebuild when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
 
 ## Development environments
