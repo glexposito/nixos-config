@@ -9,7 +9,7 @@ My OS as IaC: a [dendritic](https://github.com/mightyiam/dendritic) NixOS config
 ## What you get
 
 - **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `gaming` to the list. See [how it's organised](#how-its-organised).
-- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
+- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) is there too: add it to your host and you can switch between them on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
 - **Ready for daily use:** gaming with Steam, RetroArch, OpenRA and Beyond All Reason, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
@@ -30,7 +30,7 @@ modules/
 │
 │   # Pick per machine
 ├── users/               one file per account
-├── desktop/             Umbriel, Mango, GNOME
+├── desktop/             Umbriel, Mango
 │
 │   # Off by default, turn on per machine
 └── features/
@@ -143,7 +143,7 @@ To make this config yours, check these in your fork:
 - **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too, then run `nix run .#write-flake`. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Flake inputs:** don't edit `flake.nix`, it's generated. Each file in `modules/` declares the inputs it needs, like [`kiri.nix`](modules/features/containers/kiri.nix), and the shared ones are in [`inputs.nix`](modules/inputs.nix). After changing one, run `nix run .#write-flake`.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
-- **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango, then GNOME.
+- **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete `workstation/` and `zenbook/` from `modules/hosts/`, and `guille.nix` and `sol.nix` from `modules/users/`. Keep `modules/hosts/monitors.nix`.
 - **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` (updates `flake.lock`) and rebuild when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.

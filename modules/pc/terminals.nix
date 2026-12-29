@@ -4,7 +4,6 @@
       enable = true;
       settings = {
         default = [ "Alacritty.desktop" ];
-        GNOME = [ "kitty.desktop" ];
       };
     };
 
