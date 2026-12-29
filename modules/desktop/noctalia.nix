@@ -43,10 +43,6 @@ in
                   "alacritty"
                   "kitty"
                 ];
-                # Downloaded by Noctalia, not pinned by Nix.
-                community_ids = [
-                  "superfile"
-                ];
               };
             };
             wallpaper = {
