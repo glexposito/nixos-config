@@ -9,18 +9,16 @@
 {
   imports = [ inputs.den.flakeModule ];
 
-  den.schema = {
+  den.default.includes = [
     # Sets each machine's hostname from its `hostName`.
-    host.includes = [ den.batteries.hostname ];
+    den.batteries.hostname
+    # Creates each user's account and home directory.
+    den.batteries.define-user
+  ];
 
-    user = {
-      classes = lib.mkDefault [ "homeManager" ];
-      includes = [
-        # Creates the account and its home directory.
-        den.batteries.define-user
-        # Gives users the homeManager half of every aspect their host includes.
-        den.batteries.host-aspects
-      ];
-    };
+  den.schema.user = {
+    classes = lib.mkDefault [ "homeManager" ];
+    # Gives users the homeManager half of every aspect their host includes.
+    includes = [ den.batteries.host-aspects ];
   };
 }
