@@ -1,13 +1,15 @@
-# nixos-config
+# My whole OS, as code
 
-My OS as IaC: a [dendritic](https://github.com/mightyiam/dendritic) NixOS configuration in Git, built with [Den](https://github.com/denful/den), that brings together Umbriel, Mango and Noctalia with [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
+*Praise the Omnissiah.*
 
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
+
+A [dendritic](https://github.com/mightyiam/dendritic) NixOS configuration in Git, built with [Den](https://github.com/denful/den), that brings together Umbriel, Mango and Noctalia with [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
 ## What you get
 
 - **Easy to navigate:** every file is named after what it sets up, and each machine is a short list of what it uses. See [how it's organised](#how-its-organised).
-- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) is there too if you prefer it.
+- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) is there too: swap `umbriel` for `mango` in your machine's list. I use Umbriel every day, so Mango gets less testing.
 - **Local AI on a 16 GB GPU:** tuned llama.cpp presets for models up to 30B, with [measured speeds](modules/features/ai/README.md#benchmarks), connected to the [Pi](https://pi.dev/) coding agent.
 - **Ready for daily use:** [devenv](https://devenv.sh/), Node, Rust and Python out of the box. To get [gaming](modules/features/gaming.nix), [containers](modules/features/containers/) or [virtual machines](modules/features/virtualisation.nix), add them to your machine's list.
 
