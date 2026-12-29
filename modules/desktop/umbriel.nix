@@ -1,25 +1,19 @@
 {
   lib,
   inputs,
-  config,
+  den,
   ...
 }:
-let
-  noctaliaSettings = config.noctaliaSettings;
-in
 {
   den.aspects.umbriel = {
+    includes = [ den.aspects.noctalia ];
+
     nixos =
       { lib, ... }:
       {
         imports = [ inputs.umbriel.nixosModules.default ];
 
         programs.umbriel.enable = true;
-
-        # Noctalia's recommended companion services.
-        hardware.bluetooth.enable = lib.mkDefault true;
-        services.upower.enable = lib.mkDefault true;
-        services.power-profiles-daemon.enable = lib.mkDefault true;
 
         nix.settings = {
           extra-substituters = [ "https://umbriel.cachix.org" ];
@@ -40,10 +34,8 @@ in
       {
         imports = [ inputs.umbriel.homeModules.default ];
 
-        programs.noctalia = {
-          enable = true;
-          settings = noctaliaSettings pkgs "umbriel" config.home.homeDirectory;
-        };
+        # Noctalia writes Umbriel's colours too.
+        programs.noctalia.settings.theme.templates.builtin_ids = lib.mkBefore [ "umbriel" ];
 
         programs.umbriel = {
           enable = true;

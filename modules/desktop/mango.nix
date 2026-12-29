@@ -1,14 +1,13 @@
 {
   lib,
   inputs,
-  config,
+  den,
   ...
 }:
-let
-  noctaliaSettings = config.noctaliaSettings;
-in
 {
   den.aspects.mango = {
+    includes = [ den.aspects.noctalia ];
+
     nixos =
       {
         lib,
@@ -33,11 +32,6 @@ in
                  -e '/^bind=Ctrl,[1-9],view,/d' \
             ${config.programs.mango.package}/etc/mango/config.conf > $out
         '';
-
-        # Noctalia's recommended companion services.
-        hardware.bluetooth.enable = lib.mkDefault true;
-        services.upower.enable = lib.mkDefault true;
-        services.power-profiles-daemon.enable = lib.mkDefault true;
       };
 
     homeManager =
@@ -124,10 +118,12 @@ in
         };
 
         programs.noctalia = {
-          enable = true;
           package = pkgs.noctalia;
           systemd.enable = true;
-          settings = lib.recursiveUpdate (noctaliaSettings pkgs "mango" config.home.homeDirectory) {
+          settings = {
+            # Noctalia writes Mango's colours too.
+            theme.templates.builtin_ids = lib.mkBefore [ "mango" ];
+
             # Replaces the whole lane, so repeat noctalia's defaults and add the
             # Mango Layouts button.
             bar.default.start = [
