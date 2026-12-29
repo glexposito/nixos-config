@@ -150,7 +150,7 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 
 ## My philosophy: keep it simple
 
-I want enough tools for everyday work, without unnecessary bloat. I pick good existing components and make them work well together.
+I pick a few good tools that already exist and make them work well together, instead of reinventing the wheel.
 
 ## License
 
