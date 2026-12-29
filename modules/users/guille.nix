@@ -9,14 +9,9 @@
       # changing it would leave /home/guille owned by the old UID.
       uid = 1000;
       description = "Guillermo";
-      # Groups that don't exist on a host are ignored.
       extraGroups = [
         "networkmanager"
         "wheel"
-        "docker"
-        "kiri"
-        "k3s"
-        "gamemode"
       ];
     };
 

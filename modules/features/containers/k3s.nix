@@ -1,4 +1,7 @@
 {
+  # Every user on the host gets this, and it's close to root access.
+  den.aspects.k3s.provides.to-users.user.extraGroups = [ "k3s" ];
+
   den.aspects.k3s.nixos =
     { pkgs, ... }:
     {

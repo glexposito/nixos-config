@@ -1,5 +1,8 @@
 { inputs, ... }:
 {
+  # Every user on the host gets this, and it's close to root access.
+  den.aspects.kiri.provides.to-users.user.extraGroups = [ "kiri" ];
+
   den.aspects.kiri.nixos =
     { pkgs, ... }:
     {

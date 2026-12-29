@@ -1,5 +1,7 @@
 {
   den.aspects.gaming = {
+    provides.to-users.user.extraGroups = [ "gamemode" ];
+
     nixos =
       { pkgs, ... }:
       {
