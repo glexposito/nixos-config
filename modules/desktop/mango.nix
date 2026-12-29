@@ -16,8 +16,6 @@
     nixos =
       {
         lib,
-        config,
-        pkgs,
         ...
       }:
       {
@@ -30,20 +28,11 @@
 
         # Preselected on the login screen, unless the host has Umbriel.
         services.displayManager.noctalia-greeter.settings.session.default = lib.mkOverride 1100 "mango";
-
-        # Mango only looks for its default config in the real /etc, so put it there.
-        # Drops the Ctrl+arrow binds, which break word navigation in apps, and
-        # Ctrl+1-9, which games need (rebound to SUPER below). Overriding them in
-        # the user config instead triggers mango's keybind-conflict warning.
-        environment.etc."mango/config.conf".source = pkgs.runCommand "mango-default-config.conf" { } ''
-          sed -E -e '/^bind=CTRL(\+SHIFT)?,(Left|Right),/d' \
-                 -e '/^bind=Ctrl,[1-9],view,/d' \
-            ${config.programs.mango.package}/etc/mango/config.conf > $out
-        '';
       };
 
     homeManager =
       {
+        config,
         pkgs,
         host,
         ...
@@ -77,7 +66,8 @@
           ];
 
           settings = {
-            source_optional = "/etc/mango/config.conf";
+            # Mango's own config, for its keybinds. Ours goes on top.
+            source = "${config.wayland.windowManager.mango.package}/etc/mango/config.conf";
 
             monitor_rule = map (
               m:
