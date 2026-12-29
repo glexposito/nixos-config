@@ -1,6 +1,6 @@
 # nixos-config
 
-Dendritic NixOS config with Umbriel, Mango and Noctalia, plus [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
+My OS as IaC: a dendritic NixOS configuration in Git that brings together Umbriel, Mango and Noctalia with [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
 **Want to try it? Go to the [Quick start](#quick-start).**
 
