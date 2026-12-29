@@ -150,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798533808,
-        "narHash": "sha256-fbd2wnfOxbkFiyptHI035g0PS4LBnPYieZPYattREwk=",
+        "lastModified": 1798542003,
+        "narHash": "sha256-Du3xOTm0+G6tip0kBsn2t4Thl3mvODgzfR4E6ZS7AzQ=",
         "owner": "libracoder",
         "repo": "kiri",
-        "rev": "eb633677353c9902ed6a14d30f723f8a36465454",
+        "rev": "ddc42071b7370a472b8ae5ea77c143e968b2395b",
         "type": "github"
       },
       "original": {
