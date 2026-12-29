@@ -70,13 +70,14 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
    { den, ... }:
    {
      den.aspects.<user> = {
-       # Your login shell.
-       includes = [ (den.batteries.user-shell "fish") ];
+       includes = [
+         den.batteries.primary-user # allows sudo and changing the network settings
+         (den.batteries.user-shell "fish") # your login shell
+       ];
 
        # Your account. Den creates it with a home in /home/<user>.
        user = {
          uid = 1000; # must match the output of `id -u`
-         extraGroups = [ "networkmanager" "wheel" ]; # wheel allows sudo
        };
 
        homeManager.programs.git.settings.user = {
