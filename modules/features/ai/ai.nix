@@ -8,7 +8,7 @@
       { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
-          inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.llama-cpp-vulkan
+          llama-cpp-vulkan
         ];
       };
 

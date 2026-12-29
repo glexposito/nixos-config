@@ -31,7 +31,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-old.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
     pi.url = "github:earendil-works/pi/stable";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };

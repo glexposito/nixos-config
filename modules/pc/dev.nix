@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   den.aspects.pc.dev = {
     nixos =
@@ -15,14 +14,9 @@
         ];
       };
 
-    homeManager =
-      { pkgs, ... }:
-      {
-        programs.devenv = {
-          enable = true;
-          package = inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.devenv;
-          enableFishIntegration = true;
-        };
-      };
+    homeManager.programs.devenv = {
+      enable = true;
+      enableFishIntegration = true;
+    };
   };
 }
