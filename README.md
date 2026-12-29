@@ -121,12 +121,10 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
    ```bash
    git add .
-   sudo nixos-rebuild switch --flake .#<host> \
-     --option extra-substituters "https://noctalia.cachix.org https://umbriel.cachix.org" \
-     --option extra-trusted-public-keys "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+   sudo nixos-rebuild switch --flake .#<host>
    ```
 
-   The two options let the first build download Noctalia and Umbriel instead of compiling them. After that, the config sets them for you.
+   The first build takes longer because it compiles a few things, such as Umbriel. After that, the config downloads them ready-made.
 
 6. **Check your password before you reboot.** If `<user>` is a new account, it has none yet and you won't be able to log in. Set one with `sudo passwd <user>`.
 
