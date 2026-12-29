@@ -15,11 +15,7 @@
     homeManager =
       { config, pkgs, ... }:
       {
-        home.file.".local/share/wallpapers/nix-binary-black.png".source =
-          "${pkgs.nixos-artwork.wallpapers.binary-black}/share/backgrounds/nixos/nix-wallpaper-binary-black.png";
         # From github.com/AngelJumbo/gruvbox-wallpapers
-        home.file.".local/share/wallpapers/this-wallpaper-is-not-available.png".source =
-          ../../assets/wallpapers/this-wallpaper-is-not-available.png;
         home.file.".local/share/wallpapers/gruv-focus.png".source = ../../assets/wallpapers/gruv-focus.png;
 
         gtk = {
