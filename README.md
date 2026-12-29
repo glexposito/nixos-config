@@ -1,6 +1,6 @@
 # nixos-config
 
-My OS as IaC: a dendritic NixOS configuration in Git that brings together Umbriel, Mango and Noctalia with [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
+My OS as IaC: a [dendritic](https://github.com/mightyiam/dendritic) NixOS configuration in Git, built with [Den](https://github.com/denful/den), that brings together Umbriel, Mango and Noctalia with [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
 **Want to try it? Go to the [Quick start](#quick-start).**
 
