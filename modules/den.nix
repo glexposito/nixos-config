@@ -16,7 +16,10 @@
     den.batteries.define-user
   ];
 
+  # Strict: a typo in a host or user setting fails instead of being ignored.
+  den.schema.host.isStrict = true;
   den.schema.user = {
+    isStrict = true;
     classes = lib.mkDefault [ "homeManager" ];
     # Gives users the homeManager half of every aspect their host includes.
     includes = [ den.batteries.host-aspects ];
