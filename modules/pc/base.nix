@@ -3,10 +3,11 @@
 { den, ... }:
 {
   # `_` is every aspect nested under pc. To leave one out, add
-  # `excludes = [ den.aspects.pc.<name> ];` to the host.
+  # `excludes = [ den.aspects.pc.<name> ];` to the host. To pick only some,
+  # list them instead of pc, and include pc.base.
   den.aspects.pc.includes = [ den.aspects.pc._ ];
 
-  den.aspects.pc.homeManager = {
+  den.aspects.pc.base.homeManager = {
     # Each topic sets the defaults for its own apps.
     xdg.mimeApps.enable = true;
 
