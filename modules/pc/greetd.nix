@@ -3,8 +3,6 @@
   den.aspects.pc.greetd.nixos =
     { pkgs, ... }:
     {
-      services.xserver.xkb.layout = "us";
-
       services.displayManager.noctalia-greeter = {
         enable = true;
         settings = {

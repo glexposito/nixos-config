@@ -139,7 +139,7 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
    sudo passwd <user>
    ```
 
-   The login screen uses a US keyboard. To change it, edit both `us` values in [`greetd.nix`](modules/pc/greetd.nix) and rebuild.
+   The login screen uses a US keyboard. To change it, edit the `us` value in [`greetd.nix`](modules/pc/greetd.nix) and rebuild.
 
 ## Maintenance
 
