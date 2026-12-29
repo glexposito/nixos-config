@@ -1,5 +1,5 @@
 {
-  den.aspects.pc = {
+  den.aspects.pc.shell = {
     nixos =
       { pkgs, ... }:
       {

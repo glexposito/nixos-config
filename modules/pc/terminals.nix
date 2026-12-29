@@ -1,5 +1,5 @@
 {
-  den.aspects.pc = {
+  den.aspects.pc.terminals = {
     nixos.xdg.terminal-exec = {
       enable = true;
       settings = {

@@ -1,5 +1,5 @@
 {
-  den.aspects.pc = {
+  den.aspects.pc.viewers = {
     nixos =
       { pkgs, ... }:
       {

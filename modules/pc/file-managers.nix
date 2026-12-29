@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  den.aspects.pc = {
+  den.aspects.pc.file-managers = {
     nixos = {
       # Trash and network folders for file managers and GTK apps. Luciole needs it.
       services.gvfs.enable = true;

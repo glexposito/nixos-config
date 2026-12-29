@@ -1,5 +1,5 @@
 {
-  den.aspects.pc.homeManager = {
+  den.aspects.pc.git.homeManager = {
     # Each account's Git identity is configured in modules/users/<name>.nix.
     programs.git = {
       enable = true;

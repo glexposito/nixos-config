@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  den.aspects.pc = {
+  den.aspects.pc.editors = {
     nixos =
       { pkgs, ... }:
       {

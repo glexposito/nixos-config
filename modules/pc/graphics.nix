@@ -1,5 +1,5 @@
 {
-  den.aspects.pc.nixos = {
+  den.aspects.pc.graphics.nixos = {
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
