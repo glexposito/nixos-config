@@ -1,3 +1,8 @@
+# To use this in your fork:
+# 1. Replace `workstation` and `zenbook` below with your host's name.
+# 2. Enable the workflow in the Actions tab.
+# 3. Allow Actions to create pull requests in Settings → Actions → General.
+
 name: Update flake.lock
 
 on:

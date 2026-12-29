@@ -1,6 +1,7 @@
 { den, ... }:
 {
   den.hosts.x86_64-linux.zenbook = {
+    # Warhammer 40k: a mind-wiped cyborg that serves the Omnissiah.
     hostName = "servitor";
     monitors = [
       {

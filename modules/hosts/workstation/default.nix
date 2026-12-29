@@ -1,6 +1,7 @@
 { den, ... }:
 {
   den.hosts.x86_64-linux.workstation = {
+    # Warhammer 40k: the Machine God, the spirit inside every machine.
     hostName = "omnissiah";
     monitors = [
       {

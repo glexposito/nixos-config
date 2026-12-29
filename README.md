@@ -2,22 +2,18 @@
 
 My OS as IaC: a [dendritic](https://github.com/mightyiam/dendritic) NixOS configuration in Git, built with [Den](https://github.com/denful/den), that brings together Umbriel, Mango and Noctalia with [local LLMs](modules/features/ai/) on a 16 GB AMD GPU.
 
-**Want to try it? Go to the [Quick start](#quick-start).**
-
 ![Umbriel with Noctalia Shell](assets/umbriel.png)
 
 ## What you get
 
-- **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `gaming` to the list. See [how it's organised](#how-its-organised).
-- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) is there too: add it to your host and you can switch between them on the login screen.
-- **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
-- **Ready for daily use:** gaming with Steam, RetroArch, OpenRA and Beyond All Reason, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
+- **Easy to navigate:** every file is named after what it sets up, and each machine is a short list of what it uses. See [how it's organised](#how-its-organised).
+- **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) is there too if you prefer it.
+- **Local AI on a 16 GB GPU:** tuned llama.cpp presets for models up to 30B, with [measured speeds](modules/features/ai/README.md#benchmarks), connected to the [Pi](https://pi.dev/) coding agent.
+- **Ready for daily use:** [devenv](https://devenv.sh/), Node, Rust and Python out of the box. To get [gaming](modules/features/gaming.nix), [containers](modules/features/containers/) or [virtual machines](modules/features/virtualisation.nix), add them to your machine's list.
 
 ## How it's organised
 
-Every file in `modules/` is named after what it sets up. Looking for the browsers? Open `pc/browsers.nix`.
-
-I follow the [dendritic pattern](https://github.com/mightyiam/dendritic): everything about a topic goes in one place, both the system settings and the user settings managed by [Home Manager](https://github.com/nix-community/home-manager). [Den](https://github.com/denful/den) calls each topic an "aspect" and builds every machine from the ones it lists.
+Each topic lives in one place, with its system and user settings together. [Den](https://github.com/denful/den) calls these "aspects", and each machine lists the ones it uses.
 
 ```
 modules/
@@ -42,10 +38,12 @@ modules/
 
 ## Quick start
 
-You need NixOS already installed on an x86_64 machine that boots in UEFI mode. In these steps, replace `<host>` with a name for your machine and `<user>` with the account name you already use. They must be different, and neither can be the name of an existing aspect, such as `pc` or `gaming`.
+You need NixOS installed on an x86_64 machine that boots in UEFI mode.
+
+In these steps, replace `<host>` with a name for your machine and `<user>` with your current account name. Use two different names, and don't reuse an aspect's name, such as `pc` or `gaming`.
 
 > [!IMPORTANT]
-> This replaces your current bootloader with Limine. To keep yours, change `modules/core/boot.nix` before building.
+> This replaces your current bootloader with Limine. To keep yours, change [`boot.nix`](modules/core/boot.nix) before building.
 
 1. **Fork this repo**, then clone your fork into `~/nixos-config`. Some aliases and links expect it there.
 
@@ -108,6 +106,9 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
          # ai
        ];
 
+       # `pc` includes everything in modules/pc/. To skip a part, such as Discord:
+       # excludes = [ den.aspects.pc.chat ];
+
        nixos = {
          imports = [ ./_hardware-configuration.nix ];
 
@@ -132,40 +133,25 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
    From then on, run `nrs` in a new terminal to rebuild.
 
-6. **Check your password before you reboot.** If `<user>` is a new account, it has none yet and you won't be able to log in. Set one with `sudo passwd <user>`.
+6. **Check your password before you reboot.** If `<user>` is a new account, it has none yet and you won't be able to log in. Set one with:
 
-### Make it yours
+   ```bash
+   sudo passwd <user>
+   ```
 
-To make this config yours, check these in your fork:
+   The login screen uses a US keyboard. To change it, edit both `us` values in [`greetd.nix`](modules/pc/greetd.nix) and rebuild.
 
-- **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
-- **Leaving something out:** `pc` includes everything in `modules/pc/`. To skip a part, such as Discord, add `excludes = [ den.aspects.pc.chat ];` to your host, next to `includes`.
-- **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too, then run `nix run .#write-flake`. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
-- **Flake inputs:** don't edit `flake.nix`, it's generated. Each file in `modules/` declares the inputs it needs, like [`kiri.nix`](modules/features/containers/kiri.nix), and the shared ones are in [`inputs.nix`](modules/inputs.nix). After changing one, run `nix run .#write-flake`.
-- **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
-- **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango.
-- **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
-- **My hosts and users:** once yours works, delete `workstation/` and `zenbook/` from `modules/hosts/`, and `guille.nix` and `sol.nix` from `modules/users/`. Keep `modules/hosts/monitors.nix`.
-- **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` (updates `flake.lock`) and rebuild when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
+## Maintenance
 
-## Development environments
-
-[devenv](https://devenv.sh/) is already installed, and I strongly recommend it for development. Each project gets its own languages, tools and services, such as PostgreSQL or Redis, without installing anything system-wide. See [Getting started](https://devenv.sh/getting-started/) to set one up.
-
-Node, Rust and Python are still there for quick scripts and tools, in [`dev.nix`](modules/pc/dev.nix).
+- **Update:** run `nfu` to update `flake.lock`, then `nrs` to rebuild.
+- **Automatic updates (optional):** [`update-flake-lock.yml`](.github/workflows/update-flake-lock.yml) updates `flake.lock` every 3 days and merges it if the hosts still build. Setup steps are at the top of the file.
+- **Flake inputs:** `flake.nix` is generated, so don't edit it. Change the `flake-file.inputs` block in the module that needs the input, like [`kiri.nix`](modules/features/containers/kiri.nix), then run `nix run .#write-flake`. Do the same after deleting a file that has one.
 
 ## My philosophy: keep it simple
 
-I want enough tools for everyday work, without unnecessary bloat. Rather than reinvent the wheel, I pick good existing components and make them work well together.
+I want enough tools for everyday work, without unnecessary bloat. I pick good existing components and make them work well together.
 
-I also try not to fork things just for the sake of it. AI makes that easy, but a fork still has to be maintained. If configuration can't do the job, I'd rather use AI to help contribute the change upstream, where everyone benefits.
-
-## My machines
-
-The names come from the Adeptus Mechanicus of Warhammer 40k:
-
-- `omnissiah` (`workstation`, desktop with AMD GPU): the Machine God, the source of all knowledge and the spirit inside every machine.
-- `servitor` (`zenbook`, ASUS Zenbook laptop): a mind-wiped cyborg that obediently serves the Omnissiah.
+AI has made it easy to clone a project or reinvent the wheel, and end up with one more half-baked bespoke tool that someone has to maintain. I'd rather use AI to improve the original, where everyone benefits.
 
 ## License
 
