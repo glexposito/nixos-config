@@ -138,7 +138,7 @@ To make this config yours, check these in your fork:
 - **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/pc/shell.nix` point to my machines.
-- **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/pc/greetd.nix`.
+- **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango, then GNOME.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
 - **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` (updates `flake.lock`) and rebuild when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.

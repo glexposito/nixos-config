@@ -1,9 +1,12 @@
 {
   den.aspects.gnome = {
     nixos =
-      { pkgs, ... }:
+      { lib, pkgs, ... }:
       {
         services.desktopManager.gnome.enable = true;
+
+        # Preselected on the login screen, unless the host has Umbriel or Mango.
+        services.displayManager.noctalia-greeter.settings.session.default = lib.mkOverride 1200 "gnome";
 
         environment.systemPackages = with pkgs; [
           gnome-tweaks

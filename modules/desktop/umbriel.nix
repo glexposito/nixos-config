@@ -15,6 +15,9 @@
 
         programs.umbriel.enable = true;
 
+        # Preselected on the login screen.
+        services.displayManager.noctalia-greeter.settings.session.default = lib.mkDefault "Umbriel";
+
         nix.settings = {
           extra-substituters = [ "https://umbriel.cachix.org" ];
           extra-trusted-public-keys = [

@@ -23,6 +23,9 @@
           addLoginEntry = true;
         };
 
+        # Preselected on the login screen, unless the host has Umbriel.
+        services.displayManager.noctalia-greeter.settings.session.default = lib.mkOverride 1100 "mango";
+
         # Mango only looks for its default config in the real /etc, so put it there.
         # Drops the Ctrl+arrow binds, which break word navigation in apps, and
         # Ctrl+1-9, which games need (rebound to SUPER below). Overriding them in
