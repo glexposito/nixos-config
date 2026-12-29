@@ -8,7 +8,7 @@
       };
 
     homeManager =
-      { pkgs, ... }:
+      { host, pkgs, ... }:
       {
         programs.fish = {
           enable = true;
@@ -18,8 +18,8 @@
           shellAliases = {
             cat = "bat";
             nfu = "nix flake update --flake ~/nixos-config";
-            nrs-w = "sudo nixos-rebuild switch --flake ~/nixos-config#workstation";
-            nrs-z = "sudo nixos-rebuild switch --flake ~/nixos-config#zenbook";
+            # Rebuilds the machine it runs on.
+            nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#${host.name}";
             ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
           };
         };

@@ -137,7 +137,6 @@ To make this config yours, check these in your fork:
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
 - **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
-- **Rebuild aliases:** `nrs-w` and `nrs-z` in `modules/pc/shell.nix` point to my machines.
 - **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango, then GNOME.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
