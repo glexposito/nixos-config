@@ -7,10 +7,21 @@
   # list them instead of pc, and include pc.base.
   den.aspects.pc.includes = [ den.aspects.pc._ ];
 
-  den.aspects.pc.base.homeManager = {
-    # Each topic sets the defaults for its own apps.
-    xdg.mimeApps.enable = true;
+  den.aspects.pc.base = {
+    nixos = {
+      hardware.graphics.enable = true;
 
-    home.sessionPath = [ "$HOME/.local/bin" ];
+      environment.sessionVariables = {
+        NIXOS_OZONE_WL = "1";
+        MESA_VK_IGNORE_CONFORMANCE_WARNING = "1";
+      };
+    };
+
+    homeManager = {
+      # Each topic sets the defaults for its own apps.
+      xdg.mimeApps.enable = true;
+
+      home.sessionPath = [ "$HOME/.local/bin" ];
+    };
   };
 }
