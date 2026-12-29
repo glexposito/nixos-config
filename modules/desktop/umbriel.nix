@@ -1,5 +1,4 @@
 {
-  lib,
   inputs,
   den,
   ...
@@ -29,7 +28,6 @@
     homeManager =
       {
         config,
-        pkgs,
         lib,
         host,
         ...

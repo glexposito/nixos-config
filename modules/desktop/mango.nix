@@ -39,7 +39,6 @@
 
     homeManager =
       {
-        config,
         pkgs,
         host,
         ...
