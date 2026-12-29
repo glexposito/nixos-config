@@ -11,7 +11,7 @@ My OS as IaC: a dendritic NixOS configuration in Git that brings together Umbrie
 - **Easy to find your way around:** every file is named after what it sets up, and each machine is a short list of what it uses. Want gaming? Add `gaming` to the list. See [how it's organised](#how-its-organised).
 - **A polished desktop:** [Umbriel](https://github.com/noctalia-dev/umbriel) and [Noctalia](https://github.com/noctalia-dev/noctalia) set up to work together, with one Gruvbox look across the desktop, editors and terminals. [Mango](https://github.com/mangowm/mango) and GNOME are there too: add them to your host and you can switch between them on the login screen.
 - **Local AI that fits a 16 GB GPU:** llama.cpp presets for models up to 30B, tuned on real hardware, with the [measured speeds](modules/features/ai/README.md#benchmarks). They're already connected to the [Pi](https://pi.dev/) coding agent.
-- **Ready for daily use:** gaming with Steam, RetroArch and OpenRA, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
+- **Ready for daily use:** gaming with Steam, RetroArch, OpenRA and Beyond All Reason, development with devenv, Node, Rust and Python, containers with Podman, Docker or [Kiri](https://github.com/libracoder/kiri), Kubernetes and virtual machines.
 
 ## How it's organised
 
@@ -36,13 +36,13 @@ modules/
 └── features/
     ├── ai/                  local AI models
     ├── containers/          Podman, Docker, Kiri, k3s
-    ├── gaming.nix           Steam, RetroArch, OpenRA
+    ├── gaming.nix           Steam, RetroArch, OpenRA, Beyond All Reason
     └── virtualisation.nix   virtual machines
 ```
 
 ## Quick start
 
-You need NixOS already installed on an x86_64 machine that boots in UEFI mode. In these steps, replace `<host>` with any name for your machine and `<user>` with the account name you already use.
+You need NixOS already installed on an x86_64 machine that boots in UEFI mode. In these steps, replace `<host>` with a name for your machine and `<user>` with the account name you already use. They must be different, and neither can be the name of an existing aspect, such as `pc` or `gaming`.
 
 > [!IMPORTANT]
 > This replaces your current bootloader with Limine. To keep yours, change `modules/core/boot.nix` before building.
@@ -101,7 +101,7 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
          umbriel
 
          # Add features here, for example:
-         ai
+         # ai
        ];
 
        nixos = {
@@ -121,8 +121,12 @@ You need NixOS already installed on an x86_64 machine that boots in UEFI mode. I
 
    ```bash
    git add .
-   sudo nixos-rebuild switch --flake .#<host>
+   sudo nixos-rebuild switch --flake .#<host> \
+     --option extra-substituters "https://noctalia.cachix.org https://umbriel.cachix.org" \
+     --option extra-trusted-public-keys "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
    ```
+
+   The two options let the first build download Noctalia and Umbriel instead of compiling them. After that, the config sets them for you.
 
 6. **Check your password before you reboot.** If `<user>` is a new account, it has none yet and you won't be able to log in. Set one with `sudo passwd <user>`.
 
@@ -137,7 +141,7 @@ To make this config yours, check these in your fork:
 - **Login screen:** the keyboard layout (`us`) and default desktop (Umbriel) in `modules/pc/greetd.nix`.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).
 - **My hosts and users:** once yours works, delete mine from `modules/hosts/` and `modules/users/`.
-- **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
+- **Automatic updates (optional):** `.github/workflows/update-flake-lock.yml` updates `flake.lock` every 3 days and merges it if `workstation` is valid and `zenbook` builds. Feel free to delete it and run `nfu` (updates `flake.lock`) and rebuild when you want to update. To use it, replace `workstation` and `zenbook` with your host's name, enable the workflow in your fork's **Actions** tab, and allow Actions to create pull requests in **Settings → Actions → General**.
 
 ## Development environments
 
