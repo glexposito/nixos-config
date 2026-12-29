@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  flake-file.inputs.lazyvim = {
+    url = "github:pfassina/lazyvim-nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   den.aspects.pc.editors = {
     nixos =
       { pkgs, ... }:

@@ -1,5 +1,8 @@
 { inputs, ... }:
 {
+  # Latest release; moves only on `nix flake update`.
+  flake-file.inputs.pi.url = "github:earendil-works/pi/stable";
+
   den.aspects.ai = {
     nixos =
       { pkgs, ... }:

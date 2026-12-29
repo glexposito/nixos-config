@@ -5,6 +5,11 @@
   ...
 }:
 {
+  flake-file.inputs.mango = {
+    url = "github:mangowm/mango";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   den.aspects.mango = {
     includes = [ den.aspects.noctalia ];
 

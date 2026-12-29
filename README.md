@@ -140,7 +140,8 @@ To make this config yours, check these in your fork:
 
 - **Your apps and services** won't carry over automatically. Add, remove or adjust them in the file for their topic, such as [`browsers.nix`](modules/pc/browsers.nix) or [`dev.nix`](modules/pc/dev.nix). Keep machine-specific settings in your host file.
 - **Leaving something out:** `pc` includes everything in `modules/pc/`. To skip a part, such as Discord, add `excludes = [ den.aspects.pc.chat ];` to your host, next to `includes`.
-- **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
+- **Features** are off by default. To turn one on, add it to your host's `includes` list, like `gaming`, `ai` or `podman`. To turn it off, remove it. If none of your hosts use one, you can delete its file too, then run `nix run .#write-flake`. To add your own, copy how [`gaming.nix`](modules/features/gaming.nix) does it. Keep `modules/desktop/noctalia.nix`, though: the login screen uses its theme.
+- **Flake inputs:** don't edit `flake.nix`, it's generated. Each file in `modules/` declares the inputs it needs, like [`kiri.nix`](modules/features/containers/kiri.nix), and the shared ones are in [`inputs.nix`](modules/inputs.nix). After changing one, run `nix run .#write-flake`.
 - **Weather location:** `location.address` in `modules/desktop/noctalia.nix`.
 - **Login screen:** the keyboard layout (`us`) in `modules/pc/greetd.nix`. The default desktop follows the ones your host includes: Umbriel first, then Mango, then GNOME.
 - **Monitors:** to set the resolution, refresh rate and scale, add `monitors` to your host as in [`workstation`](modules/hosts/workstation/default.nix).

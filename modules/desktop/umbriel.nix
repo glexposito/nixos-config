@@ -4,6 +4,10 @@
   ...
 }:
 {
+  # No nixpkgs follows: it would miss umbriel.cachix.org. The cachix branch
+  # only tracks commits whose binaries are already in that cache.
+  flake-file.inputs.umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
   den.aspects.umbriel = {
     includes = [ den.aspects.noctalia ];
 

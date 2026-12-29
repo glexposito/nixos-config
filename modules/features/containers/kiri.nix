@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  flake-file.inputs.kiri = {
+    url = "github:libracoder/kiri";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   # Every user on the host gets this, and it's close to root access.
   den.aspects.kiri.provides.to-users.user.extraGroups = [ "kiri" ];
 

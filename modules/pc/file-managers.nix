@@ -1,5 +1,8 @@
 { inputs, ... }:
 {
+  # Keep Luciole's own nixpkgs pin to use the Noctalia binary cache.
+  flake-file.inputs.luciole.url = "github:noctalia-dev/luciole/cachix";
+
   den.aspects.pc.file-managers = {
     nixos = {
       # Trash and network folders for file managers and GTK apps. Luciole needs it.
