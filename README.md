@@ -144,7 +144,6 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 ## Maintenance
 
 - **Update:** run `nfu` to update `flake.lock`, then `nrs` to rebuild.
-- **Automatic updates (optional):** [`update-flake-lock.yml`](.github/workflows/update-flake-lock.yml) updates `flake.lock` every 3 days and merges it if the hosts still build. Setup steps are at the top of the file.
 - **Flake inputs:** `flake.nix` is generated, so don't edit it. Change the `flake-file.inputs` block in the module that needs the input, like [`kiri.nix`](modules/features/containers/kiri.nix), then run `nix run .#write-flake`. Do the same after deleting a file that has one.
 
 ## My philosophy: keep it simple
