@@ -63,8 +63,8 @@
                 value = {
                   mode = "${toString m.width}x${toString m.height}@${toString m.refresh}";
                   position = [
-                    0
-                    0
+                    m.x
+                    m.y
                   ];
                   scale = m.scale;
                 };

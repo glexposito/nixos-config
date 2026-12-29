@@ -81,7 +81,7 @@
 
             monitor_rule = map (
               m:
-              "name:^${m.output}$,width:${toString m.width},height:${toString m.height},refresh:${toString m.refresh},x:0,y:0,scale:${toString m.scale}"
+              "name:^${m.output}$,width:${toString m.width},height:${toString m.height},refresh:${toString m.refresh},x:${toString m.x},y:${toString m.y},scale:${toString m.scale}"
             ) host.monitors;
 
             env = [

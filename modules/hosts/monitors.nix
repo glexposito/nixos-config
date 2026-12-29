@@ -12,6 +12,16 @@
               width = lib.mkOption { type = lib.types.ints.unsigned; };
               height = lib.mkOption { type = lib.types.ints.unsigned; };
               refresh = lib.mkOption { type = lib.types.ints.unsigned; };
+              # Top-left corner in the desktop layout. Set these when a host has
+              # more than one monitor, or they overlap.
+              x = lib.mkOption {
+                type = lib.types.int;
+                default = 0;
+              };
+              y = lib.mkOption {
+                type = lib.types.int;
+                default = 0;
+              };
               scale = lib.mkOption {
                 # Int or float (1 vs 1.25), passed through untouched: the
                 # renderers toString it into compositor configs.
