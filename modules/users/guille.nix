@@ -1,6 +1,9 @@
+{ den, ... }:
 {
   den.aspects.guille = {
-    user = { pkgs, ... }: {
+    includes = [ (den.batteries.user-shell "fish") ];
+
+    user = {
       # Pinned so podman.nix can build /run/user/<uid>/… at eval time.
       # Must equal this account's current UID on every host (`id -u guille`);
       # changing it would leave /home/guille owned by the old UID.
@@ -15,7 +18,6 @@
         "k3s"
         "gamemode"
       ];
-      shell = pkgs.fish;
     };
 
     homeManager.programs.git.settings.user = {

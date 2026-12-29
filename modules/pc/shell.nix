@@ -3,7 +3,6 @@
     nixos =
       { pkgs, ... }:
       {
-        programs.fish.enable = true;
         environment.systemPackages = [ pkgs.fastfetch ];
       };
 
