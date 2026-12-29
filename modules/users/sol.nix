@@ -9,7 +9,6 @@
       # changing it would leave /home/sol owned by the old UID.
       uid = 1001;
       description = "Sol";
-      extraGroups = [ "networkmanager" ];
     };
 
     homeManager.programs.git.settings.user = {
