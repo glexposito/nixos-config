@@ -9,7 +9,6 @@
           nwg-look
           adw-gtk3
           tela-icon-theme
-          capitaine-cursors
         ];
       };
 
