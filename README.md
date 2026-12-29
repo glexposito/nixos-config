@@ -144,7 +144,7 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 ## Maintenance
 
 - **Update:** run `nfu` to update `flake.lock`, then `nrs` to rebuild.
-- **Flake inputs:** `flake.nix` is generated, so don't edit it. Change the `flake-file.inputs` block in the module that needs the input, like [`kiri.nix`](modules/features/containers/kiri.nix), then run `nix run .#write-flake`. Do the same after deleting a file that has one.
+- **Flake inputs:** don't edit `flake.nix`, it's generated from the `flake-file.inputs` blocks in `modules/`, like the one in [`kiri.nix`](modules/features/containers/kiri.nix). If you add, change or remove one of those blocks, or delete a file that has one, run `nix run .#write-flake` to regenerate it.
 
 ## My philosophy: keep it simple
 
