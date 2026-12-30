@@ -1,4 +1,4 @@
-# My whole OS, as code
+# My computer, written down
 
 *Praise the Omnissiah.*
 
