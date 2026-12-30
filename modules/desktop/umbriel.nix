@@ -56,7 +56,7 @@
             # Don't open the keybind cheatsheet on every start.
             general.show_cheatsheet = false;
 
-            # Without this umbriel picks each monitor's preferred mode (60Hz).
+            # Without this umbriel picks each monitor's preferred mode, which may not be its fastest.
             output = lib.listToAttrs (
               map (m: {
                 name = m.output;

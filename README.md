@@ -97,8 +97,9 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
        hostName = "<host>";
        users.<user> = { };
 
-       # Optional: without this, your monitor may run at 60 Hz. After the first
-       # boot, run `umbriel outputs` to find your values.
+       # Optional: without this, your monitor runs in its preferred mode, which
+       # may not be its fastest. After the first boot, run `umbriel outputs` to
+       # find your values.
        # monitors = [
        #   {
        #     output = "DP-3";
