@@ -1,6 +1,6 @@
 # ai
 
-Configs for running local GGUF models with [llama.cpp](https://github.com/ggerganov/llama.cpp)'s `llama-server` and exposing them to [Pi](https://pi.dev/) as agent models.
+Configs for running local GGUF models with [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server` and exposing them to [Pi](https://pi.dev/) as agent models.
 
 ## models.ini
 
@@ -39,10 +39,10 @@ Vulkan backend, with the models in `models.ini`. The settings used here are in b
 | Model | Draft | `spec-draft-n-max` | Accepted | tok/s |
 | --- | --- | --- | --- | --- |
 | Muse Glimmer 1.5 30B (IQ3_XXS) | none | - | - | 40+ |
-| | **DFlash** | **3** | 42-73% | 52-74 |
+| | **DFlash** | **3** | 42-73% | ~50 |
 | | DFlash | 4 | 32-85% | 49-91 |
 | | DFlash | 15 (model card) | 14-38% | ~27 |
-| MiniCPM5 15B-A2.5B (Q4_K_M) | **none** | - | - | ~170 |
+| MiniCPM5 15B-A2.5B (Q4_K_M) | **none** | - | - | 180-200 |
 | | DSpark | 2 | 39-56% | 119-151 |
 | | DSpark | 7 | not recorded | slower than none |
 
@@ -50,7 +50,7 @@ Vulkan backend, with the models in `models.ini`. The settings used here are in b
 
 For mixture-of-experts models too big for 16 GB of VRAM, I use [Strata](https://github.com/Niko1221/Strata), which keeps the most-used experts on the GPU and the rest in system RAM.
 
-It isn't managed by this config. Strata isn't in nixpkgs and has no official flake package yet (its flake is only a CUDA development shell), so I installed it by hand. Only the Pi provider in `pi-models.json` lives here.
+It isn't managed by this config. nixpkgs has it as `strata-cli`, but that lags behind upstream and packages only the terminal client, not the GPU engine, so I installed it by hand. Only the Pi provider in `pi-models.json` lives here.
 
 | Model | Size | Median tok/s | Typical range |
 | --- | --- | --- | --- |
