@@ -26,7 +26,6 @@ The `strata` provider points at [Strata](https://github.com/Niko1221/Strata) on 
 
 - `~/.config/llama.cpp/models.ini` → `models.ini`
 - `~/.pi/agent/models.json` → `pi-models.json`
-- `~/.prime/agent/models.json` → `pi-models.json` (Prime Agent reads the same format)
 
 ## Benchmarks
 

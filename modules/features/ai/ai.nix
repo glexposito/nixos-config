@@ -38,8 +38,6 @@
           };
         };
         home.file.".pi/agent/models.json".source = link "pi-models.json";
-        # Prime Agent (installed outside Nix) reads the same models.json format as Pi.
-        home.file.".prime/agent/models.json".source = link "pi-models.json";
       };
   };
 }
