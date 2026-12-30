@@ -96,6 +96,20 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
      den.hosts.x86_64-linux.<host> = {
        hostName = "<host>";
        users.<user> = { };
+
+       # Optional: without this, your monitor may run at 60 Hz. After the first
+       # boot, run `umbriel outputs` to find your values.
+       # monitors = [
+       #   {
+       #     output = "DP-3";
+       #     width = 3840;
+       #     height = 2160;
+       #     refresh = 240;
+       #     scale = 1; # try 1.25 or more if everything looks tiny
+       #     # A second monitor also needs x and y, or it overlaps this one.
+       #     # To put it on the right: x = 3840;
+       #   }
+       # ];
      };
 
      den.aspects.<host> = {
