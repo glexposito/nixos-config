@@ -32,6 +32,19 @@
         };
 
         programs.neovim.defaultEditor = true;
+        # xdg-open ignores Terminal=true, so Neovim would start without a window.
+        xdg.desktopEntries."org.neovim.nvim" = {
+          name = "Neovim";
+          genericName = "Text Editor";
+          icon = "nvim";
+          exec = "xdg-terminal-exec nvim %F";
+          categories = [
+            "Utility"
+            "TextEditor"
+            "Development"
+          ];
+          mimeType = [ "text/plain" ];
+        };
         xdg.mimeApps.defaultApplications = {
           "text/*" = "org.neovim.nvim.desktop";
           "application/json" = "org.neovim.nvim.desktop";
