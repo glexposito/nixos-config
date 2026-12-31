@@ -1,13 +1,6 @@
 # Body of the `ntest` fish function (modules/pc/shell.nix). Runs the login tests
 # and shows each step. Screenshots and logs go to the runtime directory.
-set -l repo $argv[1]
-if test -z "$repo"
-    set repo (git rev-parse --show-toplevel 2>/dev/null)
-end
-if test -z "$repo"; or not test -f "$repo/modules/tests/checks.nix"
-    echo 'ntest: run from the config checkout, or pass its path' >&2
-    return 2
-end
+set -l repo ~/nixos-config
 if not test -d "$XDG_RUNTIME_DIR"
     echo 'ntest: XDG_RUNTIME_DIR is required for transient test output' >&2
     return 2
