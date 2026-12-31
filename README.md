@@ -162,7 +162,7 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 ## Maintenance
 
 - **Update:** run `nfu` to update `flake.lock`, then `nrs` to rebuild.
-- **Test before you switch (optional):** run `ntest` before `nrs` to catch a broken login in a VM instead of on your PC. For both Umbriel and Mango, it types the password at the real login screen and checks that the desktop comes up, with the Noctalia bar and wallpaper. You get a ✓ or ✗ for each step, plus screenshots.
+- **Test before you switch (optional):** run `ntest` before `nrs` to catch a broken login in a VM instead of on your PC. For both Umbriel and Mango, it types the password at the real login screen and checks that the desktop comes up, with the Noctalia bar. You get a ✓ or ✗ for each step, plus screenshots.
 - **Flake inputs:** `flake.nix` is generated from the `flake-file.inputs` in `modules/`, so don't edit it by hand. Whenever you add, change or remove an input, run `nix run .#write-flake`.
 
 ## My philosophy: keep it simple

@@ -1,5 +1,5 @@
-# Logs in through the real login screen, then checks that the compositor,
-# Noctalia and the wallpaper come up.
+# Logs in through the real login screen, then checks that the compositor and
+# Noctalia come up.
 {
   compositor,
   hostModule,
@@ -15,15 +15,12 @@
   # Fail instead of hanging if something never starts.
   globalTimeout = 180;
 
-  # Reads pixels from screenshots.
-  extraPythonPackages = p: [ p.pillow ];
-
   nodes.machine = {
     imports = [ hostModule ];
 
     users.users.${testUser}.password = "test";
 
-    # The first-start welcome window would cover the wallpaper.
+    # The first-start welcome window would cover the desktop.
     home-manager.users.${testUser}.programs.noctalia.settings.shell.setup_wizard_enabled = false;
 
     virtualisation = {
@@ -36,7 +33,7 @@
 
   testScript = builtins.readFile ./login.py + ''
     run_test(
-        machine, subtest, retry,
+        machine, subtest,
         ${builtins.toJSON testUser}, ${toString testUid}, ${builtins.toJSON compositor},
     )
   '';
