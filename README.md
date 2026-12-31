@@ -21,6 +21,7 @@ Each topic lives in one place, with its system and user settings together. [Den]
 modules/
 ├── den.nix              connects Den to the hosts and users
 ├── hosts/               one folder per machine, lists what it uses
+├── tests/               login test in a VM, run with ntest
 │
 │   # On every machine
 ├── core/                boot, networking, Home Manager
