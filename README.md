@@ -160,8 +160,8 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 
 ## Maintenance
 
-- **Update:** run `nfu` to update `flake.lock`, then `ntest && nrs` to test the login and rebuild.
-- **Test before you switch:** run `ntest` from this checkout. It boots the shared desktop config in a VM for both Umbriel and Mango, types the password at the real login screen, and checks that Home Manager, the compositor, the Noctalia bar and the wallpaper all come up. You get a ✓ or ✗ for each step and links to the screenshots, so a broken login shows up in the VM and not on your PC. Use `ntest && nrs` to rebuild only if it passes.
+- **Update:** run `nfu` to update `flake.lock`, then `nrs` to rebuild.
+- **Test before you switch (optional):** run `ntest` from this checkout before `nrs`. It boots the shared desktop config in a VM for both Umbriel and Mango, types the password at the real login screen, and checks that Home Manager, the compositor, the Noctalia bar and the wallpaper all come up. You get a ✓ or ✗ for each step and links to the screenshots, so a broken login shows up in the VM and not on your PC.
 - **Flake inputs:** `flake.nix` is generated from the `flake-file.inputs` in `modules/`, so don't edit it by hand. Whenever you add, change or remove an input, run `nix run .#write-flake`.
 
 ## My philosophy: keep it simple
