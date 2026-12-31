@@ -12,7 +12,7 @@
           };
         };
 
-        kernelPackages = pkgs.linuxPackages_zen;
+        kernelPackages = pkgs.linuxPackages_latest;
 
         kernel.sysctl = {
           "vm.swappiness" = lib.mkDefault 100;
