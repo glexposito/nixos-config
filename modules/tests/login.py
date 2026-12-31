@@ -33,7 +33,7 @@ def run_test(machine, subtest, retry, test_user: str, test_uid: int, compositor:
         machine.wait_until_succeeds(
             "journalctl -b -t noctalia-greeter | grep -F 'greeter initialized'", timeout=timedelta(seconds=60)
         )
-        machine.screenshot("greeter")
+        machine.screenshot("1-greeter")
         machine.send_chars("test\n")
 
     with subtest(f"{compositor} starts"):
@@ -62,8 +62,8 @@ def run_test(machine, subtest, retry, test_user: str, test_uid: int, compositor:
             source.parent.rmdir()
 
         def wallpaper_drawn(_last_try: bool) -> bool:
-            machine.screenshot("desktop")
-            screen_colour = middle_pixel_colour(f"{machine.out_dir}/desktop.png")
+            machine.screenshot("2-desktop")
+            screen_colour = middle_pixel_colour(f"{machine.out_dir}/2-desktop.png")
             print(f"middle pixel: {screen_colour}, wallpaper: {wallpaper_colour}")
             return similar_colours(screen_colour, wallpaper_colour)
 
