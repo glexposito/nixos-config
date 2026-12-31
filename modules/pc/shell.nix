@@ -21,8 +21,8 @@
             nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#${host.name}";
             ff = "fastfetch -c ${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
           };
-          # Runs the login tests in tests/ and shows each step.
-          functions.ntest = builtins.readFile ../../tests/ntest.fish;
+          # Runs the login tests in modules/tests/ and shows each step.
+          functions.ntest = builtins.readFile ../tests/ntest.fish;
         };
 
         # Full preset for plain `fastfetch`; the ff alias shows a shorter one.

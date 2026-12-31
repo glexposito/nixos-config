@@ -1,4 +1,4 @@
-# Registers the VM tests in tests/ with the flake. Run all checks with:
+# Registers the VM tests in this folder with the flake. Run all checks with:
 #   nix flake check --keep-going
 # To build one check and inspect its screenshots:
 #   nix build .#checks.x86_64-linux.umbriel-login
@@ -32,30 +32,29 @@ in
     }) compositors
   );
 
-  den.aspects =
-    {
-      # An isolated account receives the shared desktop configuration in each VM.
-      ${testUser} = {
-        includes = [ (den.batteries.user-shell "fish") ];
-        user = {
-          uid = testUid;
-          description = "Desktop login test";
-        };
+  den.aspects = {
+    # An isolated account receives the shared desktop configuration in each VM.
+    ${testUser} = {
+      includes = [ (den.batteries.user-shell "fish") ];
+      user = {
+        uid = testUid;
+        description = "Desktop login test";
       };
-    }
-    // lib.listToAttrs (
-      map (compositor: {
-        name = "test-${compositor}";
-        value = {
-          includes = [
-            den.aspects.core
-            den.aspects.pc
-            den.aspects.${compositor}
-          ];
-          nixos.system.stateVersion = "26.05";
-        };
-      }) compositors
-    );
+    };
+  }
+  // lib.listToAttrs (
+    map (compositor: {
+      name = "test-${compositor}";
+      value = {
+        includes = [
+          den.aspects.core
+          den.aspects.pc
+          den.aspects.${compositor}
+        ];
+        nixos.system.stateVersion = "26.05";
+      };
+    }) compositors
+  );
 
   perSystem =
     { pkgs, ... }:
@@ -64,7 +63,7 @@ in
         map (compositor: {
           name = "${compositor}-login";
           value = pkgs.testers.runNixOSTest (
-            import ../tests/login.nix {
+            import ./_login.nix {
               inherit compositor testUser testUid;
               hostModule = config.den.hosts.${system}."test-${compositor}".mainModule;
             }
