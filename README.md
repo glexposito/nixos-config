@@ -161,7 +161,7 @@ In these steps, replace `<host>` with a name for your machine and `<user>` with 
 ## Maintenance
 
 - **Update:** run `nfu` to update `flake.lock`, `ntest` to test the login, then `nrs` to rebuild.
-- **Test login:** run `ntest` from this checkout to check that you can log in to Umbriel and Mango in a VM. It prints ✓ or ✗ for each step and links to the screenshots and videos, which are temporary.
+- **Test login:** run `ntest` from this checkout to check that you can log in to Umbriel and Mango in a VM. It prints ✓ or ✗ for each step and links to the screenshots, which are temporary.
 - **Flake inputs:** `flake.nix` is generated from the `flake-file.inputs` in `modules/`, so don't edit it by hand. Whenever you add, change or remove an input, run `nix run .#write-flake`.
 
 ## My philosophy: keep it simple
