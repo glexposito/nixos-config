@@ -6,11 +6,15 @@ from pathlib import Path
 from PIL import Image
 
 
-def centre(path: str | Path) -> tuple[int, ...]:
+def middle_pixel_colour(path: str | Path) -> tuple[int, ...]:
     image = Image.open(path).convert("RGB")
     pixel = image.getpixel((image.width // 2, image.height // 2))
     assert isinstance(pixel, tuple)
     return pixel
+
+
+def similar_colours(a: tuple[int, ...], b: tuple[int, ...]) -> bool:
+    return all(abs(x - y) <= 10 for x, y in zip(a, b))
 
 
 def run_test(machine, subtest, retry, test_user: str, test_uid: int, compositor: str) -> None:
@@ -52,15 +56,15 @@ def run_test(machine, subtest, retry, test_user: str, test_uid: int, compositor:
         machine.copy_from_machine(wallpaper, "wallpaper-source")
         source = Path(machine.out_dir) / "wallpaper-source" / Path(wallpaper).name
         try:
-            expected = centre(source)
+            wallpaper_colour = middle_pixel_colour(source)
         finally:
             source.unlink()
             source.parent.rmdir()
 
         def wallpaper_drawn(_last_try: bool) -> bool:
             machine.screenshot("desktop")
-            shown = centre(f"{machine.out_dir}/desktop.png")
-            print(f"centre pixel: {shown}, wallpaper: {expected}")
-            return all(abs(a - b) <= 10 for a, b in zip(shown, expected))
+            screen_colour = middle_pixel_colour(f"{machine.out_dir}/desktop.png")
+            print(f"middle pixel: {screen_colour}, wallpaper: {wallpaper_colour}")
+            return similar_colours(screen_colour, wallpaper_colour)
 
         retry(wallpaper_drawn, timeout=timedelta(seconds=30))
