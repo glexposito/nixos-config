@@ -5,6 +5,9 @@
       {
         fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
+        # Home Manager applies the GTK settings below through dconf.
+        programs.dconf.enable = true;
+
         environment.systemPackages = with pkgs; [
           nwg-look
           adw-gtk3

@@ -78,6 +78,9 @@ def run_test(machine, subtest, retry, test_user: str, test_uid: int, compositor:
         )
 
     with ExitStack() as recording:
+        with subtest("Home Manager finishes"):
+            machine.wait_for_unit(f"home-manager-{test_user}.service")
+
         with subtest("login screen"):
             machine.wait_for_unit("greetd.service")
             # Logged once the password field is ready.
